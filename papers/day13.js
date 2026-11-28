@@ -465,8 +465,8 @@ window.PAPER = {
      "type": "mcq",
      "text": "Arrange H₂O, HC≡CH, NH₃ and CH₄ in decreasing order of acidic strength.",
      "options": [
-      "HC≡CH > H₂O > NH₃ > CH₄",
       "H₂O > HC≡CH > NH₃ > CH₄",
+      "HC≡CH > H₂O > NH₃ > CH₄",
       "H₂O > NH₃ > HC≡CH > CH₄",
       "NH₃ > H₂O > HC≡CH > CH₄"
      ]
@@ -496,9 +496,9 @@ window.PAPER = {
      "text": "The volume of O₂ at STP needed for complete combustion of a mixture of 10 mL propane and 10 mL ethene is",
      "options": [
       "50 mL",
+      "80 mL",
       "65 mL",
-      "100 mL",
-      "80 mL"
+      "100 mL"
      ]
     },
     {
@@ -506,9 +506,9 @@ window.PAPER = {
      "text": "The solubility of AgCl (Ksp = 1.8 × 10⁻¹⁰) in 0.01 M NaCl solution is",
      "options": [
       "1.34 × 10⁻⁵ M",
-      "1.8 × 10⁻⁸ M",
       "1.34 × 10⁻⁷ M",
-      "1.8 × 10⁻¹⁰ M"
+      "1.8 × 10⁻¹⁰ M",
+      "1.8 × 10⁻⁸ M"
      ]
     },
     {
@@ -516,27 +516,27 @@ window.PAPER = {
      "text": "Benzenediazonium chloride is converted into fluorobenzene by",
      "options": [
       "KI solution",
+      "HBF₄, then heating",
       "CuCl/HCl",
-      "H₃PO₂ and water",
-      "HBF₄, then heating"
+      "H₃PO₂ and water"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: An electron with n = 3 can have l = 2.\nStatement II: A 4f orbital has three angular nodes.\nIn the light of the above statements, choose the correct answer.",
+     "text": "For the electron in the third Bohr orbit of Li²⁺, the ratio of the orbit radius to the de Broglie wavelength of the electron is",
      "options": [
-      "Both Statement I and Statement II are true",
-      "Both Statement I and Statement II are false",
-      "Statement I is true but Statement II is false",
-      "Statement I is false but Statement II is true"
+      "9/(2π)",
+      "1/(2π)",
+      "2π/3",
+      "3/(2π)"
      ]
     },
     {
      "type": "mcq",
      "text": "The number of isomeric carbonyl compounds of formula C₅H₁₀O that give a positive iodoform test but do NOT reduce Tollens' reagent is",
      "options": [
-      "1",
       "4",
+      "1",
       "2",
       "3"
      ]
@@ -566,8 +566,8 @@ window.PAPER = {
      "text": "Ozonolysis of 2-methylbut-2-ene followed by Zn/H₂O gives",
      "options": [
       "two molecules of propanone",
-      "propanal and ethanal",
       "methanal and butanone",
+      "propanal and ethanal",
       "ethanal and propanone"
      ]
     },
@@ -577,8 +577,8 @@ window.PAPER = {
      "options": [
       "1.13 m",
       "2.27 m",
-      "1.11 m",
-      "0.02 m"
+      "0.02 m",
+      "1.11 m"
      ]
     },
     {
@@ -586,8 +586,8 @@ window.PAPER = {
      "text": "Consider the statements:\nA. In acidic medium MnO₄⁻ is reduced to Mn²⁺, a 5-electron change.\nB. Zn, Cd and Hg are not regarded as transition elements.\nC. Due to lanthanoid contraction, Zr and Hf have almost the same atomic radii.\nD. Cu⁺ is stable in aqueous solution.\nE. Sc³⁺ ions are colourless in aqueous solution.\nThe correct statements are",
      "options": [
       "A, B, C and E only",
-      "A, C and D only",
       "B, C, D and E only",
+      "A, C and D only",
       "A, B and D only"
      ]
     },
@@ -595,40 +595,40 @@ window.PAPER = {
      "type": "mcq",
      "text": "Λ°m (S cm² mol⁻¹) of HCl, NaCl and CH₃COONa are 426, 126 and 91 respectively. Λ°m of CH₃COOH is",
      "options": [
-      "209",
       "461",
+      "209",
       "643",
       "391"
      ]
     },
     {
      "type": "mcq",
-     "text": "Pick the INCORRECT statement about vitamins.",
+     "text": "Consider the statements:\nA. Sucrose is a non-reducing sugar.\nB. In DNA, adenine pairs with thymine through two hydrogen bonds.\nC. Denaturation of a protein destroys its primary structure.\nD. Vitamin K is a fat-soluble vitamin.\nE. Cellulose is a branched polymer of α-D-glucose.\nThe correct statements are",
      "options": [
-      "Deficiency of vitamin D causes rickets.",
-      "Vitamin K is water soluble.",
-      "Deficiency of vitamin B₁₂ causes pernicious anaemia.",
-      "Vitamin C is water soluble."
+      "B, D and E only",
+      "A, B and D only",
+      "A, B, C and D only",
+      "A, C and E only"
      ]
     },
     {
      "type": "mcq",
      "text": "The correct order of boiling points of the group 16 hydrides is",
      "options": [
-      "H₂O > H₂S > H₂Se > H₂Te",
       "H₂Te > H₂Se > H₂S > H₂O",
+      "H₂Te > H₂O > H₂Se > H₂S",
       "H₂O > H₂Te > H₂Se > H₂S",
-      "H₂Te > H₂O > H₂Se > H₂S"
+      "H₂O > H₂S > H₂Se > H₂Te"
      ]
     },
     {
      "type": "mcq",
-     "text": "The correct order of ionic radii is",
+     "text": "The correct order of electron gain enthalpy (most negative first) of O, S, F and Cl is",
      "options": [
-      "Mg²⁺ > Na⁺ > F⁻ > O²⁻",
-      "O²⁻ > F⁻ > Mg²⁺ > Na⁺",
-      "F⁻ > O²⁻ > Na⁺ > Mg²⁺",
-      "O²⁻ > F⁻ > Na⁺ > Mg²⁺"
+      "F > Cl > O > S",
+      "Cl > S > F > O",
+      "F > O > Cl > S",
+      "Cl > F > S > O"
      ]
     },
     {
@@ -636,29 +636,29 @@ window.PAPER = {
      "text": "The correct order of reactivity towards SN2 substitution is",
      "options": [
       "CH₃Br > CH₃CH₂Br > (CH₃)₂CHBr > (CH₃)₃CBr",
-      "(CH₃)₃CBr > (CH₃)₂CHBr > CH₃CH₂Br > CH₃Br",
       "CH₃CH₂Br > CH₃Br > (CH₃)₂CHBr > (CH₃)₃CBr",
-      "(CH₃)₂CHBr > CH₃CH₂Br > CH₃Br > (CH₃)₃CBr"
+      "(CH₃)₂CHBr > CH₃CH₂Br > CH₃Br > (CH₃)₃CBr",
+      "(CH₃)₃CBr > (CH₃)₂CHBr > CH₃CH₂Br > CH₃Br"
      ]
     },
     {
      "type": "mcq",
      "text": "An aqueous salt solution gives a white precipitate with dilute HCl which dissolves on heating with water. The cation present is",
      "options": [
+      "Ag⁺",
       "Hg₂²⁺",
-      "Ba²⁺",
       "Pb²⁺",
-      "Ag⁺"
+      "Ba²⁺"
      ]
     },
     {
      "type": "mcq",
      "text": "Which alcohol gives turbidity fastest with Lucas reagent?",
      "options": [
+      "2-Methylpropan-1-ol",
       "Butan-2-ol",
-      "Butan-1-ol",
       "2-Methylpropan-2-ol",
-      "2-Methylpropan-1-ol"
+      "Butan-1-ol"
      ]
     },
     {
