@@ -1,7 +1,7 @@
 window.PAPER = {
  "day": 13,
  "date": "2026-11-29",
- "title": "JEE Main Weekly Mock – Week 2 (Day 13)",
+ "title": "JEE Main Weekly Mock – Week 2 (Predicted JEE Main 2027 paper, complete syllabus, Day 13)",
  "durationMin": 180,
  "marking": {
   "correct": 4,
@@ -13,223 +13,223 @@ window.PAPER = {
    "questions": [
     {
      "type": "mcq",
-     "text": "The number of functions f : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5} such that f(f(x)) = x for every x is",
+     "text": "Let A = {1, 2, 3, 4, 5}. The number of symmetric relations on A that contain exactly 4 ordered pairs is",
      "options": [
-      "25",
-      "26",
-      "31",
-      "120"
+      "160",
+      "145",
+      "105",
+      "150"
      ]
     },
     {
      "type": "mcq",
-     "text": "Let z satisfy |z − 3 − 4i| = 2. If M and m are the maximum and minimum values of |z + 1 − i|, then M² + m² is equal to",
+     "text": "Let P = [[1, α, 3], [1, 3, 3], [2, 4, 4]]. If |adj P| = 16, then the sum of all possible values of α is",
      "options": [
-      "58",
-      "66",
-      "50",
-      "34"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The set of all real values of k for which both roots of x² − 2kx + k² + k − 5 = 0 are less than 5 is",
-     "options": [
-      "(−∞, 5]",
-      "(4, 5]",
-      "(−∞, 4)",
-      "(5, ∞)"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Let A be a 3 × 3 matrix with A² = A, A ≠ O and A ≠ I. If (I + A)⁵ = I + kA, then k is equal to",
-     "options": [
-      "32",
-      "15",
-      "63",
-      "31"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Consider the system x + y + z = 6, x + 2y + 3z = 10, x + 2y + λz = μ. The number of ordered pairs (λ, μ) with λ, μ ∈ {1, 2, …, 10} for which the system has NO solution is",
-     "options": [
-      "9",
-      "10",
-      "1",
-      "90"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The number of 5-digit numbers, with no digit repeated, formed from the digits 0, 1, 2, 3, 4, 5, 6 and divisible by 3 is",
-     "options": [
-      "744",
-      "720",
-      "600",
-      "840"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The term independent of x in the expansion of (√x/√3 + √3/(2x²))¹⁰ is",
-     "options": [
-      "5/4",
-      "45/81",
-      "5/12",
-      "10/3"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: 1·2 + 2·3 + 3·4 + … + 20·21 = 3080.\nStatement II: If the AM and HM of two positive numbers are 9 and 4, then their GM is 5.\nIn the light of the above statements, choose the correct answer.",
-     "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The number of distinct solutions of sin x + sin 3x + sin 5x = 0 in [0, π] is",
-     "options": [
-      "4",
-      "6",
       "5",
-      "3"
+      "1",
+      "6",
+      "4"
      ]
     },
     {
      "type": "mcq",
-     "text": "The equation of the bisector of the angle between the lines 3x − 4y + 7 = 0 and 12x + 5y − 2 = 0 which contains the origin is",
+     "text": "The value of Σ r/(r⁴ + r² + 1), r = 1 to 10, is",
      "options": [
-      "21x + 77y − 101 = 0",
-      "3x + 11y − 9 = 0",
-      "11x + 3y − 9 = 0",
-      "11x − 3y + 9 = 0"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "For the circles x² + y² = 4 and x² + y² − 6x − 8y + 16 = 0, let n be the number of common tangents and L the length of a direct common tangent. Then (n, L) is",
-     "options": [
-      "(4, 2√6)",
-      "(3, 2√6)",
-      "(3, √21)",
-      "(2, 2√6)"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The length of the latus rectum of an ellipse is 4 and the distance between its foci is 4√2. The eccentricity of the ellipse is",
-     "options": [
-      "1/√2",
-      "√3/2",
       "1/2",
-      "2/3"
+      "56/111",
+      "55/111",
+      "110/111"
      ]
     },
     {
      "type": "mcq",
-     "text": "The common tangents to the parabola y² = 4x and the circle x² + y² = 1/2 touch the parabola at P, Q and the circle at R, S. The area of the quadrilateral PQSR is",
+     "text": "The image of the point P(1, 2, 3) in the line (x − 6)/3 = (y − 7)/2 = (z − 7)/(−2) is Q(a, b, c). Then a + b + c is",
      "options": [
-      "15/2",
-      "3",
-      "15/4",
-      "5"
+      "28",
+      "32",
+      "21",
+      "17"
      ]
     },
     {
      "type": "mcq",
-     "text": "The value of lim (x → 0) [(1 + x)^(1/x) − e] / x is",
+     "text": "The value of ∫ x sin x/(1 + eˣ) dx from −π to π is",
      "options": [
-      "e/2",
       "0",
-      "−e",
-      "−e/2"
+      "2π",
+      "π",
+      "π/2"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: f(x) = x|x| is not differentiable at x = 0.\nStatement II: g(x) = |sin x| is non-differentiable at exactly two points in (0, 3π).\nIn the light of the above statements, choose the correct answer.",
+     "text": "A hyperbola has the same foci as the ellipse x²/25 + y²/16 = 1 and eccentricity 3/2. The length of its latus rectum is",
      "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
+      "5",
+      "5/2",
+      "9/2",
+      "10"
      ]
     },
     {
      "type": "mcq",
-     "text": "A right circular cylinder of maximum volume is inscribed in a sphere of radius R. The ratio of the volume of the cylinder to the volume of the sphere is",
+     "text": "Let a and b be unit vectors with |a + b| = √3, and c = a + 2b + 3(a × b). Then |c| is",
      "options": [
-      "2/3",
-      "1/√3",
+      "7/2",
+      "√43/2",
+      "√55/2",
+      "√55"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Let y = y(x) satisfy (x² + y²) dy = xy dx with y(1) = 1. If y(x₀) = e, then x₀ is",
+     "options": [
+      "√2 e",
+      "3e",
+      "e",
+      "√3 e"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The number of 5-letter words, with or without meaning, that can be formed using the letters of the word ASSESSMENT is",
+     "options": [
+      "2280",
+      "2275",
+      "1680",
+      "6720"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The set of all real a for which both roots of x² − (a − 3)x + a = 0 are positive is",
+     "options": [
+      "(0, 1] ∪ [9, ∞)",
+      "[9, ∞)",
+      "(3, ∞)",
+      "(9, ∞)"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A and B throw a fair die alternately, A first. The first to throw a number greater than 4 wins. The probability that A wins is",
+     "options": [
+      "2/5",
+      "9/14",
       "1/2",
-      "√(2/3)"
+      "3/5"
      ]
     },
     {
      "type": "mcq",
-     "text": "The value of ∫ from −π/2 to π/2 of x² cos x / (1 + eˣ) dx is",
+     "text": "The area (in sq. units) of the region bounded by y = x² − 2x and y = 4x − x² is",
      "options": [
-      "π²/4 − 2",
-      "π²/4 + 2",
-      "π²/2 − 4",
-      "π² − 2"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Let y = y(x) satisfy dy/dx + (2x/(1 + x²)) y = 1/(1 + x²)², with y(0) = 0. Then y(1) is equal to",
-     "options": [
-      "π/4",
-      "π/2",
-      "π/8",
-      "1/2"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "If (α, β, γ) is the image of the point P(3, 2, 5) in the line x/1 = (y − 1)/2 = (z − 2)/3, then α + β + γ is equal to",
-     "options": [
-      "10",
-      "8",
+      "18",
       "9",
+      "27/2",
       "6"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: The variance of the first 10 natural numbers is 9.25.\nStatement II: For the data 2, 4, 6, 8, 10, the mean deviation about the mean is 2.6.\nIn the light of the above statements, choose the correct answer.",
+     "text": "The number of solutions of sin 2x + cos 4x = 2 in [0, 2π] is",
      "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
+      "4",
+      "0",
+      "1",
+      "2"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "If ω = (1 + i√3)/2, then (1 + ω)⁶ is equal to",
+     "options": [
+      "27",
+      "−27i",
+      "27i",
+      "−27"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The sum of the coefficients of the even powers of x in the expansion of (1 + x + x²)¹⁰ is",
+     "options": [
+      "14762",
+      "29524",
+      "29525",
+      "59049"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A circle passes through (1, 0) and (0, 1) and its centre lies on x + y = 4. The length of the tangent from the origin to this circle is",
+     "options": [
+      "√3",
+      "2√2",
+      "3",
+      "√5"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The mean and variance of 10 observations are 15 and 9. One observation 15 is replaced by 25. The new variance is",
+     "options": [
+      "18",
+      "17",
+      "9",
+      "19"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The lines through (3, 4) that are at a distance 3 units from the origin are",
+     "options": [
+      "x = 3 and 7x − 24y + 75 = 0",
+      "only x = 3",
+      "x = 3 and 24x − 7y − 44 = 0",
+      "only 7x − 24y + 75 = 0"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The common tangents to the parabola y² = 8x and the circle x² + y² = 2 are",
+     "options": [
+      "y = 2x + 1 and y = −2x − 1",
+      "y = x + 2 and y = −x − 2",
+      "y = x − 2 and y = −x + 2",
+      "y = x + 2 only"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The number of points in (−2, 2) at which f(x) = [x²] is discontinuous ([·] = greatest integer function) is",
+     "options": [
+      "3",
+      "4",
+      "7",
+      "6"
      ]
     },
     {
      "type": "num",
-     "text": "Let R = {(x, y) : x² − 2x ≤ y ≤ 4 − x²}. The area of R (in sq. units) is ______."
+     "text": "The number of bijections f of {1, 2, 3, 4, 5} onto itself with f(1) ≠ 1 and f(2) ≠ 2 is"
     },
     {
      "type": "num",
-     "text": "If d is the shortest distance between the lines (x − 1)/2 = (y − 2)/3 = (z − 3)/4 and (x − 4)/3 = (y − 1)/4 = (z − 2)/5, then 6d² is equal to ______."
+     "text": "The system x + y + z = 6, x + 2y + 3z = 14, 2x + 5y + λz = μ has infinitely many solutions. Then λ + μ is"
     },
     {
      "type": "num",
-     "text": "Bag A has 3 red and 5 black balls; bag B has 4 red and 4 black balls. A die is thrown: if it shows 1 or 2, two balls are drawn from A without replacement, otherwise two balls are drawn from B. Both balls drawn are red. If the probability that they came from bag A is 1/k, then k is equal to ______."
+     "text": "Three numbers in G.P. have sum 21 and the sum of their squares 189. The product of the three numbers is"
     },
     {
      "type": "num",
-     "text": "The number of 3 × 3 symmetric matrices with entries from {0, 1} such that the sum of all nine entries is 5 is ______."
+     "text": "The lines x/2 = y/3 = z/4 and (x − 1)/3 = (y − 2)/4 = (z − 3)/5 intersect at the point P. If O is the origin, then OP² is"
     },
     {
      "type": "num",
-     "text": "Let A(1, 1, 1), B(2, 3, 4) and C(4, 3, 2) be the vertices of a triangle. If h is the length of the altitude from A to BC, then h² is equal to ______."
+     "text": "The value of ∫ x[x] dx from 0 to 4 ([·] = greatest integer function) is"
     }
    ]
   },
@@ -238,223 +238,223 @@ window.PAPER = {
    "questions": [
     {
      "type": "mcq",
-     "text": "If the speed of light c, Planck's constant h and the gravitational constant G are taken as fundamental quantities, the dimensional formula of time is",
+     "text": "Given below are two statements:\nStatement I: The Young's modulus of a wire depends on its length and area of cross-section.\nStatement II: The elastic potential energy stored per unit volume of a stretched wire is ½ × stress × strain.\nIn the light of the above statements, choose the correct answer.",
      "options": [
-      "h^(1/2) G^(1/2) c^(−3/2)",
-      "h^(1/2) G^(1/2) c^(−5/2)",
-      "h^(−1/2) G^(1/2) c^(5/2)",
-      "h G c^(−5)"
+      "Both Statement I and Statement II are true",
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Statement I is false but Statement II is true"
      ]
     },
     {
      "type": "mcq",
-     "text": "A particle is projected with speed 20 m/s such that its horizontal range is 4√3 times its maximum height. The radius of curvature of its path at the highest point is (g = 10 m/s²)",
+     "text": "Water flows steadily through a horizontal pipe whose cross-section narrows from A to A/2. The pressure difference between the wide and narrow parts is 4500 Pa (ρ = 1000 kg/m³). The speed of water in the wide part is",
      "options": [
-      "10 m",
-      "20√3 m",
-      "30 m",
-      "40 m"
+      "3 m/s",
+      "1 m/s",
+      "√3 m/s",
+      "√6 m/s"
      ]
     },
     {
      "type": "mcq",
-     "text": "Block A (2 kg) rests on block B (4 kg) which lies on a frictionless floor. The coefficient of friction between A and B is 0.3 (static = kinetic). A horizontal force of 30 N is applied on B. The acceleration of B relative to A is (g = 10 m/s²)",
+     "text": "An equiconvex lens (μ = 1.5) of focal length 20 cm has one face silvered. It behaves as a concave mirror of focal length",
      "options": [
-      "3 m/s²",
-      "5 m/s²",
-      "6 m/s²",
-      "2 m/s²"
+      "5 cm",
+      "10 cm",
+      "20 cm",
+      "6.67 cm"
      ]
     },
     {
      "type": "mcq",
-     "text": "A neutron makes a head-on elastic collision with a stationary carbon-12 nucleus, and then, moving back, makes a second identical head-on elastic collision with another stationary carbon-12 nucleus. The fraction of its initial kinetic energy that the neutron still has is",
+     "text": "Five measurements of the time period of a pendulum are 2.63 s, 2.56 s, 2.42 s, 2.71 s and 2.80 s. The mean absolute error and the percentage error are about",
      "options": [
-      "(11/13)²",
-      "(12/13)⁴",
-      "(11/13)⁴",
-      "1 − (48/169)²"
+      "0.11 s and 4%",
+      "0.11 s and 2%",
+      "0.054 s and 2%",
+      "0.22 s and 8%"
      ]
     },
     {
      "type": "mcq",
-     "text": "A solid sphere and a thin ring are released from rest at the top of the same inclined plane and roll without slipping. The ratio of the time taken by the sphere to that taken by the ring to reach the bottom is",
+     "text": "Given below are two statements: one is labelled Assertion A and the other is labelled Reason R.\nAssertion A: When a dielectric slab is inserted into a charged capacitor that is disconnected from the battery, the energy stored decreases.\nReason R: The charge stays constant while the capacitance increases.\nChoose the correct answer.",
      "options": [
-      "√(10/7)",
-      "√(7/10)",
-      "7/10",
-      "√(14/15)"
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
      ]
     },
     {
      "type": "mcq",
-     "text": "A satellite of mass m is placed in a circular orbit at height R above the earth's surface (R = radius of earth). E₂ is the energy needed to put it into this orbit from the surface, and E₁ is the minimum additional energy needed to make it escape from the orbit. Then E₁/E₂ is",
+     "text": "A hydrogen atom emits a photon in the transition n = 4 → n = 2. This photon falls on a metal of work function 2.0 eV. The maximum kinetic energy of the emitted photoelectrons is",
      "options": [
-      "1/3",
-      "1/2",
-      "3",
-      "2/3"
+      "2.55 eV",
+      "0.55 eV",
+      "1.40 eV",
+      "0.85 eV"
      ]
     },
     {
      "type": "mcq",
-     "text": "Twenty-seven identical rain drops, each falling with terminal velocity v, coalesce into a single drop. Which of the following is correct?",
+     "text": "A proton and an α-particle with the SAME kinetic energy move in circles in the same uniform magnetic field. The ratio of their radii r_p : r_α is",
      "options": [
-      "Terminal velocity 3v; surface energy becomes one-ninth",
-      "Terminal velocity 27v; surface energy becomes one-third",
-      "Terminal velocity 9v; surface energy becomes one-third",
-      "Terminal velocity 9v; surface energy becomes one-ninth"
+      "1 : √2",
+      "2 : 1",
+      "1 : 1",
+      "1 : 2"
      ]
     },
     {
      "type": "mcq",
-     "text": "One mole of a monatomic ideal gas is taken through a cycle: A(P₀, V₀) → B(2P₀, V₀) at constant volume, B → C(2P₀, 2V₀) at constant pressure, and C → A along a straight line on the P–V diagram. The efficiency of the cycle is",
+     "text": "In YDSE the two slit widths are in the ratio 4 : 1. The ratio of maximum to minimum intensity in the pattern is",
      "options": [
-      "1/12",
-      "2/13",
-      "1/6",
-      "1/13"
+      "4",
+      "16",
+      "25/9",
+      "9"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: The rms speed of O₂ molecules at 127 °C is equal to the rms speed of H₂ molecules at −248 °C.\nStatement II: For a diatomic gas at very high temperature with vibrational modes active, Cv = 7R/2 and γ = 9/7.\nIn the light of the above statements, choose the correct answer.",
+     "text": "Consider the statements:\nA. In forward bias the width of the depletion layer of a p-n junction decreases.\nB. A Zener diode is used as a voltage regulator in reverse breakdown.\nC. A photodiode is operated mainly in forward bias.\nD. The band gap of silicon is larger than that of germanium.\nE. The colour of light from an LED is decided by the band gap of its semiconductor.\nThe correct statements are",
      "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
+      "A, B, D and E only",
+      "A, B and C only",
+      "A, C, D and E only",
+      "B, C and D only"
      ]
     },
     {
      "type": "mcq",
-     "text": "A spring of force constant k is cut into two parts with lengths in the ratio 1 : 2. A block of mass m on a smooth horizontal surface is attached between the two parts, whose other ends are fixed to rigid walls. The time period of small oscillations is",
+     "text": "A ball of mass m moving with speed u collides head-on and elastically with a stationary ball of mass 2m. The fraction of its kinetic energy transferred to the second ball is",
      "options": [
-      "2π√(m/k)",
-      "(2π/3)√(2m/k)",
-      "2π√(2m/3k)",
-      "(π/3)√(m/k)"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "A string of length 1 m fixed at both ends has linear mass density 0.01 kg/m. Two consecutive resonant frequencies of the string are 420 Hz and 490 Hz. The tension in the string is",
-     "options": [
-      "49 N",
-      "98 N",
-      "392 N",
-      "196 N"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "A non-conducting solid sphere of radius R carries charge Q uniformly through its volume. E₁ and E₂ are the field magnitudes at r = R/2 and r = 2R, and V₀, V_s are the potentials at the centre and at the surface. Then (E₁/E₂, V₀/V_s) is",
-     "options": [
-      "(2, 3/2)",
-      "(1/2, 3/2)",
-      "(2, 2/3)",
-      "(4, 3/2)"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "A 10 μF parallel-plate capacitor is charged by a 12 V battery and then disconnected. A dielectric slab (K = 3) of thickness equal to half the plate separation and full plate area is then inserted. The energy stored in the capacitor",
-     "options": [
-      "increases by 360 μJ",
-      "increases by 240 μJ",
-      "decreases by 240 μJ",
-      "decreases by 480 μJ"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "In a network, AB = 2 Ω, BC = 4 Ω, AD = 4 Ω, DC = 8 Ω, and a 5 Ω resistor connects B and D. A cell of emf 12 V and internal resistance 1 Ω is connected between A and C. The current through the 4 Ω resistor AD is",
-     "options": [
-      "1.6 A",
-      "0.8 A",
-      "2.4 A",
-      "0.6 A"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "A wire of fixed length carries current I. When bent into a square loop, the field at its centre is B₁; when bent into a circular loop, the field at its centre is B₂. The ratio B₁/B₂ is",
-     "options": [
-      "π²/(8√2)",
-      "4√2/π²",
-      "8√2/π²",
-      "2√2/π"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "A horizontal conducting rod of length 0.5 m and mass 0.2 kg slides without friction down two vertical conducting rails joined at the top through a 2 Ω resistor. A horizontal magnetic field of 0.8 T is perpendicular to the plane of the rails. The terminal speed of the rod and the power dissipated at that speed are (g = 10 m/s²)",
-     "options": [
-      "25 m/s, 50 W",
-      "25 m/s, 25 W",
-      "12.5 m/s, 25 W",
-      "50 m/s, 100 W"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "A series LCR circuit has R = 10 Ω, L = 0.1 H and C = 10 μF, connected to a 100 V (rms) variable-frequency source. Match List-I with List-II.\nList-I: (A) Resonant angular frequency (B) Quality factor (C) Bandwidth Δω (D) rms voltage across L at resonance\nList-II: (I) 10 (II) 100 rad/s (III) 1000 V (IV) 1000 rad/s",
-     "options": [
-      "A-IV, B-I, C-II, D-III",
-      "A-IV, B-II, C-I, D-III",
-      "A-II, B-I, C-IV, D-III",
-      "A-IV, B-I, C-III, D-II"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Light falls normally on one face of a prism of refractive index √2. For light to emerge from the second face, the refracting angle A must be less than α. When A = 30°, the deviation is δ. Then (α, δ) is",
-     "options": [
-      "(45°, 30°)",
-      "(45°, 15°)",
-      "(60°, 15°)",
-      "(30°, 15°)"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "In a YDSE, the two slits have widths in the ratio 1 : 4 (intensity ∝ width). At a point on the screen where the path difference is λ/3, the intensity, as a fraction of the maximum intensity, is",
-     "options": [
-      "1/4",
-      "3/4",
+      "2/3",
+      "4/9",
       "1/9",
-      "1/3"
+      "8/9"
      ]
     },
     {
      "type": "mcq",
-     "text": "A Zener diode of breakdown voltage 6 V is connected across a 600 Ω load. This combination is connected through a 300 Ω series resistor to a 15 V dc supply. The current through the Zener diode and the power dissipated in it are",
+     "text": "Given below are two statements:\nStatement I: In an adiabatic process the work done by an ideal gas equals the decrease in its internal energy.\nStatement II: In an isothermal expansion of an ideal gas no heat is absorbed.\nIn the light of the above statements, choose the correct answer.",
      "options": [
-      "20 mA, 0.12 W",
-      "30 mA, 0.18 W",
-      "10 mA, 0.06 W",
-      "20 mA, 0.18 W"
+      "Both Statement I and Statement II are true",
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Statement I is false but Statement II is true"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A 1 m metal rod rotates at 20 rad/s about an axis through its MIDPOINT, perpendicular to the rod and parallel to a uniform field B = 0.5 T. The emf between the two ENDS of the rod is",
+     "options": [
+      "5 V",
+      "0",
+      "1.25 V",
+      "2.5 V"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A 4 kg block rests on a rough horizontal floor (μs = 0.5, μk = 0.4, g = 10 m/s²). A horizontal push of 15 N acts on it. The friction force on the block is",
+     "options": [
+      "16 N",
+      "20 N",
+      "15 N",
+      "0"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A stone is thrown horizontally at 10 m/s from the top of a tower (g = 10 m/s²). At the instant its displacement makes 45° with the horizontal, the angle of its velocity with the horizontal is",
+     "options": [
+      "60°",
+      "tan⁻¹ 2",
+      "tan⁻¹(1/2)",
+      "45°"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The electric field amplitude of a plane EM wave in vacuum is 6 V/m. Its magnetic field amplitude and average intensity are",
+     "options": [
+      "1.8 × 10⁹ T and 0.048 W/m²",
+      "2 × 10⁻⁸ T and 0.096 W/m²",
+      "2 × 10⁻⁸ T and 0.024 W/m²",
+      "2 × 10⁻⁸ T and 0.048 W/m²"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Given below are two statements: one is labelled Assertion A and the other is labelled Reason R.\nAssertion A: At a fixed frequency above threshold, the photoelectric current increases with the intensity of light.\nReason R: The maximum kinetic energy of photoelectrons increases with intensity.\nChoose the correct answer.",
+     "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A spring of force constant k with a mass m attached has period T. The spring is cut into three equal parts and two of them are joined in parallel to hold the same mass. The new period is",
+     "options": [
+      "T√(2/3)",
+      "T/6",
+      "T/√3",
+      "T/√6"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The ratio of the rms speed of O₂ at 127 °C to that of He at 27 °C is",
+     "options": [
+      "√6 : 1",
+      "2 : √6",
+      "1 : √6",
+      "1 : 6"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Samples A (T½ = 10 days) and B (T½ = 20 days) start with equal numbers of nuclei. After 40 days the ratio of their ACTIVITIES A : B is",
+     "options": [
+      "1 : 2",
+      "1 : 8",
+      "1 : 4",
+      "2 : 1"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A satellite of mass m circles the earth (mass M, radius R) at a height R above the surface. The minimum extra energy needed for it to escape from this orbit is",
+     "options": [
+      "GMm/(2R)",
+      "GMm/R",
+      "GMm/(4R)",
+      "GMm/(8R)"
      ]
     },
     {
      "type": "num",
-     "text": "When light of wavelength λ falls on a metal surface, the stopping potential is V. When light of wavelength 2λ is used, the stopping potential becomes V/4. The threshold wavelength of the metal is nλ. The value of n is ______."
+     "text": "Thin lenses L₁ (f = +20 cm) and L₂ (f = −20 cm) are coaxial and 20 cm apart. An object is 30 cm to the left of L₁. The distance (in cm) of the final image from L₂ is"
     },
     {
      "type": "num",
-     "text": "The wavelength of the first line of the Balmer series of He⁺ is λ₁ and the shortest wavelength of the Lyman series of hydrogen is λ₂. If λ₁/λ₂ = x/5, then x is ______."
+     "text": "To find g with a pendulum, L = 100 cm is measured to 1 mm and the time of 50 oscillations (about 100 s) is measured with a watch of resolution 0.1 s. If the maximum percentage error in g is x/10, then x is"
     },
     {
      "type": "num",
-     "text": "An equiconvex lens (μ = 1.5, radius of curvature of each face 20 cm) is silvered on one face. The distance (in cm) from the lens at which an object must be placed so that its image coincides with the object is ______."
+     "text": "A charge +q is at x = 0 and −4q at x = 5 m. Let P be the point on the x-axis (at finite distance) where the electric field is zero, and Q the point between the charges where the potential is zero. The distance PQ (in m) is"
     },
     {
      "type": "num",
-     "text": "A uniform disc of mass 2 kg and radius 0.5 m rotates about its axis at 20 rad/s. A ring of mass 1 kg and radius 0.5 m is gently placed coaxially on it and both rotate together. The loss of kinetic energy (in J) is ______."
+     "text": "A uniform rod of mass 3 kg and length 1 m is pivoted at one end and released from rest in the horizontal position. If its angular speed on reaching the vertical position is ω, then ω² (in rad²/s²) is (g = 10 m/s²)"
     },
     {
      "type": "num",
-     "text": "A nucleus of mass number 240 at rest, with binding energy per nucleon 7.6 MeV, splits into two fragments of mass number 120 each, with binding energy per nucleon 8.5 MeV. The kinetic energy (in MeV) of each fragment is ______."
+     "text": "Two identical cells (emf 12 V, internal resistance 1 Ω each) are connected in parallel across a variable external resistor. The maximum power (in W) that can be delivered to the resistor is"
     }
    ]
   },
@@ -463,223 +463,223 @@ window.PAPER = {
    "questions": [
     {
      "type": "mcq",
-     "text": "1.84 g of a mixture of CaCO₃ and MgCO₃ on strong heating leaves 0.96 g of residue. The percentage by mass of CaCO₃ in the mixture is",
+     "text": "Arrange H₂O, HC≡CH, NH₃ and CH₄ in decreasing order of acidic strength.",
      "options": [
-      "45.7%",
-      "54.3%",
-      "50.0%",
-      "62.5%"
+      "HC≡CH > H₂O > NH₃ > CH₄",
+      "H₂O > HC≡CH > NH₃ > CH₄",
+      "H₂O > NH₃ > HC≡CH > CH₄",
+      "NH₃ > H₂O > HC≡CH > CH₄"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: The total number of electrons in an atom that can have n = 3 and m_l = 0 is 6.\nStatement II: For n = 4, the maximum number of electrons having l = 2 and m_s = +½ is 10.\nIn the light of the above statements, choose the correct answer.",
+     "text": "The total number of geometrical isomers of CH₃–CH=CH–CH=CH–CH=CH–CH₃ is",
      "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
+      "3",
+      "6",
+      "4",
+      "8"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: In I₃⁻, the central iodine is sp³d hybridised and the ion is bent.\nStatement II: ClF₃ is T-shaped with two lone pairs on chlorine.\nIn the light of the above statements, choose the correct answer.",
+     "text": "Match List-I with List-II.\nList-I (complex): A. [Fe(CN)₆]⁴⁻  B. [Fe(H₂O)₆]²⁺  C. [Cr(NH₃)₆]³⁺  D. [Cu(NH₃)₄]²⁺\nList-II (unpaired electrons): I. 0  II. 4  III. 3  IV. 1\nChoose the correct answer.",
      "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The correct increasing order of bond length of O₂⁺, O₂, O₂⁻ and O₂²⁻, and the number of paramagnetic species among them, are",
-     "options": [
-      "O₂⁺ < O₂ < O₂⁻ < O₂²⁻; 3",
-      "O₂⁺ < O₂ < O₂⁻ < O₂²⁻; 2",
-      "O₂²⁻ < O₂⁻ < O₂ < O₂⁺; 3",
-      "O₂ < O₂⁺ < O₂⁻ < O₂²⁻; 4"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Match List-I (element) with List-II (first ionisation enthalpy in kJ mol⁻¹).\nList-I: (A) N (B) O (C) F (D) Ne\nList-II: (I) 1314 (II) 1402 (III) 1681 (IV) 2081",
-     "options": [
+      "A-III, B-II, C-I, D-IV",
       "A-I, B-II, C-III, D-IV",
-      "A-II, B-I, C-IV, D-III",
       "A-II, B-I, C-III, D-IV",
-      "A-III, B-I, C-II, D-IV"
+      "A-I, B-II, C-IV, D-III"
      ]
     },
     {
      "type": "mcq",
-     "text": "Choose the correct statements:\n(A) Enthalpy and entropy are state functions; heat and work are path functions.\n(B) For one mole of an ideal gas, Cp − Cv = R.\n(C) For a reversible adiabatic expansion of an ideal gas, ΔS(system) = 0.\n(D) ΔG = 0 indicates that the process is spontaneous.\n(E) For free expansion of an ideal gas into vacuum in an isolated container, q = 0, w = 0, ΔU = 0 and ΔS = 0.",
+     "text": "The volume of O₂ at STP needed for complete combustion of a mixture of 10 mL propane and 10 mL ethene is",
+     "options": [
+      "50 mL",
+      "65 mL",
+      "100 mL",
+      "80 mL"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The solubility of AgCl (Ksp = 1.8 × 10⁻¹⁰) in 0.01 M NaCl solution is",
+     "options": [
+      "1.34 × 10⁻⁵ M",
+      "1.8 × 10⁻⁸ M",
+      "1.34 × 10⁻⁷ M",
+      "1.8 × 10⁻¹⁰ M"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Benzenediazonium chloride is converted into fluorobenzene by",
+     "options": [
+      "KI solution",
+      "CuCl/HCl",
+      "H₃PO₂ and water",
+      "HBF₄, then heating"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Given below are two statements:\nStatement I: An electron with n = 3 can have l = 2.\nStatement II: A 4f orbital has three angular nodes.\nIn the light of the above statements, choose the correct answer.",
+     "options": [
+      "Both Statement I and Statement II are true",
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Statement I is false but Statement II is true"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The number of isomeric carbonyl compounds of formula C₅H₁₀O that give a positive iodoform test but do NOT reduce Tollens' reagent is",
+     "options": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Given below are two statements: one is labelled Assertion A and the other is labelled Reason R.\nAssertion A: BF₃ is planar while NF₃ is pyramidal.\nReason R: In BF₃ boron has no lone pair, whereas in NF₃ nitrogen has one lone pair.\nChoose the correct answer.",
+     "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Given below are two statements:\nStatement I: For H₂(g) + Cl₂(g) → 2HCl(g), ΔH = ΔU.\nStatement II: For C(s) + O₂(g) → CO₂(g), ΔH < ΔU.\nIn the light of the above statements, choose the correct answer.",
+     "options": [
+      "Both Statement I and Statement II are true",
+      "Both Statement I and Statement II are false",
+      "Statement I is true but Statement II is false",
+      "Statement I is false but Statement II is true"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Ozonolysis of 2-methylbut-2-ene followed by Zn/H₂O gives",
+     "options": [
+      "two molecules of propanone",
+      "propanal and ethanal",
+      "methanal and butanone",
+      "ethanal and propanone"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "The relative lowering of vapour pressure of an aqueous solution of a non-volatile solute is 0.02. The molality of the solution is about",
+     "options": [
+      "1.13 m",
+      "2.27 m",
+      "1.11 m",
+      "0.02 m"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Consider the statements:\nA. In acidic medium MnO₄⁻ is reduced to Mn²⁺, a 5-electron change.\nB. Zn, Cd and Hg are not regarded as transition elements.\nC. Due to lanthanoid contraction, Zr and Hf have almost the same atomic radii.\nD. Cu⁺ is stable in aqueous solution.\nE. Sc³⁺ ions are colourless in aqueous solution.\nThe correct statements are",
      "options": [
       "A, B, C and E only",
-      "A, B and C only",
-      "B, D and E only",
-      "A and D only"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "0.4 mol CH₃COOH and 0.1 mol NaOH are dissolved in water to make 1 L of solution. pKa of CH₃COOH = 4.74 and log 3 = 0.48. The pH of the solution is",
-     "options": [
-      "5.22",
-      "4.74",
-      "4.44",
-      "4.26"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The EMF of the cell Pt | H₂(1 bar) | HA (0.1 M) || H⁺(1 M) | H₂(1 bar) | Pt is 0.177 V at 298 K (2.303RT/F = 0.059 V). The dissociation constant Ka of the weak monobasic acid HA is",
-     "options": [
-      "1 × 10⁻⁵",
-      "1 × 10⁻⁶",
-      "1 × 10⁻³",
-      "1 × 10⁻⁴"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: For a first order reaction, the time required for 99.9% completion is about 10 times its half-life.\nStatement II: For a zero order reaction, the half-life is directly proportional to the initial concentration.\nIn the light of the above statements, choose the correct answer.",
-     "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: The depression in freezing point of a 0.1 m aqueous solution of K₄[Fe(CN)₆] that is 50% dissociated is 0.558 K (Kf of water = 1.86 K kg mol⁻¹).\nStatement II: Among equimolal aqueous solutions of glucose, NaCl and BaCl₂ (complete dissociation), the BaCl₂ solution has the lowest vapour pressure and the lowest boiling point.\nIn the light of the above statements, choose the correct answer.",
-     "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The correct increasing order of the wavelength of light absorbed by the following complexes is",
-     "options": [
-      "[CoF₆]³⁻ < [Co(H₂O)₆]³⁺ < [Co(NH₃)₆]³⁺ < [Co(CN)₆]³⁻",
-      "[Co(CN)₆]³⁻ < [Co(NH₃)₆]³⁺ < [Co(H₂O)₆]³⁺ < [CoF₆]³⁻",
-      "[Co(NH₃)₆]³⁺ < [Co(CN)₆]³⁻ < [Co(H₂O)₆]³⁺ < [CoF₆]³⁻",
-      "[Co(CN)₆]³⁻ < [Co(H₂O)₆]³⁺ < [Co(NH₃)₆]³⁺ < [CoF₆]³⁻"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Choose the correct statements:\n(A) [Co(NH₃)₄Cl₂]⁺ shows two geometrical isomers.\n(B) Square planar [Pt(NH₃)₂Cl₂] shows optical isomerism.\n(C) [Co(en)₃]³⁺ is optically active.\n(D) [Co(NH₃)₃Cl₃] exists as fac and mer isomers, both optically inactive.\n(E) [Ni(CO)₄] is square planar and diamagnetic.",
-     "options": [
-      "A, B and C only",
-      "C, D and E only",
-      "A and E only",
-      "A, C and D only"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: One mole of acidified K₂Cr₂O₇ oxidises three moles of Fe²⁺ to Fe³⁺.\nStatement II: In neutral or faintly alkaline medium, MnO₄⁻ is reduced to MnO₂.\nIn the light of the above statements, choose the correct answer.",
-     "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "Choose the correct statements:\n(A) Thermal stability: NH₃ > PH₃ > AsH₃.\n(B) Boiling point: H₂O > H₂Te > H₂Se > H₂S.\n(C) H₃PO₃ is a tribasic acid.\n(D) Fluorine has the most negative electron gain enthalpy among the halogens.\n(E) Bond dissociation enthalpy: Cl₂ > Br₂ > F₂ > I₂.",
-     "options": [
-      "A, B and E only",
       "A, C and D only",
-      "B, C and E only",
-      "A, B, D and E only"
+      "B, C, D and E only",
+      "A, B and D only"
      ]
     },
     {
      "type": "mcq",
-     "text": "Match List-I (anion) with List-II (test).\nList-I: (A) NO₃⁻ (B) SO₄²⁻ (C) S²⁻ (D) Cl⁻\nList-II: (I) Red-orange vapours on heating with K₂Cr₂O₇ and conc. H₂SO₄ (II) Violet colour with sodium nitroprusside (III) Brown ring with FeSO₄ and conc. H₂SO₄ (IV) White precipitate with BaCl₂, insoluble in dil. HCl",
+     "text": "Λ°m (S cm² mol⁻¹) of HCl, NaCl and CH₃COONa are 426, 126 and 91 respectively. Λ°m of CH₃COOH is",
      "options": [
-      "A-III, B-II, C-IV, D-I",
-      "A-III, B-IV, C-II, D-I",
-      "A-I, B-IV, C-II, D-III",
-      "A-III, B-IV, C-I, D-II"
+      "209",
+      "461",
+      "643",
+      "391"
      ]
     },
     {
      "type": "mcq",
-     "text": "The correct increasing order of acid strength of butanoic acid (I), 2-chlorobutanoic acid (II), 3-chlorobutanoic acid (III) and 4-chlorobutanoic acid (IV) is",
+     "text": "Pick the INCORRECT statement about vitamins.",
      "options": [
-      "II < III < IV < I",
-      "I < III < IV < II",
-      "IV < III < II < I",
-      "I < IV < III < II"
+      "Deficiency of vitamin D causes rickets.",
+      "Vitamin K is water soluble.",
+      "Deficiency of vitamin B₁₂ causes pernicious anaemia.",
+      "Vitamin C is water soluble."
      ]
     },
     {
      "type": "mcq",
-     "text": "2-Bromo-2-methylbutane is heated with potassium tert-butoxide in tert-butanol. The major product is",
+     "text": "The correct order of boiling points of the group 16 hydrides is",
      "options": [
-      "2-methylbut-1-ene",
-      "2-methylbut-2-ene",
-      "2-methylbutan-2-ol",
-      "3-methylbut-1-ene"
+      "H₂O > H₂S > H₂Se > H₂Te",
+      "H₂Te > H₂Se > H₂S > H₂O",
+      "H₂O > H₂Te > H₂Se > H₂S",
+      "H₂Te > H₂O > H₂Se > H₂S"
      ]
     },
     {
      "type": "mcq",
-     "text": "Benzene —(CH₃Cl / anhyd. AlCl₃)→ A —(KMnO₄ / H⁺, Δ)→ B —(NH₃, Δ)→ C —(Br₂ / NaOH)→ D. The product D is",
+     "text": "The correct order of ionic radii is",
      "options": [
-      "benzamide",
-      "benzonitrile",
-      "benzylamine",
-      "aniline"
+      "Mg²⁺ > Na⁺ > F⁻ > O²⁻",
+      "O²⁻ > F⁻ > Mg²⁺ > Na⁺",
+      "F⁻ > O²⁻ > Na⁺ > Mg²⁺",
+      "O²⁻ > F⁻ > Na⁺ > Mg²⁺"
      ]
     },
     {
      "type": "mcq",
-     "text": "A mixture of formaldehyde and benzaldehyde is treated with concentrated NaOH. The products are",
+     "text": "The correct order of reactivity towards SN2 substitution is",
      "options": [
-      "CH₃OH + C₆H₅COONa",
-      "HCOONa + C₆H₅CH₂OH",
-      "HCOONa + CH₃OH",
-      "C₆H₅COONa + C₆H₅CH₂OH"
+      "CH₃Br > CH₃CH₂Br > (CH₃)₂CHBr > (CH₃)₃CBr",
+      "(CH₃)₃CBr > (CH₃)₂CHBr > CH₃CH₂Br > CH₃Br",
+      "CH₃CH₂Br > CH₃Br > (CH₃)₂CHBr > (CH₃)₃CBr",
+      "(CH₃)₂CHBr > CH₃CH₂Br > CH₃Br > (CH₃)₃CBr"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: Glucose forms an addition product with NaHSO₃ and gives a positive Schiff's test.\nStatement II: Glucose pentaacetate reacts with hydroxylamine, showing the presence of a free –CHO group.\nIn the light of the above statements, choose the correct answer.",
+     "text": "An aqueous salt solution gives a white precipitate with dilute HCl which dissolves on heating with water. The cation present is",
      "options": [
-      "Both Statement I and Statement II are correct",
-      "Both Statement I and Statement II are incorrect",
-      "Statement I is correct but Statement II is incorrect",
-      "Statement I is incorrect but Statement II is correct"
+      "Hg₂²⁺",
+      "Ba²⁺",
+      "Pb²⁺",
+      "Ag⁺"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Which alcohol gives turbidity fastest with Lucas reagent?",
+     "options": [
+      "Butan-2-ol",
+      "Butan-1-ol",
+      "2-Methylpropan-2-ol",
+      "2-Methylpropan-1-ol"
      ]
     },
     {
      "type": "num",
-     "text": "The number of species having zero dipole moment among the following is ______.\nCO₂, SO₂, BF₃, NF₃, CCl₄, CHCl₃, XeF₄, SF₄, PCl₅, H₂O"
+     "text": "0.50 g of an organic compound was analysed by Kjeldahl's method. The ammonia evolved was absorbed in 10 mL of 1 M H₂SO₄, which was just neutralised. The percentage of nitrogen in the compound is"
     },
     {
      "type": "num",
-     "text": "The total number of unpaired electrons in [Fe(CN)₆]³⁻, [Fe(H₂O)₆]²⁺, [Ni(CO)₄], [NiCl₄]²⁻ and [Co(NH₃)₆]³⁺ is ______."
+     "text": "The total number of unpaired electrons in [Fe(CN)₆]³⁻, [MnCl₄]²⁻, [Co(NH₃)₆]³⁺, [Ni(CN)₄]²⁻ and [CoCl₄]²⁻ taken together is"
     },
     {
      "type": "num",
-     "text": "Enthalpies of combustion (kJ mol⁻¹): C(graphite) = −393.5, H₂(g) = −285.8, C₂H₆(g) = −1560.0. The magnitude of the standard enthalpy of formation of C₂H₆(g), in kJ mol⁻¹ (nearest integer), is ______."
+     "text": "250 mL of a solution contains 4.9 g of H₂SO₄. The volume of water (in mL) to be added to 100 mL of this solution to make it 0.25 N is"
     },
     {
      "type": "num",
-     "text": "The first order gas-phase decomposition A(g) → 2B(g) + C(g) is started with pure A at 200 mm Hg in a closed vessel at constant temperature. After 30 min the total pressure is 500 mm Hg. The half-life of the reaction (in min) is ______."
+     "text": "A buffer is 0.1 M in NH₃ and 0.1 M in NH₄Cl (pKb of NH₃ = 4.74). If its pH is x/100, then x is"
     },
     {
      "type": "num",
-     "text": "The number of amines among the following that react with Hinsberg's reagent to give a product soluble in aqueous KOH is ______.\nmethylamine, dimethylamine, trimethylamine, aniline, N-methylaniline, N,N-dimethylaniline, benzylamine, ethylamine, diethylamine, p-toluidine"
+     "text": "A first-order reaction is 75% complete in 30 min. The time (in min, nearest integer) for 99.9% completion is"
     }
    ]
   }
