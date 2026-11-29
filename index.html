@@ -76,7 +76,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v13</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v14</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -123,6 +123,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     <li>Numerical questions కి answer ని keypad తో టైప్ చేయాలి (integer).</li>
     <li>Marking: సరైనదానికి +4, తప్పుకు −1, వదిలేస్తే 0.</li>
     <li>మధ్యలో power పోయినా, app close అయినా, అప్పటివరకు ఇచ్చిన answers పోవు. మళ్లీ open చేస్తే అక్కడి నుంచే continue అవుతుంది.</li>
+    <li><b>Submit చివరి 15 నిమిషాల్లో మాత్రమే</b> open అవుతుంది. అప్పటివరకు skip చేసిన questions ని మళ్లీ try చేయండి — Submit ముందు వదిలేసిన questions list చూపిస్తుంది.</li>
     <li>Submit చేయగానే answers నాన్నకి వెళ్తాయి. సాయంత్రం 6 గంటలకు report వస్తుంది.</li>
   </ol>
   <div class="legend">
@@ -140,6 +141,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 <div class="screen" id="sExam"><div class="wrap">
   <div class="main">
     <div class="tabs" id="tabs"></div>
+    <div id="remind" class="banner" style="display:none"></div>
     <div class="qarea">
       <div class="qhead"><span id="qNo"></span><small id="qType"></small></div>
       <div class="qtext" id="qText"></div>
@@ -153,7 +155,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
       <span class="sp"></span>
       <button onclick="go(cur-1)" id="bBack">&lt;&lt; Back</button>
       <button onclick="go(cur+1)" id="bNext">Next &gt;&gt;</button>
-      <button class="blue" onclick="showSummary()">Submit</button>
+      <button class="blue" id="bSubmit" onclick="showSummary()">Submit</button>
     </div>
   </div>
   <div class="side">
@@ -166,8 +168,9 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 <div class="screen" id="sSum"><div class="box">
   <h2>Exam Summary</h2>
   <table class="sum" id="sumTbl"></table>
-  <p>Submit చేసాక answers మార్చలేరు. Submit చేయాలా?</p>
-  <button class="blue" onclick="submitExam(false)">Yes, Submit</button>
+  <div id="skipBox"></div>
+  <p id="sumAsk">Submit చేసాక answers మార్చలేరు. Submit చేయాలా?</p>
+  <button class="blue" id="bYes" onclick="submitExam(false)">Yes, Submit</button>
   <button onclick="backToExam()">No, go back</button>
 </div></div>
 
@@ -288,7 +291,7 @@ function build(){
 }
 function startExam(){if(istDate()<CFG.openFrom){home();return}
   if(!$('agree').checked){alert('Instructions చదివి tick చేయండి');return}
-  build();submitted=false;
+  build();submitted=false;reminded=false;
   var saved=ls('jee_prog_'+pid(P));
   if(saved&&saved.st.length===Q.length){st=saved.st;cur=saved.cur;endAt=saved.endAt;}
   else{st=Q.map(function(){return{ans:null,marked:false,visited:false,t:0}});cur=0;endAt=Date.now()+P.durationMin*60e3;}
@@ -299,9 +302,27 @@ function startExam(){if(istDate()<CFG.openFrom){home();return}
   var f=function(){
     var left=Math.max(0,endAt-Date.now()),m=Math.floor(left/60e3),s=Math.floor(left%60e3/1e3);
     $('timer').textContent='Time Left: '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-    if(left<=0){clearInterval(tick);account();submitExam(true)}
+    if(left<=0){clearInterval(tick);account();submitExam(true);return}
+    lockUI(left);
   };
   f();tick=setInterval(f,500);
+}
+var LOCK_MS=15*60e3,reminded=false;
+function lockLeft(){return Math.max(0,endAt-Date.now()-Math.min(LOCK_MS,P.durationMin*60e3))}
+function skippedList(){var r=[];Q.forEach(function(q,i){if(st[i].ans===null)r.push(i)});return r}
+function skipLinks(list){
+  var h='';P.sections.forEach(function(s,si){
+    var a=list.filter(function(i){return Q[i].sec===si});
+    if(a.length)h+='<p><b>'+esc(s.name)+'</b> ('+a.length+'): '+a.map(function(i){return '<button onclick="jumpTo('+i+')">'+(i+1)+'</button>'}).join(' ')+'</p>';
+  });return h}
+function jumpTo(i){$('remind').style.display='none';show('sExam');qStart=Date.now();cur=i;render();persist()}
+function lockUI(left){
+  var b=$('bSubmit');if(!b)return;
+  var lk=lockLeft();
+  if(lk>0){b.textContent='🔒 Submit ('+Math.ceil(lk/60e3)+' min)';b.title='Submit చివరి 15 నిమిషాల్లో మాత్రమే'}
+  else{b.textContent='Submit';b.title=''}
+  if(lk<=0&&!reminded&&left>0){reminded=true;var sk=skippedList();
+    if(sk.length){$('remind').innerHTML='⏰ <b>చివరి 15 నిమిషాలు.</b> ఇంకా <b>'+sk.length+'</b> questions answer చేయలేదు — ప్రతి దాన్ని ఒక్కసారి చదవండి (2 options eliminate అయితే / method తెలిస్తే attempt చేయండి):'+skipLinks(sk)+'<button onclick="$(\'remind\').style.display=\'none\'">Close</button>';$('remind').style.display='block'}}
 }
 function persist(){if(P&&!submitted)ls('jee_prog_'+pid(P),{st:st,cur:cur,endAt:endAt})}
 function account(){var now=Date.now();st[cur].t+=Math.round((now-qStart)/1e3);qStart=now}
@@ -365,7 +386,14 @@ function showSummary(){
     Q.forEach(function(q,i){if(q.sec!==si)return;t++;var x=status(i);if(x==='an'||x==='am')an++;if(x==='na')na++;if(x==='mr'||x==='am')mr++;if(x==='')nv++});
     h+='<tr><td>'+esc(s.name)+'</td><td>'+t+'</td><td>'+an+'</td><td>'+na+'</td><td>'+mr+'</td><td>'+nv+'</td></tr>';
   });
-  $('sumTbl').innerHTML=h;show('sSum');
+  $('sumTbl').innerHTML=h;
+  var sk=skippedList(),lk=lockLeft();
+  var sh=sk.length?'<div class="banner">📝 <b>'+sk.length+' questions answer చేయలేదు</b> (number నొక్కితే ఆ question కి వెళ్తుంది):'+skipLinks(sk)+'</div>':'<p class="ok">అన్ని questions answer చేశారు ✔</p>';
+  if(lk>0){sh='<div class="banner warn">🔒 <b>Submit ఇంకా lock లో ఉంది.</b> చివరి 15 నిమిషాల్లో మాత్రమే submit చేయొచ్చు — ఇంకా '+Math.ceil(lk/60e3)+' నిమిషాలు. ఈ time లో వదిలేసిన questions మళ్లీ చూడండి.</div>'+sh}
+  $('skipBox').innerHTML=sh;
+  $('bYes').style.display=lk>0?'none':'';
+  $('sumAsk').style.display=lk>0?'none':'';
+  show('sSum');
 }
 function backToExam(){show('sExam');qStart=Date.now();render()}
 function buildResult(){
@@ -377,6 +405,7 @@ function buildResult(){
       answer:a===null?null:(q.type==='mcq'?LETTERS[a]:q.type==='multi'?a.slice().sort().map(function(k){return LETTERS[k]}).join(''):String(a)),marked:st[i].marked,visited:st[i].visited,timeSec:st[i].t}})};
 }
 function submitExam(auto){
+  if(!auto&&lockLeft()>0){showSummary();return}
   if(!auto)account();
   clearInterval(tick);submitted=true;buildResult();
   ls('jee_done_'+pid(P),true);ls('jee_prog_'+pid(P),null);ls('jee_last',result);
