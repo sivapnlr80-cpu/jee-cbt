@@ -23,26 +23,6 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "The sides of a triangle lie along the lines x + 2y − 5 = 0, 3x + y − 15 = 0 and 2x − y = 0. If H is the orthocentre and G the centroid of the triangle, then HG² is equal to",
-     "options": [
-      "10/9",
-      "20/9",
-      "40/9",
-      "10"
-     ]
-    },
-    {
-     "type": "mcq",
-     "text": "The point P(α, α²) lies strictly inside the triangle formed by the lines y − 4 = 0, x + y = 0 and 3x − y − 2 = 0. Then the set of all possible values of α is",
-     "options": [
-      "(−2, 2)",
-      "(−2, −1) ∪ (1, 2)",
-      "(−1, 0) ∪ (1, 2)",
-      "(−2, −1) ∪ (0, 1)"
-     ]
-    },
-    {
-     "type": "mcq",
      "text": "Let C be the circle passing through the points of intersection of the circle x² + y² − 4x − 2y − 4 = 0 and the line x − 2y + 1 = 0, and cutting the circle x² + y² − 2x = 0 orthogonally. The length of the chord of C intercepted on the y-axis is",
      "options": [
       "10",
@@ -53,7 +33,7 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: The circle drawn on any focal chord of the parabola y² = 16x as diameter touches the line x + 4 = 0.\nStatement II: If one end of a focal chord of the parabola y² = 16x is (1, 4), then the length of this focal chord is 25 and the tangents at its ends intersect at (−4, −6).\nIn the light of the above statements, choose the correct answer.",
+     "text": "Given below are two statements:\nStatement I: The circle drawn on any focal chord of the parabola y² = 16x as diameter touches the line x + 4 = 0.\nStatement II: If one end of a focal chord of the parabola y² = 16x is (1, 4), then the length of this focal chord is 25 and the tangents at its ends intersect at (−4, 6).\nIn the light of the above statements, choose the correct answer.",
      "options": [
       "Both Statement I and Statement II are true",
       "Both Statement I and Statement II are false",
@@ -63,12 +43,12 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "The normal to the parabola y² = 8x at the point P(8, 8) meets the parabola again at Q. The length PQ is",
+     "text": "Assertion (A): The normal to the parabola y² = 8x at P(8, 8) meets the parabola again at Q, and PQ = 10√5.\nReason (R): The normal at the point (at₁², 2at₁) of the parabola y² = 4ax meets the parabola again at the point with parameter t₂ = −t₁ − 2/t₁.\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
      "options": [
-      "5√5",
-      "10√5",
-      "12√5",
-      "4√10"
+      "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+      "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+      "(A) is true but (R) is false",
+      "(A) is false but (R) is true"
      ]
     },
     {
@@ -83,12 +63,32 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "The number of points (x, y), with both x and y integers, lying STRICTLY inside the region common to the circle x² + y² = 25 and the parabola y² = 4x (i.e. y² < 4x and x² + y² < 25) is",
+     "text": "For the parabola y² = 12x, match List-I with List-II.\nList-I:\nA. Length of the focal chord inclined at 60° to the x-axis\nB. Length of the latus rectum\nC. Length of the chord intercepted on the line y = x\nD. Length of the focal chord one end of which is (12, 12)\nList-II:\nI. 12√2\nII. 75/4\nIII. 12\nIV. 16\nChoose the correct answer from the options given below:",
      "options": [
-      "26",
-      "18",
-      "20",
-      "24"
+      "A-III, B-IV, C-I, D-II",
+      "A-IV, B-III, C-I, D-II",
+      "A-IV, B-III, C-II, D-I",
+      "A-I, B-III, C-IV, D-II"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "lim (x → 0) [1 − cos 2x · √(cos 4x) · e^(x³)] / (x sin x) is equal to",
+     "options": [
+      "10",
+      "3",
+      "6",
+      "7"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Let ω = (1 + i√3)/2. If n is the least positive integer for which (1 + ω)ⁿ is a positive real number, then n and (1 + ω)ⁿ are respectively",
+     "options": [
+      "6 and 27",
+      "3 and 3√3",
+      "12 and 4096",
+      "12 and 729"
      ]
     },
     {
@@ -97,23 +97,13 @@ window.PAPER = {
     },
     {
      "type": "num",
-     "text": "The chord of the parabola y² = 8x whose mid-point is (10, 8) meets the parabola at P and Q. If the tangents to the parabola at P and Q meet at T, then the area (in sq. units) of triangle PQT is ______."
+     "text": "The system of equations x + y + z = 5, x + 2y + 4z = 11, 3x + 5y + λz = μ has infinitely many solutions. Then μ − λ is equal to ______."
     }
    ]
   },
   {
    "name": "Physics",
    "questions": [
-    {
-     "type": "mcq",
-     "text": "An ideal gas is kept in a container. Its pressure is doubled and its temperature is raised from 27 °C to 927 °C. The mean free path λ and the collision frequency Z of a molecule change as follows:",
-     "options": [
-      "λ doubles, Z doubles",
-      "λ halves, Z is unchanged",
-      "λ doubles, Z is unchanged",
-      "λ is unchanged, Z doubles"
-     ]
-    },
     {
      "type": "mcq",
      "text": "Given below are two statements:\nStatement I: At temperature T, the average kinetic energy per molecule of every ideal gas is (3/2)kT.\nStatement II: For a fixed amount of an ideal gas kept at constant volume, the rms speed of its molecules doubles when its pressure becomes four times.\nIn the light of the above statements, choose the correct answer.",
@@ -156,16 +146,6 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "A uniform thin ring of radius R hangs on a horizontal nail passing through a point on its rim. T₁ is its period of small oscillations in its own plane and T₂ its period of small oscillations perpendicular to its own plane. The ratio T₁/T₂ is",
-     "options": [
-      "2/√3",
-      "√3/2",
-      "√2",
-      "√(3/2)"
-     ]
-    },
-    {
-     "type": "mcq",
      "text": "At t = 0, the y–x graph (snapshot) of a sinusoidal wave travelling in the +x direction on a string shows two successive crests at x = 10 cm and x = 50 cm, amplitude 4 mm. The wave speed is 8 m/s. At t = 0, the particle of the string at x = 20 cm is",
      "options": [
       "at its mean position and at rest",
@@ -176,12 +156,32 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "A sonometer wire is stretched by a solid block hanging from it. The fundamental frequency of the wire is 250 Hz when the block is in air, 200 Hz when the block is completely immersed in water and 150 Hz when it is completely immersed in a liquid L (the vibrating length is kept the same). The relative density of the liquid L is",
+     "text": "Inputs A and B are fed simultaneously to a NOR gate and to an AND gate. The outputs of these two gates are fed to a NOR gate, whose output Y is fed, together with the input A, to a NAND gate giving the final output Z. Then Z = 0",
      "options": [
-      "25/9",
-      "16/9",
-      "2",
-      "9/16"
+      "only when A = 1, B = 0",
+      "only when A = 0, B = 1",
+      "only when A = B = 1",
+      "only when A = B = 0"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "A thin crown-glass prism of angle 5° (μ_yellow = 1.52, μ_violet − μ_red = 0.020) is combined with a thin flint-glass prism (μ_yellow = 1.65, μ_violet − μ_red = 0.040) so that the combination produces NO NET DEVIATION of yellow light. The magnitude of the net angular dispersion produced by the combination is",
+     "options": [
+      "0.26°",
+      "0.06°",
+      "0.10°",
+      "zero"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Assertion (A): Two wires of the same material, the second having twice the length and twice the radius of the first, are stretched by equal loads. The extension of the second wire is half that of the first.\nReason (R): The Young's modulus of the second wire is four times that of the first because its area of cross-section is four times.\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
+     "options": [
+      "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+      "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+      "(A) is true but (R) is false",
+      "(A) is false but (R) is true"
      ]
     },
     {
@@ -197,16 +197,6 @@ window.PAPER = {
   {
    "name": "Chemistry",
    "questions": [
-    {
-     "type": "mcq",
-     "text": "For the octahedral complex ion [Cr(C₂O₄)(NH₃)₂Br₂]⁻, let x be the number of geometrical isomers and y the total number of stereoisomers (geometrical + optical). Then (x, y) is",
-     "options": [
-      "(2, 3)",
-      "(3, 4)",
-      "(3, 5)",
-      "(4, 6)"
-     ]
-    },
     {
      "type": "mcq",
      "text": "Given below are two statements:\nStatement I: [Fe(H₂O)₆]³⁺ is an outer-orbital (sp³d²) complex with a spin-only magnetic moment of about 5.92 BM.\nStatement II: [Co(C₂O₄)₃]³⁻ is a high-spin complex with four unpaired electrons.\nIn the light of the above statements, choose the correct answer.",
@@ -241,20 +231,20 @@ window.PAPER = {
      "type": "mcq",
      "text": "Which of the following pairs of complexes have the SAME spin-only magnetic moment AND the SAME hybridisation of the central metal?",
      "options": [
-      "[Fe(CN)₆]³⁻ and [Mn(CN)₆]³⁻",
-      "[Fe(CN)₆]⁴⁻ and [Ni(CO)₄]",
       "[CoF₆]³⁻ and [Fe(H₂O)₆]²⁺",
+      "[Fe(CN)₆]⁴⁻ and [Ni(CO)₄]",
+      "[Fe(CN)₆]³⁻ and [Mn(CN)₆]³⁻",
       "[Mn(CN)₆]⁴⁻ and [Cu(NH₃)₄]²⁺"
      ]
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements:\nStatement I: Among HF, HCl, HBr and HI, HF has the highest boiling point but is the weakest acid in water.\nStatement II: The bond dissociation enthalpies of the halogens follow the order Cl₂ > Br₂ > F₂ > I₂.\nIn the light of the above statements, choose the correct answer.",
+     "text": "Assertion (A): The bond dissociation enthalpy of F₂ is lower than that of Cl₂.\nReason (R): Fluorine has a more negative electron gain enthalpy than chlorine.\nIn the light of the above statements, choose the most appropriate answer from the options given below.",
      "options": [
-      "Both Statement I and Statement II are true",
-      "Both Statement I and Statement II are false",
-      "Statement I is true but Statement II is false",
-      "Statement I is false but Statement II is true"
+      "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+      "Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+      "(A) is true but (R) is false",
+      "(A) is false but (R) is true"
      ]
     },
     {
@@ -269,12 +259,22 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "The correct DECREASING order of bond angle in the molecules Cl₂O, H₂O, OF₂ and H₂S is",
+     "text": "Which of the following statements is INCORRECT? (All gases ideal; ΔH − ΔU = Δn_g RT.)",
      "options": [
-      "H₂O > Cl₂O > OF₂ > H₂S",
-      "H₂O > OF₂ > Cl₂O > H₂S",
-      "OF₂ > H₂O > Cl₂O > H₂S",
-      "Cl₂O > H₂O > OF₂ > H₂S"
+      "For CaCO₃(s) → CaO(s) + CO₂(g), ΔH > ΔU",
+      "For C(graphite) + ½O₂(g) → CO(g), ΔH > ΔU",
+      "For N₂(g) + 3H₂(g) → 2NH₃(g), ΔH < ΔU",
+      "For H₂(g) + I₂(s) → 2HI(g), ΔH = ΔU"
+     ]
+    },
+    {
+     "type": "mcq",
+     "text": "Deca-2,4,6,8-tetraene can exist in how many different cis/trans (E/Z) isomeric forms?",
+     "options": [
+      "16",
+      "10",
+      "8",
+      "12"
      ]
     },
     {
