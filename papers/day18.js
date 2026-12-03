@@ -190,7 +190,7 @@ window.PAPER = {
     },
     {
      "type": "num",
-     "text": "A wire of linear mass density 2.5 g/m is stretched horizontally between two fixed points 62.5 cm apart. Its tension is provided by a solid block of mass 8 kg and density 5000 kg/m³ hanging from it through a light string over a smooth pulley, with the block completely immersed in water (density 1000 kg/m³). The frequency (in Hz) of the fundamental mode of transverse vibration of the wire is ______. (g = 10 m/s²)"
+     "text": "A horizontal wire of linear mass density 2.5 g/m is fixed at one end, passes over a smooth pulley 62.5 cm away, and carries at its other end a solid block of mass 8 kg and density 5000 kg/m³ that hangs completely immersed in water (density 1000 kg/m³). The frequency (in Hz) of the fundamental mode of transverse vibration of the 62.5 cm horizontal segment is ______. (g = 10 m/s²)"
     }
    ]
   },
