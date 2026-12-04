@@ -76,7 +76,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v14</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v15</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -117,12 +117,13 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <h2>Instructions</h2>
   <p id="instMeta"></p>
   <ol>
-    <li>Timer పైన కుడివైపు ఉంటుంది. Time అయిపోగానే paper దానంతట అదే submit అవుతుంది.</li>
-    <li>Option select చేసాక <b>Save &amp; Next</b> నొక్కితేనే answer save అవుతుంది.</li>
-    <li><b>Mark for Review</b> చేసిన question ని తర్వాత మళ్లీ చూడొచ్చు. Answer ఇచ్చి mark చేసినా ఆ answer evaluate అవుతుంది.</li>
-    <li>Numerical questions కి answer ని keypad తో టైప్ చేయాలి (integer).</li>
-    <li>Marking: సరైనదానికి +4, తప్పుకు −1, వదిలేస్తే 0.</li>
-    <li>మధ్యలో power పోయినా, app close అయినా, అప్పటివరకు ఇచ్చిన answers పోవు. మళ్లీ open చేస్తే అక్కడి నుంచే continue అవుతుంది.</li>
+    <li><b>NTA General Instructions:</b> The clock is set at the server. The countdown timer at the top right shows the time left; when it reaches zero the examination ends by itself.</li>
+    <li>The Question Palette shows the status of each question: Not Visited, Not Answered, Answered, Marked for Review, and Answered &amp; Marked for Review. An answer that is Marked for Review <b>will be evaluated</b>.</li>
+    <li>To answer a multiple-choice question, click the option (1), (2), (3) or (4), then <b>Save &amp; Next</b>. Selecting an option without saving does not record the answer. To change an answer, choose another option and save again; <b>Clear Response</b> removes it.</li>
+    <li>Numerical Value questions: enter the answer <b>only with the on-screen virtual numeric keypad</b> (round off to the nearest integer when the question says so).</li>
+    <li>Subject-specific instructions (Physics / Chemistry / Mathematics): <b>Section A</b> – 20 multiple-choice questions, one correct option, +4 correct, −1 wrong, 0 unanswered / marked-for-review-without-answer. <b>Section B</b> – 5 numerical questions, all compulsory, +4 correct, −1 wrong, 0 unanswered. (Daily papers use the same rules with 8 + 2 questions per subject.)</li>
+    <li>You can move between subjects with the tabs and to any question by clicking its number in the palette; this does not save the current answer.</li>
+<li>మధ్యలో power పోయినా, app close అయినా, అప్పటివరకు ఇచ్చిన answers పోవు. మళ్లీ open చేస్తే అక్కడి నుంచే continue అవుతుంది.</li>
     <li><b>Submit చివరి 15 నిమిషాల్లో మాత్రమే</b> open అవుతుంది. అప్పటివరకు skip చేసిన questions ని మళ్లీ try చేయండి — Submit ముందు వదిలేసిన questions list చూపిస్తుంది.</li>
     <li>Submit చేయగానే answers నాన్నకి వెళ్తాయి. సాయంత్రం 6 గంటలకు report వస్తుంది.</li>
   </ol>
@@ -185,6 +186,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 <script>
 var CFG={owner:'sivapnlr80-cpu',repo:'jee-results',start:'2026-11-17',first:3,openFrom:'2026-11-19'};
 var LETTERS=['A','B','C','D'];
+function OL(k){return isAdv(P)?LETTERS[k]:String(k+1)}
 var P=null,Q=[],st=[],cur=0,tick=null,submitted=false,result=null,endAt=0,qStart=0;
 function $(i){return document.getElementById(i)}
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});$('timer').style.display=id==='sExam'?'inline-block':'none'}
@@ -335,22 +337,22 @@ function status(i){var x=st[i];if(!x.visited)return'';if(x.marked)return x.ans!=
 function render(){
   var q=Q[cur];st[cur].visited=true;
   P.sections.forEach(function(s,i){$('tab'+i).classList.toggle('cur',i===q.sec)});
-  $('qNo').textContent='Question '+(cur+1);
-  $('qType').textContent=isAdv(P)?({mcq:'Single Correct · +3 / −1',multi:'One or More Correct · +4 (partial +3/+2/+1) / −2',num:'Numerical (2 decimals) · +4 / 0'}[q.type]||''):(q.type==='mcq'?'Section A · Single Correct (MCQ)':'Section B · Numerical Value')+' · +4 / −1';
+  $('qNo').textContent='Question No. '+(cur+1);
+  $('qType').textContent=isAdv(P)?({mcq:'Single Correct · +3 / −1',multi:'One or More Correct · +4 (partial +3/+2/+1) / −2',num:'Numerical (2 decimals) · +4 / 0'}[q.type]||''):(q.type==='mcq'?'Section A · Multiple Choice (single correct)':'Section B · Numerical Value (enter using the on-screen keypad)')+' · Marks for correct answer: 4 · Negative mark: 1';
   $('qText').textContent=q.text;
   var a=st[cur].ans,h='';
   if(q.type==='mcq'){
-    q.options.forEach(function(o,k){h+='<label class="opt"><input type="radio" name="o" value="'+k+'"'+(a===k?' checked':'')+'><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
+    q.options.forEach(function(o,k){h+='<label class="opt"><input type="radio" name="o" value="'+k+'"'+(a===k?' checked':'')+'><span><b>('+OL(k)+')</b> '+esc(o)+'</span></label>'});
   }else if(q.type==='multi'){
     q.options.forEach(function(o,k){h+='<label class="opt"><input type="checkbox" name="o" value="'+k+'"'+(a&&a.indexOf(k)>=0?' checked':'')+'><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
     h+='<p class="muted">ఒకటి కంటే ఎక్కువ correct ఉండొచ్చు. ఖచ్చితంగా తెలిసినవి మాత్రమే tick చేయండి (ఒక wrong option = −2).</p>';
   }else{
-    h='<div class="num"><input type="text" id="numIn" inputmode="decimal" autocomplete="off" value="'+(a===null?'':esc(a))+'"><div class="keypad">';
+    h='<div class="num"><input type="text" id="numIn" readonly inputmode="none" autocomplete="off" value="'+(a===null?'':esc(a))+'"><div class="keypad">';
     ['7','8','9','4','5','6','1','2','3','0','.','-'].forEach(function(k){h+='<button type="button" onclick="kp(\''+k+'\')">'+k+'</button>'});
     h+='<button type="button" onclick="kp(\'bs\')" style="grid-column:span 2">Backspace</button><button type="button" onclick="kp(\'clr\')">Clear</button></div></div>';
   }
   $('qBody').innerHTML=h;
-  var n=$('numIn');if(n)n.oninput=function(){n.value=n.value.replace(/[^0-9.\-]/g,'')};
+  
   $('bBack').disabled=cur===0;$('bNext').disabled=cur===Q.length-1;
   palette();
 }
