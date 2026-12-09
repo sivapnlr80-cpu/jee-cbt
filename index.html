@@ -76,7 +76,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v15</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v16</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -91,7 +91,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <h2 id="homeTitle"></h2>
   <div id="homeBody"></div>
   <div id="syncBox"></div>
-  <div id="repBanner"></div>
+  <div id="repBanner"></div><div id="colBanner"></div>
   <div id="focusBox"></div>
   <div id="advBox"></div>
   <div id="pending"></div>
@@ -249,7 +249,7 @@ function home(){
   if(istDate()<CFG.openFrom){$('oldDays').innerHTML='';$('pending').innerHTML='';repBanner();syncStatus();syncReports();
     $('homeBody').innerHTML='<p class="warn"><b>Day '+CFG.first+' paper రేపు ('+CFG.openFrom.split('-').reverse().join('-')+') ఉదయం open అవుతుంది.</b></p><p>ఇప్పుడు attempt చేయకూడదు. రేపు Day '+CFG.first+', ఎల్లుండి Day '+(CFG.first+1)+'.</p>';
     retryT=setTimeout(home,300000);return}
-  oldDays(n);pending(n);repBanner();focusCard();advCard();syncStatus();syncReports();
+  oldDays(n);pending(n);repBanner();colBanner();focusCard();advCard();syncStatus();syncReports();
   if(ls('jee_done_'+n)){$('homeBody').innerHTML='<p class="ok"><b>ఈరోజు paper submit అయిపోయింది ✔</b></p><p>సాయంత్రం 6 గంటలకు report నాన్నకి వెళ్తుంది. రేపు ఉదయం కొత్త paper వస్తుంది.</p>';return}
   $('homeBody').innerHTML='<p>ఈరోజు paper load అవుతోంది...</p>';
   loadPaper(n).then(function(p){ready(p);prefetchPapers()}).catch(function(){
@@ -495,9 +495,10 @@ function renderReports(S,day){
     ch.forEach(function(c){h+='<tr><td>'+esc(c.n)+'</td><td><div class="bar"><i style="width:'+c.acc+'%;background:'+(c.acc<60?'#c0392b':c.acc<85?'#e67e22':'#2e8b57')+'"></i></div> '+c.acc+'%</td><td>'+c.t+'</td><td>'+c.w+'</td><td>'+c.s+'</td></tr>'});
     h+='</table>';
   }
-  h+='<div id="advRep"></div><h3>Day-wise reports</h3><div class="chips">'+D.map(function(d){return '<button id="dc'+d.day+'" onclick="dayDetail('+d.day+')">Day '+d.day+' · '+d.total+'</button>'}).join('')+'</div><div id="dayDet"></div>';
+  h+='<div id="colRep"></div><div id="advRep"></div><h3>Day-wise reports</h3><div class="chips">'+D.map(function(d){return '<button id="dc'+d.day+'" onclick="dayDetail('+d.day+')">Day '+d.day+' · '+d.total+'</button>'}).join('')+'</div><div id="dayDet"></div>';
   $('repBody').innerHTML=h;
   loadPlan().then(function(pl){if($('trackBox'))$('trackBox').innerHTML=trackerHtml(pl)}).catch(function(){});
+  ghRaw('reports/college-summary.json').then(function(C){if($('colRep'))$('colRep').innerHTML=colHtml(C)}).catch(function(){});
   ghRaw('reports/adv-summary.json').then(function(A){if($('advRep'))$('advRep').innerHTML=advHtml(A)}).catch(function(){});
   var pick=day||L.day;if(pick)dayDetail(pick);
 }
@@ -541,7 +542,7 @@ var curDay=null;
 function showDay(n){
   curDay=n;show('sDay');$('dayBody').innerHTML='<p>Load అవుతోంది...</p>';
   ghText('reports/'+(typeof n==='string'?n:'day'+n)+'.md').then(function(t){$('dayBody').innerHTML=md(t);window.scrollTo(0,0)})
-    .catch(function(){$('dayBody').innerHTML='<p class="warn">'+(typeof n==='string'?'Advanced':'Day '+n)+' report ఇంకా రాలేదు లేదా internet లేదు.</p>'});
+    .catch(function(){$('dayBody').innerHTML='<p class="warn">'+(typeof n==='string'?'ఈ':'Day '+n)+' report ఇంకా రాలేదు లేదా internet లేదు.</p>'});
 }
 function ghText(path){
   return fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/'+path+'?t='+Date.now(),{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}})
@@ -643,6 +644,20 @@ function advCard(){
   });
 }
 function openAdv(id){loadPaper(id).then(function(p){P=p;openInst()}).catch(function(){alert('Advanced paper దొరకలేదు')})}
+function colHtml(C){
+  if(!C||!C.papers||!C.papers.length)return '';
+  var h='<h3>🏫 College papers (Narayana) – analysis</h3><table class="t"><tr><th>Date</th><th>Paper</th><th>Score</th><th>Attempted</th><th>Wrong</th><th>Maths</th><th>Physics</th><th>Chemistry</th><th></th></tr>';
+  C.papers.slice().reverse().forEach(function(p){var s=function(n){var x=p.sections[n];return x?x.marks:'—'};
+    h+='<tr><td>'+p.date+'</td><td>'+esc(p.title)+'</td><td><b>'+p.total+'</b>/'+p.maxMarks+'</td><td>'+p.attempted+'</td><td>'+p.wrong+'</td><td>'+s('Mathematics')+'</td><td>'+s('Physics')+'</td><td>'+s('Chemistry')+'</td><td><button class="pri" onclick="showDay(\''+p.id+'\')">Report</button></td></tr>'});
+  return h+'</table>';
+}
+function colBanner(){
+  if(!cfg().token||!$('colBanner'))return;
+  ghRaw('reports/college-summary.json').then(function(C){
+    var p=C.papers[C.papers.length-1];if(!p||ls('jee_seen_col_'+p.id)){$('colBanner').innerHTML='';return}
+    $('colBanner').innerHTML='<div class="gen">🏫 <b>College '+esc(p.title)+' analysis ready</b> <span class="muted">'+p.date+'</span> <button class="pri" onclick="ls(\'jee_seen_col_'+p.id+'\',1);showDay(\''+p.id+'\')">Read</button></div>';
+  }).catch(function(){});
+}
 function advHtml(A){
   if(!A||!A.papers||!A.papers.length)return '';
   var h='<h3>🚀 JEE Advanced ladder (వేరే track — Main score లో కలవదు)</h3><p>Level '+A.level+' → next paper Level '+A.nextLevel+' · best '+A.best+'%</p><table class="t"><tr><th>Week</th><th>Level</th><th>Score</th><th>%</th><th>Maths</th><th>Physics</th><th>Chemistry</th><th></th></tr>';
