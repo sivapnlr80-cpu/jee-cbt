@@ -76,7 +76,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v17</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v18</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -95,7 +95,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <div id="focusBox"></div>
   <div id="advBox"></div>
   <div id="pending"></div>
-  <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button></p>
+  <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button> <button class="blue" onclick="openCollege()">🏫 College paper reports</button></p>
   <p id="queueMsg"></p>
   <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
     <div class="days" id="oldDays"></div>
@@ -654,9 +654,14 @@ function colHtml(C){
 function colBanner(){
   if(!cfg().token||!$('colBanner'))return;
   ghRaw('reports/college-summary.json').then(function(C){
-    var p=C.papers[C.papers.length-1];if(!p||ls('jee_seen_col_'+p.id)){$('colBanner').innerHTML='';return}
-    $('colBanner').innerHTML='<div class="gen">🏫 <b>College '+esc(p.title)+' analysis ready</b> <span class="muted">'+p.date+'</span> <button class="pri" onclick="ls(\'jee_seen_col_'+p.id+'\',1);showDay(\''+p.id+'\')">Read</button></div>';
-  }).catch(function(){});
+    var p=C.papers[C.papers.length-1];if(!p){$('colBanner').innerHTML='';return}
+    $('colBanner').innerHTML='<div class="gen">🏫 <b>College '+esc(p.title)+' report</b> <span class="muted">'+p.date+' · '+p.total+'/'+p.maxMarks+'</span> <button class="pri" onclick="showDay(\''+p.id+'\')">Read</button></div>';
+  }).catch(function(e){$('colBanner').innerHTML='<div class="gen">🏫 College report load కాలేదు (error '+esc(String(e))+') <button onclick="colBanner()">Retry</button></div>'});
+}
+function openCollege(){
+  show('sRep');$('repBody').innerHTML='<div id="colRep"><p>Load అవుతోంది...</p></div>';
+  ghRaw('reports/college-summary.json').then(function(C){$('colRep').innerHTML=colHtml(C)||'<p>College reports ఇంకా లేవు.</p>'})
+    .catch(function(e){$('colRep').innerHTML='<p class="warn">College reports load కాలేదు (error '+esc(String(e))+'). Internet check చేసి మళ్లీ try చేయండి.</p>'});
 }
 function advHtml(A){
   if(!A||!A.papers||!A.papers.length)return '';
