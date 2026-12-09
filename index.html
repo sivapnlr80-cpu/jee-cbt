@@ -76,7 +76,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v16</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v17</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -471,7 +471,7 @@ function openReports(day){
 function renderReports(S,day){
   var D=S.days,L=D[D.length-1],P=D.length>1?D[D.length-2]:null,prevs=D.slice(0,-1);
   var best=Math.max.apply(null,D.map(pct)),avgP=avgOf(D,pct);
-  var h='<div class="kpis">'+
+  var h='<div id="colRep"></div><div class="kpis">'+
     kpi(L.total+'/'+L.maxMarks,'Day '+L.day+' score',P?delta(pct(L),pct(P),'% vs Day '+P.day):'')+
     kpi(L.accuracy+'%','Accuracy (correct ÷ attempted)',P?delta(L.accuracy,P.accuracy,'%'):'')+
     kpi(L.attempted+'/'+(L.attempted+L.skipped),'Attempted',P?delta(L.attempted/(L.attempted+L.skipped)*100,P.attempted/(P.attempted+P.skipped)*100,'%'):'')+
@@ -495,7 +495,7 @@ function renderReports(S,day){
     ch.forEach(function(c){h+='<tr><td>'+esc(c.n)+'</td><td><div class="bar"><i style="width:'+c.acc+'%;background:'+(c.acc<60?'#c0392b':c.acc<85?'#e67e22':'#2e8b57')+'"></i></div> '+c.acc+'%</td><td>'+c.t+'</td><td>'+c.w+'</td><td>'+c.s+'</td></tr>'});
     h+='</table>';
   }
-  h+='<div id="colRep"></div><div id="advRep"></div><h3>Day-wise reports</h3><div class="chips">'+D.map(function(d){return '<button id="dc'+d.day+'" onclick="dayDetail('+d.day+')">Day '+d.day+' · '+d.total+'</button>'}).join('')+'</div><div id="dayDet"></div>';
+  h+='<div id="advRep"></div><h3>Day-wise reports</h3><div class="chips">'+D.map(function(d){return '<button id="dc'+d.day+'" onclick="dayDetail('+d.day+')">Day '+d.day+' · '+d.total+'</button>'}).join('')+'</div><div id="dayDet"></div>';
   $('repBody').innerHTML=h;
   loadPlan().then(function(pl){if($('trackBox'))$('trackBox').innerHTML=trackerHtml(pl)}).catch(function(){});
   ghRaw('reports/college-summary.json').then(function(C){if($('colRep'))$('colRep').innerHTML=colHtml(C)}).catch(function(){});
