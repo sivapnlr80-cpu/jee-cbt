@@ -2,7 +2,7 @@
 # Usage: python3 book/build.py book/formula-book.md book.html
 import sys, re, subprocess, datetime
 md, out = sys.argv[1], sys.argv[2]
-upd = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime('%d %b %Y')
+upd = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)).strftime('%d %b %Y')
 frag = subprocess.run(['pandoc', md, '-f', 'gfm', '-t', 'html'], capture_output=True, text=True, check=True).stdout
 # drop the H1 + updated line (shown in the header instead)
 frag = re.sub(r'<h1[^>]*>.*?</h1>', '', frag, count=1, flags=re.S)
@@ -73,7 +73,7 @@ td.st{width:34px;text-align:center;cursor:pointer;font-size:18px;color:#e67e22;u
  @media (max-width:700px){tr{border-color:#36414f} td{border-bottom-color:#2b333e}}
 }
 </style></head><body>
-<header><button onclick="location.href='./'">← Home</button><b>📘 Formula Book</b><span id="upd">Updated ' + upd + '</span><button id="bF" onclick="toggleF()">Formula దాచు</button><button id="bS" onclick="toggleS()">★ మాత్రమే</button>
+<header><button onclick="location.href='./'">← Home</button><b>📘 Formula Book</b><span id="upd">Updated ''' + upd + '''</span><button id="bF" onclick="toggleF()">Formula దాచు</button><button id="bS" onclick="toggleS()">★ మాత్రమే</button>
 <select id="toc" onchange="if(this.value){location.hash=this.value;this.selectedIndex=0}"><option value="">Chapters ▾</option></select>
 <input id="q" type="search" placeholder="Search: Zener, pKa…"></header>
 <main id="book">''' + howto + frag + '''</main>
