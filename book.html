@@ -1,0 +1,2297 @@
+<!doctype html>
+<html lang="te"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formula Book · Teju</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",Arial,sans-serif;background:#eef1f5;color:#222}
+header{position:sticky;top:0;z-index:5;background:#1f4e8c;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header b{font-size:17px;flex:1;min-width:150px}
+button,select,input{font:inherit;padding:6px 10px;border:1px solid #999;background:#f6f6f6;border-radius:4px;color:#222}
+header button.on{background:#e67e22;color:#fff;border-color:#e67e22}
+#q{flex:1;min-width:120px}#toc{max-width:260px}
+main{max-width:1100px;margin:14px auto;background:#fff;padding:16px 20px;border-radius:6px;box-shadow:0 1px 4px #0002}
+h2{color:#1f4e8c;border-bottom:2px solid #1f4e8c;padding-bottom:4px;margin-top:28px;scroll-margin-top:110px}
+h3{color:#2e5b97;margin:20px 0 6px;scroll-margin-top:110px}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:14px}
+th{background:#e8edf4;text-align:left}
+th,td{border:1px solid #ccd3dd;padding:6px 8px;vertical-align:top}
+tr.hit td{background:#fff8d6}
+td.st{width:34px;text-align:center;cursor:pointer;font-size:18px;color:#e67e22;user-select:none}
+.hideF td.fcol{color:transparent;background:repeating-linear-gradient(45deg,#eef1f5,#eef1f5 6px,#e3e8ef 6px,#e3e8ef 12px)}
+.hideF tr.show td.fcol{color:inherit;background:#eaf6ec}
+.howto{background:#eef6ff;border:1px solid #b9d3f3;border-radius:6px;padding:10px 14px;margin-bottom:10px}
+.muted{color:#666;font-size:13px}
+.gone{display:none}
+#upd{color:#cfe;font-size:13px}
+@media (max-width:700px){
+ header{padding:6px 8px;gap:6px} header b{font-size:15px;min-width:0} #upd{display:none} header button,header select,header input{padding:5px 7px;font-size:14px} #toc{order:5;flex:1 1 40%;max-width:none;min-width:0} #q{order:6;flex:1 1 50%} header b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ main{margin:0;border-radius:0;padding:10px 12px}
+ table,thead,tbody,tr,td{display:block;width:100%}
+ thead{display:none}
+ tr{border:1px solid #ccd3dd;border-radius:6px;margin:0 0 10px;padding:4px 30px 4px 6px;position:relative}
+ td{border:0;border-bottom:1px dashed #e0e4ea;padding:4px 2px 4px 0}
+ td:last-child{border-bottom:0}
+ td[data-l]:before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:#1f4e8c}
+ td.st{position:absolute;right:4px;top:2px;width:auto;border:0}
+}
+@media (prefers-color-scheme:dark){
+ body{background:#14181f;color:#e6e9ee} main{background:#1c222b;box-shadow:none}
+ th{background:#25303d} th,td{border-color:#36414f} h2,h3{color:#8fb8ff} h2{border-color:#8fb8ff}
+ .howto{background:#1d2a3a;border-color:#34506f} .muted{color:#9aa4b0}
+ tr.hit td{background:#3a3418} button,select,input{background:#2a313b;color:#e6e9ee;border-color:#4a5562}
+ .hideF td.fcol{background:repeating-linear-gradient(45deg,#232a33,#232a33 6px,#2b333e 6px,#2b333e 12px)}
+ .hideF tr.show td.fcol{background:#1f3326}
+ @media (max-width:700px){tr{border-color:#36414f} td{border-bottom-color:#2b333e}}
+}
+</style></head><body>
+<header><button onclick="location.href='./'">← Home</button><b>📘 Formula Book</b><span id="upd">Updated 10 Dec 2026</span><button id="bF" onclick="toggleF()">Formula దాచు</button><button id="bS" onclick="toggleS()">★ మాత్రమే</button>
+<select id="toc" onchange="if(this.value){location.hash=this.value;this.selectedIndex=0}"><option value="">Chapters ▾</option></select>
+<input id="q" type="search" placeholder="Search: Zener, pKa…"></header>
+<main id="book"><div class="howto"><b>📱 App లో ఈ book ఎలా వాడాలి</b>
+<ol>
+<li><b>Chapters</b> menu నుండి ఆ రోజు paper chapters కి వెళ్ళు (paper కి ముందు 15 నిమిషాలు).</li>
+<li><b>Formula దాచు</b> బటన్ నొక్కితే Formula column కనిపించదు — "గుర్తు" column చూసి formula నోటితో చెప్పు, తర్వాత row tap చేసి check చేయి.</li>
+<li>గుర్తు రాని / report లో తప్పు వచ్చిన row పక్కన <b>☆</b> tap చేయి → ★ అవుతుంది. <b>★ మాత్రమే</b> నొక్కితే star rows మాత్రమే — exam ముందు వారం ఇవే చదువు.</li>
+<li><b>Search</b> లో ఏ పదం అయినా (e.g. "Zener", "pKa", "parabola") type చేస్తే ఆ rows మాత్రమే.</li>
+<li>Constants card ని రోజూ ఒకసారి; exam రోజు మొదటి నిమిషంలో rough sheet మీద రాసుకో.</li>
+</ol>
+<p class="muted">Stars ఈ phone లో మాత్రమే save అవుతాయి. Book update అయితే internet ఉన్నప్పుడు app దానంతట అదే కొత్తది చూపిస్తుంది; offline లో కూడా పని చేస్తుంది.</p></div>
+
+<h2 id="c1">ఈ book ఎలా వాడాలి</h2>
+<p>ప్రతి chapter కి ఒక table. Columns:</p>
+<ul>
+<li><strong>Formula</strong> – exam కి కావలసింది మాత్రమే (JEE Main 2027
+syllabus; deleted topics లేవు).</li>
+<li><strong>గుర్తు (memory tip)</strong> – కష్టపడకుండా గుర్తుండే చిన్న
+hook.</li>
+<li><strong>Question ఎలా వస్తుంది</strong> – NTA / college papers లో ఆ
+formula ఏ రూపంలో అడుగుతారు.</li>
+<li><strong>Topper apply</strong> – తక్కువ steps లో answer: shortcut,
+ratio, standard result, option trick.</li>
+</ul>
+<p><strong>రోజూ 15 నిమిషాల revision:</strong></p>
+<ol type="1">
+<li>ఆ రోజు paper chapters కి సంబంధించిన tables (5 min) — Formula column
+cover చేసి గుర్తు column చూసి formula చెప్పు.</li>
+<li>Constants card (3 min) — ప్రతి రోజూ ఒకసారి చదువు, Sunday పూర్తిగా రాసి
+check.</li>
+<li>Report లో తప్పు వచ్చిన formula కి ఇక్కడ ★ పెట్టు; ★ ఉన్నవి 3 రోజులు వరుసగా చదువు
+(7 min).</li>
+</ol>
+<p>Tip: ఒక formula ని చదవడం కంటే ఒకసారి <strong>నోటితో చెప్పి, ఒక example లో
+వాడటం</strong> 3 రెట్లు ఎక్కువ గుర్తుంటుంది.</p>
+<h2 id="c2">⭐
+Constants &amp; values card (rough sheet పైన మొదట 1 నిమిషంలో రాసుకో)</h2>
+<h3>Physics constants
+(eV units లో — లెక్కలు సగం అవుతాయి)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>గుర్తు</th>
+<th>ఎక్కడ వాడాలి</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hc = 1240 eV·nm = 12400 eV·Å</td>
+<td>"12-40"</td>
+<td>photon energy E(eV) = 1240/λ(nm)</td>
+</tr>
+<tr class="even">
+<td>h = 4.14 × 10⁻¹⁵ eV·s, ħ = 6.6 × 10⁻¹⁶ eV·s</td>
+<td>"4.14 / 6.6"</td>
+<td>ν ఇస్తే h, ω ఇస్తే ħ (GTM-1 Q35)</td>
+</tr>
+<tr class="odd">
+<td>Electron λ = 12.27/√V Å = 1.227/√V nm</td>
+<td>"12-27 root V"</td>
+<td>de Broglie of electron through V volts</td>
+</tr>
+<tr class="even">
+<td>Proton λ = 0.286/√V Å; α λ = 0.101/√V Å</td>
+<td>ఎలక్ట్రాన్ కంటే √1836 చిన్నది</td>
+<td>particle comparison</td>
+</tr>
+<tr class="odd">
+<td>13.6 eV × Z²/n²</td>
+<td>"13.6 Z² by n²"</td>
+<td>H-like energy levels</td>
+</tr>
+<tr class="even">
+<td>R = 1.097 × 10⁷ m⁻¹, 1/R = 91.2 nm</td>
+<td>"91 nm"</td>
+<td>Lyman limit 91.2 nm, Balmer limit 364.8 nm (×4)</td>
+</tr>
+<tr class="odd">
+<td>1 u = 931.5 MeV</td>
+<td>"931"</td>
+<td>mass defect → energy</td>
+</tr>
+<tr class="even">
+<td>e = 1.6 × 10⁻¹⁹ C, mₑ = 9.1 × 10⁻³¹ kg</td>
+<td>—</td>
+<td>e/m = 1.76 × 10¹¹</td>
+</tr>
+<tr class="odd">
+<td>k = 1/(4πε₀) = 9 × 10⁹</td>
+<td>"9 into 10 power 9"</td>
+<td>electrostatics</td>
+</tr>
+<tr class="even">
+<td>μ₀/4π = 10⁻⁷</td>
+<td>—</td>
+<td>magnetism</td>
+</tr>
+<tr class="odd">
+<td>c = 3 × 10⁸, ε₀ = 8.85 × 10⁻¹², μ₀ε₀ = 1/c²</td>
+<td>—</td>
+<td>EM waves</td>
+</tr>
+<tr class="even">
+<td>g = 9.8 (10), G = 6.67 × 10⁻¹¹, R_E = 6400 km</td>
+<td>—</td>
+<td>v_esc = 11.2 km/s, v_orbit (near) = 7.9 km/s</td>
+</tr>
+<tr class="odd">
+<td>σ = 5.67 × 10⁻⁸, b (Wien) = 2.9 × 10⁻³ m·K</td>
+<td>"5-6-7-8"</td>
+<td>radiation</td>
+</tr>
+<tr class="even">
+<td>R = 8.314 J/mol·K = 2 cal/mol·K = 0.0821 L·atm</td>
+<td>"8.3 / 2 / 0.082"</td>
+<td>gases</td>
+</tr>
+</tbody>
+</table>
+<h3>Chemistry
+ready values (ఇవి గుర్తుంటే log లెక్కలు అవసరం లేదు)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>ఎక్కడ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RT at 300 K ≈ 2.49 kJ/mol (298 K: 2.48)</td>
+<td>Arrhenius, ΔG°</td>
+</tr>
+<tr class="even">
+<td>2.303RT at 298 K = 5.71 kJ; at 300 K = 5.74 kJ; at 500 K = 9.56
+kJ</td>
+<td>ΔG° = −2.303RT log K</td>
+</tr>
+<tr class="odd">
+<td>2.303RT/F = 0.059 V at 298 K</td>
+<td>Nernst</td>
+</tr>
+<tr class="even">
+<td>1 F = 96500 C (≈ 96500)</td>
+<td>electrolysis</td>
+</tr>
+<tr class="odd">
+<td>STP molar volume 22.4 L (0 °C, 1 atm); 22.7 L at 1 bar</td>
+<td>gas moles</td>
+</tr>
+<tr class="even">
+<td>Kw = 10⁻¹⁴ at 298 K</td>
+<td>pH</td>
+</tr>
+<tr class="odd">
+<td>pH of salt: WA+SB → 7 + ½pKa + ½log C; SA+WB → 7 − ½pKb − ½log
+C</td>
+<td>hydrolysis</td>
+</tr>
+</tbody>
+</table>
+<h3>Logs, roots, squares</h3>
+<table>
+<thead>
+<tr class="header">
+<th>log 2 = 0.301</th>
+<th>log 3 = 0.477</th>
+<th>log 5 = 0.699</th>
+<th>log 7 = 0.845</th>
+<th>ln 2 = 0.693</th>
+<th>ln 10 = 2.303</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>√2 = 1.414</td>
+<td>√3 = 1.732</td>
+<td>√5 = 2.236</td>
+<td>√6 = 2.449</td>
+<td>√7 = 2.646</td>
+<td>√10 = 3.162</td>
+</tr>
+<tr class="even">
+<td>√1.5 ≈ 1.22</td>
+<td>π² ≈ 9.87 ≈ g</td>
+<td>e ≈ 2.718</td>
+<td>1/e ≈ 0.368</td>
+<td>e² ≈ 7.39</td>
+<td>2¹⁰ = 1024</td>
+</tr>
+</tbody>
+</table>
+<p>Squares 11–30 ఒకసారి రాసి గుర్తుంచుకో (21² = 441, 23² = 529, 24² = 576, 27²
+= 729, 29² = 841). 1/7 = 0.1428…, 1/9 = 0.111…, 1/11 = 0.0909…</p>
+<h3
+id="pythagorean--perfect-length-triples-maths--physics-లో-30-లెక్కలు-వీటితో">Pythagorean
+/ perfect-length triples (Maths + Physics లో 30% లెక్కలు వీటితో)</h3>
+<p>3-4-5 · 5-12-13 · 8-15-17 · 7-24-25 · 20-21-29 · 9-40-41 · 6-8-10 ·
+<strong>1-2-2 → 3 · 2-3-6 → 7 · 2-6-9 → 11 · 1-4-8 → 9 · 4-4-7 →
+9</strong> (3D vectors).</p>
+<h3>Trig values</h3>
+<table>
+<thead>
+<tr class="header">
+<th>θ</th>
+<th>15°</th>
+<th>18°</th>
+<th>36°</th>
+<th>37°</th>
+<th>53°</th>
+<th>75°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sin</td>
+<td>(√6 − √2)/4</td>
+<td>(√5 − 1)/4</td>
+<td>√(10 − 2√5)/4</td>
+<td>0.6</td>
+<td>0.8</td>
+<td>(√6 + √2)/4</td>
+</tr>
+<tr class="even">
+<td>cos</td>
+<td>(√6 + √2)/4</td>
+<td>√(10 + 2√5)/4</td>
+<td>(√5 + 1)/4</td>
+<td>0.8</td>
+<td>0.6</td>
+<td>(√6 − √2)/4</td>
+</tr>
+</tbody>
+</table>
+<p>tan 15° = 2 − √3, tan 75° = 2 + √3, tan 22.5° = √2 − 1.
+<strong>గుర్తు:</strong> "18 → √5 − 1, 36 → √5 + 1, both by 4".</p>
+<h2 id="c3">⚛️ Physics 1 – Mechanics</h2>
+<h3>Units, Measurements &amp;
+Errors</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q = aᵖbᵠ/cʳ → ΔQ/Q = pΔa/a + qΔb/b + rΔc/c</td>
+<td>"Powers multiply errors, errors always ADD (division అయినా)"</td>
+<td>% error in g, ρ, Y; reverse: g error ఇచ్చి T error అడగడం</td>
+<td>Reverse లో power తో <strong>divide</strong> (F1 trap: T² → ÷2)</td>
+</tr>
+<tr class="even">
+<td>Vernier LC = 1 MSD − 1 VSD = MSD/n</td>
+<td>"n VSD = (n−1) MSD"</td>
+<td>LC + zero error + reading</td>
+<td>Reading = MSR + VSR × LC − (zero error with sign)</td>
+</tr>
+<tr class="odd">
+<td>Screw gauge LC = pitch / circular divisions</td>
+<td>"pitch over divisions"</td>
+<td>zero error sign</td>
+<td>Negative zero error → <strong>add</strong>; corrected &gt;
+observed</td>
+</tr>
+<tr class="even">
+<td>Dimensions: [h] = ML²T⁻¹, [G] = M⁻¹L³T⁻², [ε₀] = M⁻¹L⁻³T⁴A², [μ₀] =
+MLT⁻²A⁻²</td>
+<td>h = E/ν, G = Fr²/m²</td>
+<td>"dimensionless combination", new base units (c, h, G)</td>
+<td>Options లో power check: L² Mass dimension ఒక్కటి చూసి 2 options
+strike</td>
+</tr>
+<tr class="odd">
+<td>Significant figures: × ÷ → least s.f.; + − → least decimal
+places</td>
+<td>"Multiply → figures, Add → decimals"</td>
+<td>2.5 × 1.25</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Kinematics</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v = u + at, s = ut + ½at², v² = u² + 2as, sₙ = u + a(n − ½)</td>
+<td>"nth second = u + a(2n−1)/2"</td>
+<td>distance in nth second, ratio of distances</td>
+<td>Free fall from rest: distances in successive seconds 1 : 3 : 5 :
+7</td>
+</tr>
+<tr class="even">
+<td>Projectile: T = 2u sinθ/g, H = u²sin²θ/2g, R = u²sin2θ/g, R_max =
+u²/g at 45°</td>
+<td>"T-H-R: 2, 2g, sin2θ"</td>
+<td>same height at t₁, t₂ → T = t₁ + t₂; that height h = gt₁t₂/2</td>
+<td><strong>θ and (90°−θ) same R</strong>; H₁H₂ = R²/16; tanθ =
+4H/R</td>
+</tr>
+<tr class="odd">
+<td>Radius of curvature R = v²/a⊥ = v³/(g vₓ)</td>
+<td>top point R = uₓ²/g (minimum)</td>
+<td>D21 Q4</td>
+<td>top point ని lower bound గా వాడి options strike</td>
+</tr>
+<tr class="even">
+<td>Relative velocity: v_AB = v_A − v_B; river: t_min = d/v, drift =
+u·d/v; zero drift if v &gt; u: sinθ = u/v</td>
+<td>"Shortest TIME → straight swim; shortest PATH → upstream angle"</td>
+<td>rain–man umbrella angle, boat</td>
+<td>v &lt; u: <strong>min drift = d√(u² − v²)/v</strong> (D21 Q3)</td>
+</tr>
+<tr class="odd">
+<td>Variable a: a = v dv/dx, v = ∫a dt</td>
+<td>"a dt → v, v dt → x"</td>
+<td>F(t) → v → r (GTM-1 Q41, C20)</td>
+<td>Polynomial: power +1, divide by new power; sign by component</td>
+</tr>
+</tbody>
+</table>
+<h3>Laws of Motion &amp; Friction</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Atwood: a = (m₁ − m₂)g/(m₁ + m₂), T = 2m₁m₂g/(m₁ + m₂)</td>
+<td>"difference over sum; 2·product over sum"</td>
+<td>pulley, tension</td>
+<td>m₁ = m₂ → a = 0 limiting check</td>
+</tr>
+<tr class="even">
+<td>Friction: fₛ ≤ μₛN, f_k = μ_kN; incline slips if tanθ &gt; μ</td>
+<td>"angle of repose tanθ = μ"</td>
+<td>block on incline / two blocks</td>
+<td><strong>First check: does it move?</strong> (applied &lt; μN → f =
+applied, not μN)</td>
+</tr>
+<tr class="odd">
+<td>Two blocks, force F on lower block, friction μ between them: move
+together while F ≤ μ(m₁+m₂)g</td>
+<td>"top block max a = μg"</td>
+<td>relative motion</td>
+<td>a_max of top = μg → F_max = (m₁+m₂)μg</td>
+</tr>
+<tr class="even">
+<td>Banking: tanθ = v²/rg; with friction v_max = √(rg(μ + tanθ)/(1 −
+μtanθ))</td>
+<td>"tan(θ + λ)"</td>
+<td>max speed</td>
+<td>v_max² = rg tan(θ + angle of friction)</td>
+</tr>
+<tr class="odd">
+<td>Conical pendulum T = 2π√(L cosθ/g)</td>
+<td>"L cosθ = height"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Work, Energy, Power &amp;
+Collisions</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W = ∫F·dx = area under F–x; F = −dU/dx</td>
+<td>"Force = − slope of U"</td>
+<td>U–x / V–x graph (GTM-1 Q34, C18)</td>
+<td>Steepest = largest force; flat = 0 force; height irrelevant</td>
+</tr>
+<tr class="even">
+<td>Vertical circle: bottom v ≥ √(5gR), top ≥ √(gR); T_bottom − T_top =
+6mg</td>
+<td>"5-1-6"</td>
+<td>string slack angle</td>
+<td>Rod: top v ≥ 0, bottom √(4gR)</td>
+</tr>
+<tr class="odd">
+<td>Collision: e = (v₂ − v₁)/(u₁ − u₂); elastic equal masses exchange
+velocities</td>
+<td>"e = separation/approach"</td>
+<td>KE loss, final velocities</td>
+<td>1D elastic: v₁ = (m₁−m₂)u₁/(m₁+m₂), v₂ = 2m₁u₁/(m₁+m₂); KE loss =
+½μ(1−e²)u_rel²</td>
+</tr>
+<tr class="even">
+<td>Power P = F·v; P = dW/dt</td>
+<td>—</td>
+<td>constant power: v ∝ t^½, x ∝ t^(3/2)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Spring U = ½kx², spring in series 1/k = Σ1/kᵢ, cut spring k ∝
+1/length</td>
+<td>"cut → stiffer"</td>
+<td>—</td>
+<td>Half spring = 2k</td>
+</tr>
+</tbody>
+</table>
+<h3>Rotation</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MOI: ring MR², disc MR²/2, solid sphere 2MR²/5, shell 2MR²/3, rod
+(centre) ML²/12, rod (end) ML²/3</td>
+<td>"1, ½, 2/5, 2/3, 1/12, 1/3"</td>
+<td>composite / T-shaped (GTM-1 Q47)</td>
+<td>Parallel axis I = I_cm + Md²; perpendicular axis (lamina) Iz = Ix +
+Iy</td>
+</tr>
+<tr class="even">
+<td>Rolling: a = g sinθ/(1 + k²/R²); KE_rot/KE_total = (k²/R²)/(1 +
+k²/R²)</td>
+<td>"k²/R²: ring 1, disc ½, sphere 2/5"</td>
+<td>which reaches first, speed at bottom</td>
+<td><strong>Smaller k²/R² wins</strong>: solid sphere &gt; disc &gt;
+ring</td>
+</tr>
+<tr class="odd">
+<td>L = Iω, τ = dL/dt, L conserved → I₁ω₁ = I₂ω₂</td>
+<td>"no external torque → Iω const"</td>
+<td>person on turntable, KE change</td>
+<td>KE ∝ 1/I when L const → KE increases when I decreases</td>
+</tr>
+<tr class="even">
+<td>τ = r × F, angular impulse = ΔL</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Gravitation</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>g at height h: g(1 − 2h/R) (h ≪ R), exact g R²/(R+h)²; at depth d:
+g(1 − d/R)</td>
+<td>"height 2h, depth d"</td>
+<td>where g equal at h and d → d = 2h</td>
+<td>Same decrease → depth = 2 × height</td>
+</tr>
+<tr class="even">
+<td>v_esc = √(2GM/R) = √2 v_orbit; v_orbit = √(GM/r)</td>
+<td>"escape = √2 × orbit"</td>
+<td>ratio when R, ρ change (GRV-ESC twice wrong)</td>
+<td>v_esc ∝ R√ρ — <strong>ratio direction A : B circle</strong></td>
+</tr>
+<tr class="odd">
+<td>T² ∝ r³; orbital E = −GMm/2r, KE = −E, PE = 2E</td>
+<td>"KE : E : PE = 1 : −1 : −2"</td>
+<td>energy to shift orbit</td>
+<td>ΔE = GMm/2(1/r₁ − 1/r₂)</td>
+</tr>
+<tr class="even">
+<td>Geostationary T = 24 h, r ≈ 42000 km (≈ 6.6 R)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Solids &amp; Fluids</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Y = (F/A)/(ΔL/L); ΔL = FL/AY; energy = ½ × stress × strain ×
+volume</td>
+<td>"Y is material property" (W2 Q26 trap)</td>
+<td>same material, different wires</td>
+<td>ΔL ∝ L/r²; Y doesn't change with dimension</td>
+</tr>
+<tr class="even">
+<td>Bulk modulus B = −ΔP/(ΔV/V); compressibility = 1/B</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Bernoulli P + ½ρv² + ρgh = const; Torricelli v = √(2gh); continuity
+A₁v₁ = A₂v₂</td>
+<td>"pressure + KE + PE per volume"</td>
+<td>tank hole range, venturi</td>
+<td>Hole range = 2√(h(H−h)); max at h = H/2</td>
+</tr>
+<tr class="even">
+<td>Terminal velocity v_t = 2r²(ρ − σ)g/9η</td>
+<td>"r² law"</td>
+<td>drops merge: n drops → v ∝ n^(2/3)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Surface tension: excess pressure drop 2T/r, bubble 4T/r; capillary h
+= 2T cosθ/(rρg)</td>
+<td>"bubble has 2 surfaces"</td>
+<td>—</td>
+<td>Merging drops: surface energy released</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c4">🔥 Physics 2 –
+Heat, Thermodynamics, KTG, SHM, Waves</h2>
+<h3>Thermal Properties</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>β = 2α, γ = 3α; ΔL = LαΔT</td>
+<td>"1-2-3 for line-area-volume"</td>
+<td>hole in plate expands, liquid in vessel</td>
+<td>Apparent expansion γ_app = γ_liquid − γ_vessel</td>
+</tr>
+<tr class="even">
+<td>Calorimetry: heat lost = heat gained; Q = mcΔT, Q = mL (L_ice = 80
+cal/g, L_steam = 540 cal/g)</td>
+<td>"80 melt, 540 boil"</td>
+<td>ice + water final temp</td>
+<td><strong>First check if all ice melts</strong>: compare heat needed
+to melt with heat available</td>
+</tr>
+<tr class="odd">
+<td>Conduction: H = kAΔT/L; series R = ΣL/kA, parallel 1/R = Σ</td>
+<td>"thermal = electrical: R = L/kA"</td>
+<td>two rods, junction temperature</td>
+<td>Treat like resistors; junction T by weighted average</td>
+</tr>
+<tr class="even">
+<td>Newton cooling: (T₁−T₂)/t = K[(T₁+T₂)/2 − T₀]</td>
+<td>"average temp method"</td>
+<td>time to cool 60→50 vs 50→40</td>
+<td>Second interval always takes more time</td>
+</tr>
+<tr class="odd">
+<td>Stefan P = σeAT⁴; Wien λ_m T = b</td>
+<td>"T⁴ power, λT const"</td>
+<td>T doubles → P × 16</td>
+<td>Ratio method only</td>
+</tr>
+</tbody>
+</table>
+<h3>Thermodynamics</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ΔU = nC_vΔT always; Q = ΔU + W (W by gas)</td>
+<td>"ΔU always n Cv ΔT, any process" (GTM-1 Q48)</td>
+<td>ΔU in isobaric</td>
+<td>C_v = f R/2; C_p − C_v = R; γ = 1 + 2/f</td>
+</tr>
+<tr class="even">
+<td>Isothermal W = nRT ln(V₂/V₁); adiabatic W = (P₁V₁ − P₂V₂)/(γ−1);
+isobaric W = PΔV</td>
+<td>"iso-T log, adia divide by γ−1"</td>
+<td>P–V cycle, work = enclosed area</td>
+<td>Clockwise cycle on P–V → positive net work</td>
+</tr>
+<tr class="odd">
+<td>Adiabatic: PV^γ, TV^(γ−1), T^γ P^(1−γ) const</td>
+<td>"PVγ"</td>
+<td>final temp</td>
+<td>Irreversible adiabatic: nC_vΔT = −P_ext ΔV (D21 Q12)</td>
+</tr>
+<tr class="even">
+<td>Efficiency η = W/Q₁ = 1 − T₂/T₁ (Carnot); COP = T₂/(T₁−T₂)</td>
+<td>"cold over difference"</td>
+<td>—</td>
+<td>Use kelvin always</td>
+</tr>
+<tr class="odd">
+<td>Mixture γ: (n₁+n₂)/(γ−1) = n₁/(γ₁−1) + n₂/(γ₂−1)</td>
+<td>"Cv adds by moles"</td>
+<td>mono + diatomic</td>
+<td>f_mix = Σnf/Σn</td>
+</tr>
+</tbody>
+</table>
+<h3>Kinetic Theory</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v_rms = √(3RT/M), v_avg = √(8RT/πM), v_mp = √(2RT/M)</td>
+<td>"3 &gt; 8/π &gt; 2"</td>
+<td>ratios</td>
+<td>v_rms : v_avg : v_mp ≈ 1.22 : 1.13 : 1</td>
+</tr>
+<tr class="even">
+<td>KE per molecule = 3/2 kT; per mole 3/2 RT; per DOF ½kT</td>
+<td>"½kT per degree"</td>
+<td>DOF: mono 3, diatomic 5 (+2 vibrational at high T)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>P = ⅓ρv_rms²; mean free path λ = 1/(√2 π d² n)</td>
+<td>"λ ∝ T/P"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>SHM (C8 – college weak)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>x = A sin(ωt + φ), v = ω√(A² − x²), a = −ω²x</td>
+<td>"v-x is an ellipse"</td>
+<td>speeds at two x → A, ω</td>
+<td>Subtract the two equations: ω² = (v₁² − v₂²)/(x₂² − x₁²)</td>
+</tr>
+<tr class="even">
+<td>Time between positions = Δφ/ω</td>
+<td>phase circle</td>
+<td>shortest time ±x₁ → ∓x₂</td>
+<td>6-8-10 triangle → 37° + 53° = 90° = T/4 (D21 Q8)</td>
+</tr>
+<tr class="odd">
+<td>Spring T = 2π√(m/k); springs parallel k₁+k₂, series
+k₁k₂/(k₁+k₂)</td>
+<td>—</td>
+<td>—</td>
+<td>Vertical spring: T same as horizontal</td>
+</tr>
+<tr class="even">
+<td>Pendulum T = 2π√(l/g); in lift g_eff = g ± a; in liquid g(1 −
+σ/ρ)</td>
+<td>"g_eff"</td>
+<td>—</td>
+<td>Second's pendulum l ≈ 1 m</td>
+</tr>
+<tr class="odd">
+<td>Energy: KE = ½k(A² − x²), PE = ½kx²; KE = PE at x = A/√2</td>
+<td>"A by root 2"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>x–t graph phase: at t = 0, x = A/2 and moving up → φ = π/6</td>
+<td>read sign of slope</td>
+<td>equation from graph (PTM-09 Q5)</td>
+<td>Check slope sign at t = 0 to pick between φ and π − φ</td>
+</tr>
+</tbody>
+</table>
+<h3>Waves</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>y = A sin(kx − ωt): v = ω/k, k = 2π/λ</td>
+<td>"− sign → +x travel"</td>
+<td>read v from equation</td>
+<td>Coefficient of t ÷ coefficient of x</td>
+</tr>
+<tr class="even">
+<td>String v = √(T/μ); sound v = √(γP/ρ), v ∝ √T</td>
+<td>"tension over mass per length"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>String fixed both ends / open pipe: f = nv/2L (all harmonics);
+closed pipe f = (2n−1)v/4L (odd only)</td>
+<td>"closed = odd only"</td>
+<td>resonance, end correction e = 0.3d</td>
+<td>Open pipe fundamental = 2 × closed pipe of same length</td>
+</tr>
+<tr class="even">
+<td>Beats = f₁ − f₂ (bigger minus smaller); Doppler f' = f(v ± v_o)/(v ∓
+v_s)</td>
+<td>"towards → frequency up"</td>
+<td>wax on fork, beats change</td>
+<td>Sign: listener towards → + in numerator, source towards → − in
+denominator</td>
+</tr>
+<tr class="odd">
+<td>Intensity ∝ A², I ∝ 1/r² (point source)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c5">⚡ Physics 3 – Electricity
+&amp; Magnetism</h2>
+<h3>Electrostatics &amp; Gauss</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E = kq/r², V = kq/r; W = q(V_B − V_A)</td>
+<td>"E has r², V has r"</td>
+<td>work moving charge between points</td>
+<td>Ratio: r halves → V doubles → ΔV = V_A (GTM-1 Q37)</td>
+</tr>
+<tr class="even">
+<td>Dipole: axial E = 2kp/r³, equatorial kp/r³; τ = p × E, U = −p·E</td>
+<td>"axial = 2 × equatorial"</td>
+<td>stable / unstable equilibrium</td>
+<td>θ = 0 stable, 180° unstable</td>
+</tr>
+<tr class="odd">
+<td>Shell: E = 0 inside, kQ/r² outside; V inside = kQ/R (constant)</td>
+<td>"inside shell: E zero, V same as surface"</td>
+<td>concentric shells</td>
+<td>V of a shell = (own charge)/R + (charges outside)/their R</td>
+</tr>
+<tr class="even">
+<td>Solid sphere inside E = kQr/R³; centre V = 1.5 kQ/R</td>
+<td>"centre = 3/2 surface"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Gauss: Φ = q_in/ε₀; line λ/(2πε₀r); sheet σ/2ε₀; conductor surface
+σ/ε₀</td>
+<td>"line 2πr, sheet 2"</td>
+<td>flux through cube face = q/6ε₀</td>
+<td>Charge at cube corner → whole cube q/8ε₀; each of the 3 far faces
+q/24ε₀</td>
+</tr>
+</tbody>
+</table>
+<h3>Capacitors</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C = ε₀KA/d; partial slab C = ε₀A/(d − t + t/K)</td>
+<td>"metal slab K = ∞ → d − t"</td>
+<td>slab inserted</td>
+<td>Side-by-side dielectrics → parallel; stacked → series</td>
+</tr>
+<tr class="even">
+<td>U = ½CV² = Q²/2C; energy density ½ε₀E²</td>
+<td>"battery connected → V same; removed → Q same"</td>
+<td>slab inserted with / without battery</td>
+<td>Battery ON: C↑ → U↑; OFF: C↑ → U↓</td>
+</tr>
+<tr class="odd">
+<td>Sharing: common V = (C₁V₁ + C₂V₂)/(C₁ + C₂); loss = C₁C₂(V₁ −
+V₂)²/2(C₁+C₂)</td>
+<td>"loss = ½ μ_C ΔV²"</td>
+<td>heat loss on connecting</td>
+<td>Opposite plates joined → use (V₁ + V₂)</td>
+</tr>
+<tr class="even">
+<td>RC: q = Q(1 − e^(−t/RC)), τ = RC</td>
+<td>"63% in one τ"</td>
+<td>—</td>
+<td>Steady state: capacitor branch = open circuit</td>
+</tr>
+</tbody>
+</table>
+<h3>Current Electricity
+(potentiometer deleted)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R = ρL/A; wire stretched n times → R × n²</td>
+<td>"stretch n → n²"</td>
+<td>—</td>
+<td>Volume constant</td>
+</tr>
+<tr class="even">
+<td>Wheatstone balanced: P/Q = R/S (galvanometer arm removed)</td>
+<td>"cross products equal"</td>
+<td>bridge networks (GTM-1 Q46)</td>
+<td>Check P·S = Q·R first → remove middle resistor</td>
+</tr>
+<tr class="odd">
+<td>Cell: I = E/(R + r); terminal V = E − Ir; max power when R = r</td>
+<td>"R = r for max"</td>
+<td>cells in series/parallel</td>
+<td>n series: nE/(R + nr); m parallel identical: E/(R + r/m)</td>
+</tr>
+<tr class="even">
+<td>Metre bridge: R/S = l/(100 − l)</td>
+<td>—</td>
+<td>balance shift after swap</td>
+<td>Swap gives l₁ + l₂ = 100 check</td>
+</tr>
+<tr class="odd">
+<td>Kirchhoff loops; symmetric networks (cube edge R: across body
+diagonal 5R/6, face diagonal 3R/4, edge 7R/12)</td>
+<td>"5/6, 3/4, 7/12"</td>
+<td>—</td>
+<td>Symmetry: equal-potential points join</td>
+</tr>
+<tr class="even">
+<td>Colour code: B B R O Y G B V G W (0–9), gold 5%, silver 10%</td>
+<td>"BB ROY of Great Britain had Very Good Wife"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Magnetic effects &amp;
+Magnetism</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Long wire B = μ₀I/2πr; finite wire μ₀I/4πd (sinα + sinβ);
+semi-infinite end μ₀I/4πd</td>
+<td>"infinite 2π, half 4π"</td>
+<td>arc + straight combos (D6 Q43 twice wrong)</td>
+<td>Straight part through centre → 0; add arcs with direction</td>
+</tr>
+<tr class="even">
+<td>Arc at centre B = μ₀Iθ/4πR; loop μ₀I/2R; axis
+μ₀IR²/2(R²+x²)^(3/2)</td>
+<td>"full loop θ = 2π"</td>
+<td>¾ loop + wires</td>
+<td>θ in radians → ¾ loop = 3π/2</td>
+</tr>
+<tr class="odd">
+<td>Solenoid μ₀nI; toroid μ₀NI/2πr</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>F = q(v × B); r = mv/qB = √(2mK)/qB; T = 2πm/qB</td>
+<td>"T independent of v"</td>
+<td>proton vs α radius</td>
+<td>Same K: r ∝ √m/q; same V: r ∝ √(m/q)</td>
+</tr>
+<tr class="odd">
+<td>F on wire = IL × B; parallel wires F/L = μ₀I₁I₂/2πd</td>
+<td>"same direction attract"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Loop: M = NIA, τ = M × B; galvanometer → ammeter (shunt S = I_gG/(I
+− I_g)), voltmeter (series R = V/I_g − G)</td>
+<td>"Ammeter shunt small, voltmeter series big"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>EMI &amp; AC</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε = −dΦ/dt; rod e = Bvl; rotating rod ½Bωl²</td>
+<td>"half B omega l square"</td>
+<td>rod on rails, force to keep v constant = B²l²v/R</td>
+<td>Charge through circuit q = ΔΦ/R (time doesn't matter)</td>
+</tr>
+<tr class="even">
+<td>L: ε = −L dI/dt, U = ½LI²; LR growth I = I₀(1 − e^(−t/τ)), τ =
+L/R</td>
+<td>"inductor at t = 0 = open, steady = wire"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Z = √(R² + (X_L − X_C)²); X_L = ωL, X_C = 1/ωC; cosφ = R/Z</td>
+<td>"3-4-5 triangle often"</td>
+<td>power, resonance</td>
+<td>P = V_rms² R/Z² = I_rms²R; resonance P = V²/R (D21 Q10)</td>
+</tr>
+<tr class="even">
+<td>Resonance ω₀ = 1/√(LC); Q = ω₀L/R</td>
+<td>—</td>
+<td>—</td>
+<td>At resonance Z = R, cosφ = 1</td>
+</tr>
+<tr class="odd">
+<td>Transformer Vₛ/Vₚ = Nₛ/Nₚ = Iₚ/Iₛ</td>
+<td>"turns up → V up, I down"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>rms = peak/√2; average (half cycle) = 2I₀/π</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>EM Waves</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E₀ = cB₀; E ⊥ B ⊥ direction; E × B along travel</td>
+<td>"E cross B = direction"</td>
+<td>B direction (GTM-1 Q44, C19)</td>
+<td>B ∥ E option impossible → strike; phase same as E</td>
+</tr>
+<tr class="even">
+<td>Intensity I = ½ε₀E₀²c; u_E = u_B</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Spectrum order (λ increasing): γ &lt; X &lt; UV &lt; visible &lt; IR
+&lt; micro &lt; radio</td>
+<td>"Gamma X-ray Ultra Violet In My Room"</td>
+<td>uses: UV → sterilize, IR → remote, microwave → radar</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c6">🔭 Physics 4 –
+Optics, Modern Physics, Semiconductors</h2>
+<h3>Ray Optics (C1–C6 college
+weak)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mirror 1/v + 1/u = 1/f; lens 1/v − 1/u = 1/f; m = −v/u (mirror), v/u
+(lens)</td>
+<td>"Mirror plus, Lens minus"</td>
+<td>sign convention (C4)</td>
+<td>Concave f negative; object always negative u. Real image of concave
+→ v negative</td>
+</tr>
+<tr class="even">
+<td>Lens maker 1/f = (μ_rel − 1)(1/R₁ − 1/R₂); in liquid use
+μ_lens/μ_liquid</td>
+<td>"relative μ"</td>
+<td>lens in water f changes; μ_liquid &gt; μ_lens → converging becomes
+diverging</td>
+<td>f_liquid/f_air = (μ − 1)/(μ/μ_l − 1)</td>
+</tr>
+<tr class="odd">
+<td>Combination 1/F = Σ1/f; P = 1/f(m) in D; silvered lens P = 2P_lens +
+P_mirror</td>
+<td>"power add"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Apparent depth = real/μ; shift = t(1 − 1/μ)</td>
+<td>"shift = t(1 − 1/μ)"</td>
+<td>from which face (C3)</td>
+<td>Seen from opposite face → use the other thickness</td>
+</tr>
+<tr class="odd">
+<td>Plane mirror field of view: similar triangles (C1)</td>
+<td>image behind mirror at same distance</td>
+<td>width of mirror needed / what you can see</td>
+<td>Draw image point, join to mirror edges, extend</td>
+</tr>
+<tr class="even">
+<td>Inclined mirrors: images n = 360/θ − 1 (if even); deviation after 2
+reflections = 360° − 2θ</td>
+<td>"360 minus 2θ"</td>
+<td>ray parallel after two reflections (C2)</td>
+<td>θ = 90° → ray reverses</td>
+</tr>
+<tr class="odd">
+<td>Prism: A = r₁ + r₂, δ = i + e − A; μ = sin((A + δₘ)/2)/sin(A/2);
+thin prism δ = (μ − 1)A</td>
+<td>"min deviation: i = e, r = A/2"</td>
+<td>TIR with liquid layer (C5)</td>
+<td>TIR: sinC = μ₂/μ₁ (denser → rarer only)</td>
+</tr>
+<tr class="even">
+<td>Dispersive power ω = (μ_v − μ_r)/(μ_y − 1); angular dispersion =
+(μ_v − μ_r)A</td>
+<td>"ω = dispersion/deviation"</td>
+<td>ratio direction (C6)</td>
+<td>Achromatic: ω₁/f₁ + ω₂/f₂ = 0</td>
+</tr>
+<tr class="odd">
+<td>Microscope m = (L/fₒ)(D/fₑ); telescope m = fₒ/fₑ, length fₒ +
+fₑ</td>
+<td>"telescope: objective big"</td>
+<td>—</td>
+<td>Beam expander ratio = f₂/f₁ (GTM-1 Q50)</td>
+</tr>
+</tbody>
+</table>
+<h3>Wave Optics</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>YDSE β = λD/d; in medium β/μ</td>
+<td>"lambda D by d"</td>
+<td>fringe width change</td>
+<td>Ratio method</td>
+</tr>
+<tr class="even">
+<td>Slab in one slit: shift = (μ − 1)tD/d towards slab side</td>
+<td>"slab pulls fringes towards itself"</td>
+<td>GTM-1 Q43</td>
+<td>number of fringes shifted = (μ − 1)t/λ</td>
+</tr>
+<tr class="odd">
+<td>I = I₁ + I₂ + 2√(I₁I₂) cosφ; I_max/I_min = ((√I₁ + √I₂)/(√I₁ −
+√I₂))²</td>
+<td>"amplitude ratio first"</td>
+<td>intensity ratio 9 : 1 → amplitude 3 : 1 → max/min = 4</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Single slit minima a sinθ = nλ; central width 2λD/a</td>
+<td>"central = 2 × others"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Malus I = I₀cos²θ; unpolarised through polaroid → I₀/2; Brewster
+tanθ = μ</td>
+<td>"half first, then cos²"</td>
+<td>3 polaroids</td>
+<td>Reflected + refracted rays ⊥ at Brewster</td>
+</tr>
+</tbody>
+</table>
+<h3>Dual
+Nature, Atoms, Nuclei (decay law, half-life deleted)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K_max = hν − φ = eV₀; E(eV) = 1240/λ(nm)</td>
+<td>"1240"</td>
+<td>two λ data → φ, threshold (F2)</td>
+<td>Subtract equations; max KE uses <strong>highest</strong> frequency
+(GTM-1 Q35)</td>
+</tr>
+<tr class="even">
+<td>Stopping potential independent of intensity; current ∝
+intensity</td>
+<td>"intensity → number, frequency → energy"</td>
+<td>statements (F8)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>de Broglie λ = h/p = h/√(2mK) = h/√(2mqV)</td>
+<td>"12.27/√V Å"</td>
+<td>particle ratios</td>
+<td>Same K: λ ∝ 1/√m; same V: λ ∝ 1/√(mq)</td>
+</tr>
+<tr class="even">
+<td>Bohr: r = 0.529 n²/Z Å, v = 2.18 × 10⁶ Z/n m/s, E = −13.6 Z²/n²
+eV</td>
+<td>"r up n², v down n, E down n²"</td>
+<td>ratio, spectral line</td>
+<td>KE = −E, PE = 2E</td>
+</tr>
+<tr class="odd">
+<td>1/λ = RZ²(1/n₁² − 1/n₂²); lines from n = n(n − 1)/2</td>
+<td>"Lyman 1, Balmer 2, Paschen 3"</td>
+<td>max/min λ of series</td>
+<td>Balmer first line 656 nm; series limit uses n₂ = ∞</td>
+</tr>
+<tr class="even">
+<td>Mass defect Δm × 931.5 MeV; BE/nucleon peaks near Fe (8.8 MeV)</td>
+<td>"Fe top"</td>
+<td>fusion / fission energy</td>
+<td>Q = (BE products) − (BE reactants)</td>
+</tr>
+<tr class="odd">
+<td>R = R₀A^(1/3); nuclear density same for all</td>
+<td>"A one-third"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Semiconductors (transistors
+deleted)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forward bias: depletion width ↓ AND barrier ↓; reverse: both ↑</td>
+<td>"both move together"</td>
+<td>statements (D21 Q5)</td>
+<td>One goes ↑, other ↓ in a statement → false</td>
+</tr>
+<tr class="even">
+<td>Zener regulator: V_load = V_Z; I_Z = I_series − I_load</td>
+<td>"load fixed, Zener absorbs"</td>
+<td>power change</td>
+<td>ΔP_Z = V_Z × ΔV_in/R (D21 Q9)</td>
+</tr>
+<tr class="odd">
+<td>Rectifier ripple: half-wave f, full-wave 2f</td>
+<td>"full doubles"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Gates: NAND/NOR universal; NAND with inputs joined = NOT; NOR → NOT
+→ OR</td>
+<td>"bubble = NOT"</td>
+<td>described circuit (SC-GATE)</td>
+<td>Write Boolean in one line; De Morgan (A·B)' = A' + B'</td>
+</tr>
+<tr class="odd">
+<td>n-type: majority electrons, still electrically neutral; photodiode
+in reverse bias; LED forward; solar cell no bias</td>
+<td>"neutral always"</td>
+<td>NCERT statements (W2 Q34 trap)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c7">🧪 Chemistry 1 – Physical
+Chemistry</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mole concept</td>
+<td>Molarity M = n/V(L); molality m = n/kg solvent; M = 10 × %w/w × d /
+molar mass</td>
+<td>"10 x d by M"</td>
+<td>conversions, limiting reagent</td>
+<td>Limiting reagent: divide moles by coefficient, smallest wins</td>
+</tr>
+<tr class="even">
+<td>Redox / equivalents</td>
+<td>Eq = n × n-factor; N = M × n-factor; KMnO₄ n = 5 (acid), 3
+(neutral), 1 (basic)</td>
+<td>"5-3-1 acid-neutral-base"</td>
+<td>n-factor of complex species (C9: K₄[Fe(CN)₆] → 61)</td>
+<td><strong>Equivalents equal</strong> in any titration / electrolysis —
+no balancing needed</td>
+</tr>
+<tr class="odd">
+<td>Atomic structure</td>
+<td>E = 13.6Z²/n² eV; λ_de Broglie = h/mv; Δx·Δp ≥ h/4π</td>
+<td>"same as physics Bohr"</td>
+<td>quantum numbers, orbitals</td>
+<td>Radial nodes n − l − 1, angular l, total n − 1; orbitals in shell
+n²</td>
+</tr>
+<tr class="even">
+<td>Thermodynamics</td>
+<td>ΔG = ΔH − TΔS; ΔG° = −2.303RT log K; ΔH = ΔU + Δn_gRT</td>
+<td>"G = H − TS"</td>
+<td>spontaneity temperature, K = 1 temperature</td>
+<td>T = ΔH/ΔS (kJ → J!); signs table: ΔH − ΔS + always spontaneous</td>
+</tr>
+<tr class="odd">
+<td>Thermo (C10, C11)</td>
+<td>ΔS = q_rev/T; free expansion ΔS = nR ln(V₂/V₁) &gt; 0; ΔS_total = 0
+only at reversible</td>
+<td>"q = 0 ≠ ΔS = 0 unless reversible"</td>
+<td>INCORRECT statements</td>
+<td>Irreversible adiabatic compression: T ↑, ΔH ↑</td>
+</tr>
+<tr class="even">
+<td>Hess / bond enthalpy</td>
+<td>ΔH = ΣBE(broken) − ΣBE(formed); ΔH = ΣΔfH(products) −
+ΣΔfH(reactants)</td>
+<td>"bonds: reactants minus products; formation: products minus
+reactants"</td>
+<td>—</td>
+<td>Element in standard state ΔfH = 0</td>
+</tr>
+<tr class="odd">
+<td>Equilibrium</td>
+<td>Kp = Kc(RT)^Δn; degree of dissociation from Kp = 4α²P/(1 − α²)
+(N₂O₄)</td>
+<td>"Δn gas only"</td>
+<td>P change effect on α</td>
+<td>Small α: α ∝ 1/√P</td>
+</tr>
+<tr class="even">
+<td>Ionic</td>
+<td>pH = −log[H⁺]; weak acid [H⁺] = √(KaC); buffer pH = pKa +
+log(salt/acid); Ksp = s² (AB), 4s³ (AB₂), 27s⁴ (AB₃)</td>
+<td>"1, 4, 27"</td>
+<td>mixing solutions (L7)</td>
+<td><strong>First compute total volume after mixing</strong>;
+half-neutralised → pH = pKa</td>
+</tr>
+<tr class="odd">
+<td>Solutions</td>
+<td>ΔTf = iKfm, ΔTb = iKbm, π = iCRT; relative lowering = i × mole
+fraction solute</td>
+<td>"i first"</td>
+<td>complex formula from ΔTf (D21 Q16)</td>
+<td>i = ions count; dimerisation (acetic acid in benzene) i = 1 −
+α/2</td>
+</tr>
+<tr class="even">
+<td>Raoult</td>
+<td>Positive deviation: A–B weaker, ΔH &gt; 0, ΔV &gt; 0 → min-boiling
+azeotrope (ethanol–water); negative: stronger, ΔH &lt; 0 → max-boiling
+(acetone–chloroform, HNO₃–water)</td>
+<td>"Positive = Push apart = min-boil"</td>
+<td>A–R items</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Electrochemistry</td>
+<td>E = E° − (0.059/n) log Q; ΔG° = −nFE°; E° = (0.059/n) log K</td>
+<td>"0.059 by n"</td>
+<td>cell EMF, K</td>
+<td>ΔG in kJ = −n × 96.5 × E</td>
+</tr>
+<tr class="even">
+<td>Conductance</td>
+<td>Λₘ = κ × 1000/M; Kohlrausch Λ° = λ°₊ + λ°₋; α = Λₘ/Λ°</td>
+<td>"1000 kappa by M"</td>
+<td>weak electrolyte Λ° by combination</td>
+<td>Λ°(CH₃COOH) = Λ°(CH₃COONa) + Λ°(HCl) − Λ°(NaCl)</td>
+</tr>
+<tr class="odd">
+<td>Faraday</td>
+<td>m = E × Q/96500; cells in series → equal equivalents</td>
+<td>"same charge → same equivalents"</td>
+<td>total mass at both electrodes (D21 Q20)</td>
+<td>Mass = eq × equivalent weight (Cu 31.75, Ag 108, O 8, H 1)</td>
+</tr>
+<tr class="even">
+<td>Kinetics</td>
+<td>1st order k = (2.303/t) log(a/(a − x)); t½ = 0.693/k; zero order t½
+= a/2k; Arrhenius log(k₂/k₁) = Ea/2.303R (1/T₁ − 1/T₂)</td>
+<td>"first order half-life independent of a"</td>
+<td>order from data table, 2-temperature</td>
+<td>t₇₅% = 2 t½, t₉₉.₉% = 10 t½; rate doubles per 10 K rule</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c8">⚗️ Chemistry
+2 – Inorganic (NCERT lines = fastest marks)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Rule / formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bonding – VSEPR</td>
+<td>Steric number = (V + M − c + a)/2 (V valence e⁻ of central, M
+monovalent atoms, c cation charge, a anion charge)</td>
+<td>"V + M ± charge, by 2"</td>
+<td>shape / hybridisation of XeF₄, SF₄, ClF₃, I₃⁻</td>
+<td>4 → sp³, 5 → sp³d, 6 → sp³d²; lone pairs = SN − bonded atoms</td>
+</tr>
+<tr class="even">
+<td>Bonding – shapes</td>
+<td>SN 5: 1 lp see-saw, 2 lp T-shape, 3 lp linear; SN 6: 1 lp square
+pyramid, 2 lp square planar</td>
+<td>"5: See-saw, T, Line; 6: Pyramid, Plane"</td>
+<td>counting species (CB-COUNT)</td>
+<td>XeF₂ linear, XeF₄ square planar, XeF₆ distorted octahedral</td>
+</tr>
+<tr class="odd">
+<td>Bonding – MOT (F7)</td>
+<td>Electron count card: 10 B₂ BO 1 para · 12 C₂ BO 2 dia · 14 N₂ BO 3
+dia · 15 BO 2.5 para · 16 O₂ BO 2 para · 17 BO 1.5 para · 18 BO 1
+dia</td>
+<td>"Count electrons → read card"</td>
+<td>bond order + magnetism pair</td>
+<td>Bond length ∝ 1/BO; same BO → check unpaired e⁻</td>
+</tr>
+<tr class="even">
+<td>Bonding – dipole</td>
+<td>Symmetric shapes μ = 0: CO₂, BF₃, CH₄, SF₆, XeF₄, PCl₅</td>
+<td>"symmetric = zero"</td>
+<td>number of polar species</td>
+<td>NH₃ (1.47 D) &gt; NF₃ (0.24 D)</td>
+</tr>
+<tr class="odd">
+<td>Periodicity</td>
+<td>IE: N &gt; O, Be &gt; B, Mg &gt; Al (half/full filled); EA: Cl &gt;
+F, S &gt; O</td>
+<td>"2nd period exceptions"</td>
+<td>Match list with values (PER-IE)</td>
+<td>Size: cation &lt; atom &lt; anion; isoelectronic: more Z →
+smaller</td>
+</tr>
+<tr class="even">
+<td>Coordination – magnetism</td>
+<td>μ = √(n(n + 2)) BM: 1 → 1.73, 2 → 2.83, 3 → 3.87, 4 → 4.90, 5 →
+5.92</td>
+<td>"1.73, 2.83, 3.87, 4.90, 5.92"</td>
+<td>Match list complexes → BM</td>
+<td>Strong field (CN⁻, CO, en, NH₃ for Co³⁺) pairs electrons</td>
+</tr>
+<tr class="odd">
+<td>Coordination – spectrochemical</td>
+<td>I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; NH₃ &lt; en &lt;
+CN⁻ &lt; CO</td>
+<td>"I Bring Clean Fresh OH-Water, NH3 Energy, Cyanide CO"</td>
+<td>colour / Δ₀ order</td>
+<td>Larger Δ₀ → shorter λ absorbed</td>
+</tr>
+<tr class="even">
+<td>Coordination – CFSE</td>
+<td>t₂g −0.4Δ₀, e_g +0.6Δ₀; tetrahedral Δt = 4/9 Δ₀</td>
+<td>"−4 +6"</td>
+<td>CFSE value</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Coordination – Ni/Pt</td>
+<td>[NiCl₄]²⁻ tetrahedral para; [Ni(CN)₄]²⁻ square planar dia; Ni(CO)₄
+tetrahedral; Pt(II), Pd(II) always square planar</td>
+<td>"Ni + Cl tetra, Ni + CN square, Pt square"</td>
+<td>shape counting (GTM-1 Q64)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Coordination – isomers &amp; Werner</td>
+<td>[MA₄B₂] 2 geometrical; [MA₃B₃] fac/mer; [M(AA)₂B₂] cis optically
+active; AgCl moles = ionisable Cl⁻</td>
+<td>"outside bracket = precipitates"</td>
+<td>conductivity / AgCl / ΔTf data</td>
+<td>i from ΔTf → ions count (D21 Q16)</td>
+</tr>
+<tr class="odd">
+<td>d-block (C22)</td>
+<td>KMnO₄ acid: MnO₄⁻ → Mn²⁺; neutral → MnO₂; MnO₄²⁻ disproportionates
+(acid) → MnO₄⁻ + MnO₂; Cr₂O₇²⁻ + H₂O₂ → CrO₅ (blue, Cr +6, 2
+peroxide)</td>
+<td>"+6 → +7 and +4"; "CrO₅ = 2-5-6"</td>
+<td>NCERT reaction products</td>
+<td>Cr₂O₇²⁻ ⇌ CrO₄²⁻ by pH (orange acid, yellow base)</td>
+</tr>
+<tr class="even">
+<td>d-block magnetic</td>
+<td>Mn²⁺, Fe³⁺ d⁵ → 5.92 BM; Sc³⁺, Ti⁴⁺, Zn²⁺, Cu⁺ colourless</td>
+<td>"d⁰ and d¹⁰ colourless"</td>
+<td>colour / magnetic counting</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>f-block</td>
+<td>Lanthanoid contraction → Zr ≈ Hf size; common +3; Ce⁴⁺ oxidant, Eu²⁺
+reductant</td>
+<td>"Ce goes down, Eu goes up"</td>
+<td>statements</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>p-block</td>
+<td>Anomalous first element (no d orbitals, small); oxoacid basicity =
+number of P–OH: H₃PO₄ 3, H₃PO₃ 2, H₃PO₂ 1</td>
+<td>"count OH, not H"</td>
+<td>statements A–E</td>
+<td>Hydride stability ↓ down group; boiling point NH₃ &gt; AsH₃ &gt; PH₃
+(H-bond)</td>
+</tr>
+<tr class="odd">
+<td>p-block structures</td>
+<td>XeO₃ pyramidal, XeOF₄ square pyramidal, P₄ 60°, S₈ crown, H₂S₂O₈
+peroxy</td>
+<td>—</td>
+<td>count bonds / lone pairs</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Qualitative</td>
+<td>Flame: Na yellow, K violet, Ca brick red, Sr crimson, Ba apple
+green, Cu blue-green; Group reagents: I HCl, II H₂S + HCl, III NH₄OH +
+NH₄Cl, IV H₂S + NH₄OH, V (NH₄)₂CO₃</td>
+<td>"Group 1-5: HCl, H2S acid, NH4OH, H2S base, carbonate"</td>
+<td>Match list salt → test</td>
+<td>Prussian blue Fe³⁺; blood red Fe³⁺ + SCN⁻; brown ring NO₃⁻</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c9">🌿 Chemistry 3 – Organic</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Rule</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Degree of unsaturation</td>
+<td>DU = C − H/2 + N/2 + 1 (ignore O; halogen = H)</td>
+<td>"C minus half H plus half N plus 1"</td>
+<td>isomers count, identify ring/double bond</td>
+<td>Benzene ring = 4 DU</td>
+</tr>
+<tr class="even">
+<td>Acidity (GOC-ORDER)</td>
+<td>−I / −M groups ↑ acidity; closer → stronger; HCOOH &gt; C₆H₅COOH
+&gt; CH₃COOH; phenol: o/p-NO₂ ↑</td>
+<td>"pull electrons → stronger acid"</td>
+<td>increasing pKa order (D21 Q18)</td>
+<td><strong>Fix strongest + weakest first</strong> (2 options out). pKa
+order = reverse acidity</td>
+</tr>
+<tr class="odd">
+<td>Basicity of amines</td>
+<td>Aqueous: 2° &gt; 1° &gt; 3° &gt; NH₃ (methyl); aniline weakest (lone
+pair in ring)</td>
+<td>"aqueous 2-1-3"</td>
+<td>—</td>
+<td>Ethyl: 2° &gt; 3° &gt; 1°</td>
+</tr>
+<tr class="even">
+<td>Carbocation stability</td>
+<td>3° &gt; 2° &gt; 1°; benzyl, allyl stabilised; adjacent like charges
+= least stable</td>
+<td>"more alkyl / resonance = stable"</td>
+<td>stability order (GTM-1 Q57)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>SN1 vs SN2</td>
+<td>SN2: 1°, strong nucleophile, inversion; SN1: 3°, polar protic,
+racemisation; aryl halides don't undergo easy SN (partial double
+bond)</td>
+<td>"SN2 = 1° = one step"</td>
+<td>rate order, product</td>
+<td>Haloarenes: o/p-NO₂ makes SN possible</td>
+</tr>
+<tr class="even">
+<td>Addition</td>
+<td>Markovnikov: H to carbon with more H; peroxide effect
+anti-Markovnikov only with HBr</td>
+<td>"rich get richer"; "peroxide only HBr"</td>
+<td>product of addition</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Aromatic substitution</td>
+<td>o/p directors: −OH, −NH₂, −R, −X (deactivating but o/p); meta: −NO₂,
+−CHO, −COOH, −CN</td>
+<td>"lone pair → o/p; double bond to O/N → meta"</td>
+<td>—</td>
+<td>Aniline nitration gives meta too (anilinium)</td>
+</tr>
+<tr class="even">
+<td>Named reactions 1</td>
+<td>Aldol (α-H needed), Cannizzaro (no α-H), Clemmensen (Zn-Hg/HCl),
+Wolff–Kishner (NH₂NH₂/KOH), Rosenmund (Pd/BaSO₄), Stephen
+(SnCl₂/HCl)</td>
+<td>"α-H yes → Aldol, no → Cannizzaro"</td>
+<td>identify product</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Named reactions 2</td>
+<td>Hofmann bromamide (amide → amine, one C less); Gabriel (1° aliphatic
+amine only); Sandmeyer (Cu₂X₂); Gattermann; Reimer–Tiemann (CHO ortho);
+Kolbe (COOH ortho); Williamson; Etard; HVZ (α-halogenation)</td>
+<td>"Hofmann: one C less"</td>
+<td>formula check (GTM-1 Q54, C21)</td>
+<td><strong>Count formula first</strong> — option with wrong C count
+strike</td>
+</tr>
+<tr class="even">
+<td>Distinguishing tests</td>
+<td>Tollens/Fehling: aldehydes (Fehling not aromatic aldehydes);
+iodoform: CH₃CO– or CH₃CH(OH)–; Lucas: 3° immediate; FeCl₃: phenol
+violet; Hinsberg: 1° soluble in alkali, 2° insoluble, 3° no
+reaction</td>
+<td>"Hinsberg 1-2-3: dissolves, precipitate, nothing"</td>
+<td>Match list test → compound</td>
+<td>Ethanol gives iodoform, methanol doesn't</td>
+</tr>
+<tr class="odd">
+<td>Purification</td>
+<td>Steam distillation (aniline), fractional (close b.p.), distillation
+under reduced pressure (glycerol), chromatography R_f = distance by
+substance/solvent</td>
+<td>"aniline steam, glycerol vacuum"</td>
+<td>Match list (GOC-PUR)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Biomolecules</td>
+<td>Sucrose non-reducing (α-1 → β-2); maltose, lactose reducing; glucose
+open chain + Fischer; amylose α-1,4; amylopectin + 1,6; cellulose β-1,4;
+DNA: A=T (2 H-bonds), G≡C (3)</td>
+<td>"Sucrose = no free –CHO"</td>
+<td>Statement I/II (BIO-CARB)</td>
+<td>Vitamins: B and C water-soluble, A D E K fat-soluble</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c10">📐 Maths 1 – Algebra</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sets</td>
+<td>n(A∪B∪C) = Σn(A) − Σn(A∩B) + n(A∩B∩C); exactly one = Σn(A) −
+2Σn(A∩B) + 3n(all)</td>
+<td>"1-2-3 signs"</td>
+<td>Venn counting (D21 Q21)</td>
+<td>Subtract "none" first</td>
+</tr>
+<tr class="even">
+<td>Relations</td>
+<td>On n elements: reflexive 2^(n²−n); symmetric 2^(n(n+1)/2); reflexive
++ symmetric 2^(n(n−1)/2); equivalence = Bell(n): 1, 2, 5, 15, 52</td>
+<td>"Bell: 1-2-5-15-52"</td>
+<td>counting (GTM-1 Q17, D21 Q29)</td>
+<td>Sym + trans = Σ C(n,k) Bell(k)</td>
+</tr>
+<tr class="odd">
+<td>Functions (C13)</td>
+<td>One-one A→B: ⁿPₘ; onto from m to n: nᵐ − C(n,1)(n−1)ᵐ + C(n,2)(n−2)ᵐ
+− …; range of (quadratic)/(quadratic) by completing square</td>
+<td>"onto = inclusion–exclusion"</td>
+<td>domain, range, number of functions</td>
+<td>Range endpoint: solve f = L, check attained (D21 Q24)</td>
+</tr>
+<tr class="even">
+<td>Complex (C12)</td>
+<td>|z₁ + z₂| ≤ |z₁| + |z₂|; |z − a| = |z − b| → perpendicular bisector;
+|z − a| = k|z − b| (k ≠ 1) → circle; arg((z − a)/(z − b)) = θ → arc</td>
+<td>"equal → line, ratio → circle, arg → arc"</td>
+<td>max/min modulus, locus</td>
+<td>Two circles: max = d + r₁ + r₂, min = d − r₁ − r₂; <strong>arc: test
+a point</strong></td>
+</tr>
+<tr class="odd">
+<td>Cube roots of unity</td>
+<td>1 + ω + ω² = 0, ω³ = 1, 1 + ω = −ω²</td>
+<td>"replace 1 + ω by −ω²"</td>
+<td>powers like (1 + ω − ω²)⁷</td>
+<td>Power mod 3</td>
+</tr>
+<tr class="even">
+<td>Quadratic</td>
+<td>α + β = −b/a, αβ = c/a; both roots &gt; k: D ≥ 0, −b/2a &gt; k, f(k)
+&gt; 0</td>
+<td>"D, vertex, f(k)"</td>
+<td>location of roots (D21 Q25)</td>
+<td>Sum of roots of f(|x − a|) = 0 → a × number of roots (GTM-1
+Q14)</td>
+</tr>
+<tr class="odd">
+<td>Power sums</td>
+<td>Sₙ = αⁿ + βⁿ satisfies Sₙ = (α+β)Sₙ₋₁ − αβ Sₙ₋₂</td>
+<td>"recurrence from the equation itself"</td>
+<td>(a₁₀ − 2a₈)/a₉ type</td>
+<td>Write the quadratic, read coefficients</td>
+</tr>
+<tr class="even">
+<td>a^b = 1 cases</td>
+<td>exponent 0 (base ≠ 0); base 1; base −1 with even exponent</td>
+<td>"0, 1, −1 even"</td>
+<td>sum of all solutions (D21 Q26)</td>
+<td>Vieta for each case</td>
+</tr>
+<tr class="odd">
+<td>Matrices</td>
+<td>|adj A| = |A|^(n−1); |adj(adj A)| = |A|^((n−1)²); |kA| = kⁿ|A|; A⁻¹
+= adj A/|A|</td>
+<td>"n − 1, then square"</td>
+<td>MAT-ADJ chains</td>
+<td>Write powers first, then numbers</td>
+</tr>
+<tr class="even">
+<td>System of equations</td>
+<td>Unique: Δ ≠ 0; infinite: Δ = 0 and Δ₁ = Δ₂ = Δ₃ = 0; none: Δ = 0 and
+some Δᵢ ≠ 0</td>
+<td>"Δ zero → check others"</td>
+<td>find λ, μ (MAT-SYS)</td>
+<td>Two equations identical → infinite</td>
+</tr>
+<tr class="odd">
+<td>Matrix counting</td>
+<td>Count singular first (ad = bc), then complement</td>
+<td>"complement is easier"</td>
+<td>number of matrices (D21 Q30)</td>
+<td>Product-frequency table</td>
+</tr>
+<tr class="even">
+<td>P &amp; C</td>
+<td>ⁿPᵣ = n!/(n−r)!; ⁿCᵣ; circular (n−1)!; identical objects n!/(p!q!);
+distribution of n identical into r: C(n+r−1, r−1)</td>
+<td>"stars and bars"</td>
+<td>words with restrictions, rank of word</td>
+<td>Not together = total − together</td>
+</tr>
+<tr class="odd">
+<td>Binomial</td>
+<td>Tᵣ₊₁ = C(n,r)a^(n−r)bʳ; independent term: power of x = 0; sum of
+coefficients: put x = 1</td>
+<td>"put x = 1"</td>
+<td>coefficient, middle term</td>
+<td>Middle term: n even → (n/2 + 1)th</td>
+</tr>
+<tr class="even">
+<td>Sequences</td>
+<td>AP Sₙ = n/2(2a + (n−1)d); GP S∞ = a/(1−r); AM ≥ GM ≥ HM; Σn² =
+n(n+1)(2n+1)/6, Σn³ = (n(n+1)/2)²</td>
+<td>"cube sum = square of sum"</td>
+<td>sum to n terms, AM-GM minimum</td>
+<td>Telescoping: write 1/(n(n+1)) = 1/n − 1/(n+1)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c11">📏 Maths 2 –
+Trigonometry &amp; Coordinate Geometry</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trig identities</td>
+<td>sinA sin(60−A) sin(60+A) = ¼ sin3A (same for cos, tan); cosA cos2A
+cos4A…cos2ⁿ⁻¹A = sin2ⁿA/(2ⁿ sinA)</td>
+<td>"60 ± A → 3A by 4"</td>
+<td>product values like sin20 sin40 sin80 = √3/8</td>
+<td><strong>Approximate</strong> when options are far apart (GTM-1
+Q7)</td>
+</tr>
+<tr class="even">
+<td>Max / min</td>
+<td>a sinθ + b cosθ ∈ [−√(a²+b²), √(a²+b²)]</td>
+<td>"root of squares"</td>
+<td>range of expression (TRG-ID)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Equations</td>
+<td>sinθ = sinα → θ = nπ + (−1)ⁿα; cosθ = cosα → 2nπ ± α; tanθ = tanα →
+nπ + α</td>
+<td>—</td>
+<td>number of solutions in interval</td>
+<td>Draw graph quickly, count intersections</td>
+</tr>
+<tr class="even">
+<td>Inverse trig (C14)</td>
+<td>sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (xy
+&lt; 1); sin⁻¹(sin x) = x only in [−π/2, π/2]</td>
+<td>"principal ranges: sin [−π/2, π/2], cos [0, π], tan (−π/2,
+π/2)"</td>
+<td>outside range values</td>
+<td>Bring x back into range using sin(π − x) etc.</td>
+</tr>
+<tr class="odd">
+<td>Straight lines</td>
+<td>Distance from point |ax₁ + by₁ + c|/√(a²+b²); between parallel lines
+|c₁ − c₂|/√(a²+b²); image of point (x−x₁)/a = (y−y₁)/b =
+−2(ax₁+by₁+c)/(a²+b²)</td>
+<td>"−2 for image, −1 for foot"</td>
+<td>reflection, bisector (SL-DIST twice wrong)</td>
+<td>Equilateral triangle with vertex at distances d₁, d₂ from parallel
+lines: area (d₁² + d₁d₂ + d₂²)/√3 (GTM-1 Q16)</td>
+</tr>
+<tr class="even">
+<td>Circles</td>
+<td>Tangent condition: distance from centre = r; chord length 2√(r² −
+p²); orthogonal 2g₁g₂ + 2f₁f₂ = c₁ + c₂; common tangents: d &gt; r₁+r₂ →
+4, = → 3, between → 2, = |r₁−r₂| → 1, inside → 0</td>
+<td>"4-3-2-1-0"</td>
+<td>number of common tangents</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Parabola y² = 4ax</td>
+<td>Tangent y = mx + a/m; point (at², 2at); tangents at t₁, t₂ meet at
+(at₁t₂, a(t₁+t₂)); focal chord t₁t₂ = −1; normal y = mx − 2am − am³</td>
+<td>"a over m"</td>
+<td>common tangent with circle (D21 Q27, CON-TAN)</td>
+<td><strong>First test if the curves touch</strong> (substitute
+point)</td>
+</tr>
+<tr class="even">
+<td>Ellipse x²/a² + y²/b² = 1</td>
+<td>b² = a²(1 − e²); LR = 2b²/a; tangent y = mx ± √(a²m² + b²); SP + S'P
+= 2a</td>
+<td>"ellipse minus, hyperbola plus"</td>
+<td>e, LR, tangent condition</td>
+<td>Director circle x² + y² = a² + b²</td>
+</tr>
+<tr class="odd">
+<td>Hyperbola x²/a² − y²/b² = 1</td>
+<td>b² = a²(e² − 1); tangent y = mx ± √(a²m² − b²); |SP − S'P| = 2a;
+rectangular e = √2</td>
+<td>—</td>
+<td>confocal ellipse + hyperbola</td>
+<td>Same foci → ae equal for both</td>
+</tr>
+<tr class="even">
+<td>Chord with midpoint</td>
+<td>T = S₁ (all conics)</td>
+<td>"T equals S1"</td>
+<td>chord bisected at a point</td>
+<td>One line, no solving</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c12">∫ Maths 3 –
+Calculus (Rolle/LMVT, limit as sum deleted)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Limits</td>
+<td>sinx/x → 1; (1 + x)^(1/x) → e; 1^∞ form: e^(lim (f − 1)g);
+expansions sinx = x − x³/6, cosx = 1 − x²/2 + x⁴/24, tanx = x + x³/3, eˣ
+= 1 + x + x²/2, ln(1+x) = x − x²/2</td>
+<td>"1 power infinity → e power (f−1)g"</td>
+<td>0/0 with sin, tan, eˣ</td>
+<td>Expansion beats L'Hôpital for degree ≥ 3</td>
+</tr>
+<tr class="even">
+<td>Continuity</td>
+<td>Find a, b: LHL = RHL = f(a)</td>
+<td>—</td>
+<td>CON-PAR</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Differentiability (F6)</td>
+<td>Candidates: zeros of the inside of |f|, x = 0 for |x|, integers for
+[x]; check left/right slopes</td>
+<td>"list candidates, then slopes"</td>
+<td>count non-differentiable points</td>
+<td>Watch cancellation: −5|x| + 5|x| → smooth (D21 Q28)</td>
+</tr>
+<tr class="even">
+<td>Derivatives</td>
+<td>d/dx(x^x) = x^x(1 + ln x); parametric dy/dx = (dy/dt)/(dx/dt)</td>
+<td>—</td>
+<td>—</td>
+<td>Log differentiation for products/powers</td>
+</tr>
+<tr class="odd">
+<td>Monotonicity</td>
+<td>f' &gt; 0 increasing; check sign chart</td>
+<td>—</td>
+<td>intervals (AOD-MONO)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Maxima/minima</td>
+<td>f' = 0, f'' sign; for x + y = const, product max at equal;
+AM-GM</td>
+<td>"equal split maximises product"</td>
+<td>geometry word problems (AOD-MAX)</td>
+<td>Cylinder in sphere, cone in sphere: standard ratios (h = 2R/√3,
+4R/3)</td>
+</tr>
+<tr class="odd">
+<td>Tangent / normal</td>
+<td>slope m = f'(x₁); normal slope −1/m; intercepts</td>
+<td>—</td>
+<td>AOD-TAN</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Integration standard</td>
+<td>∫dx/(x² + a²) = (1/a)tan⁻¹(x/a); ∫dx/√(a² − x²) = sin⁻¹(x/a); ∫eˣ(f
++ f')dx = eˣf; ∫du/(1 − sin u) = tan u + sec u</td>
+<td>"eˣ (f + f') → eˣ f"</td>
+<td>INT-IND with constant</td>
+<td>Differentiate options instead of integrating (back-check)</td>
+</tr>
+<tr class="odd">
+<td>Definite properties</td>
+<td>∫₀ᵃ f(x)dx = ∫₀ᵃ f(a − x)dx; odd function on [−a, a] = 0; even =
+2∫₀ᵃ; periodic ∫₀^(nT) = n∫₀ᵀ</td>
+<td>"King's rule: a + b − x"</td>
+<td>∫ x/(1 + …) type, odd part vanish (GTM-1 Q2)</td>
+<td>Split into odd + even first; odd part = 0</td>
+</tr>
+<tr class="even">
+<td>Wallis / reduction</td>
+<td>∫₀^(π/2) sinⁿx dx = (n−1)/n × (n−3)/(n−2) … (× π/2 if n even)</td>
+<td>"down by 2, π/2 for even"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Area</td>
+<td>Area = ∫(top − bottom)dx; y² = 4ax and x² = 4by: 16ab/3; parabola y²
+= 4ax with its LR: 8a²/3</td>
+<td>"16ab by 3"</td>
+<td>INT-AREA</td>
+<td>Sketch, find intersection, symmetry × 2</td>
+</tr>
+<tr class="even">
+<td>Differential equations</td>
+<td>Linear dy/dx + Py = Q: IF = e^∫P; homogeneous: y = vx;
+separable</td>
+<td>"IF = e power integral P"</td>
+<td>y(a) from condition (DE-LIN, DE-HOM, DE-SEP)</td>
+<td>Check whether equation is linear in x instead of y</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c13">🎲
+Maths 4 – Vectors, 3D Lines, Probability, Statistics (planes, triple
+product, binomial distribution deleted)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Formula</th>
+<th>గుర్తు</th>
+<th>Question ఎలా వస్తుంది</th>
+<th>Topper apply</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vectors</td>
+<td>Projection of a on b = a·b/|b|; area of triangle ½|a × b|; angle
+cosθ = a·b/(|a||b|)</td>
+<td>"projection divides by |b|"</td>
+<td>VEC-PROJ (GTM-1 Q19, C16)</td>
+<td>Perfect-length triples (2-3-6 → 7) give the denominator → options
+with that denominator only</td>
+</tr>
+<tr class="even">
+<td>Vectors identities</td>
+<td>|a + b|² = |a|² + |b|² + 2a·b; |a × b|² + (a·b)² = |a|²|b|²; a × (b
+× c) = (a·c)b − (a·b)c</td>
+<td>"BAC − CAB"</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>3D lines – shortest distance</td>
+<td>SD = |(a₂ − a₁)·(b₁ × b₂)|/|b₁ × b₂|; parallel lines |(a₂ − a₁) ×
+b|/|b|</td>
+<td>"difference dot cross over cross"</td>
+<td>find λ for given SD</td>
+<td>Lines intersect → SD = 0</td>
+</tr>
+<tr class="even">
+<td>3D – foot / image in a line</td>
+<td>General point a + λb; (P − point)·b = 0 → λ; image = 2(foot) −
+P</td>
+<td>"foot by dot = 0, image = 2 foot − P"</td>
+<td>3D-FOOT</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Direction cosines</td>
+<td>l² + m² + n² = 1; angle between lines cosθ = l₁l₂ + m₁m₂ + n₁n₂</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Probability – basics</td>
+<td>P(A∪B) = P(A) + P(B) − P(A∩B); independent P(A∩B) = P(A)P(B); "at
+least one" = 1 − P(none)</td>
+<td>"at least → complement"</td>
+<td>PRB-CASE</td>
+<td>"Smaller &lt; k" → 1 − P(both ≥ k) (GTM-1 Q15)</td>
+</tr>
+<tr class="odd">
+<td>Bayes</td>
+<td>P(Eᵢ|A) = P(Eᵢ)P(A|Eᵢ)/ΣP(Eⱼ)P(A|Eⱼ)</td>
+<td>"tree diagram, one branch over all"</td>
+<td>bag transfer problems (PRB-COND)</td>
+<td>Draw 2-level tree, multiply along branches</td>
+</tr>
+<tr class="even">
+<td>Statistics</td>
+<td>Variance σ² = Σx²/n − x̄²; corrected observation: fix Σx and Σx²
+separately; mean deviation about median minimum</td>
+<td>"mean of squares minus square of mean"</td>
+<td>corrected / added observation (STA-VAR)</td>
+<td>Adding constant → variance same; multiply by k → variance × k²</td>
+</tr>
+<tr class="odd">
+<td>Two numbers from mean &amp; variance</td>
+<td>x + y and x² + y² known → guess pairs</td>
+<td>"14 and 100 → 8, 6"</td>
+<td>GTM-1 Q15</td>
+<td>Guess-and-check before solving</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c14">🏆
+Formulas కాకుండా — Teju papers లో నేను గమనించినవి, toppers చేసే habits</h2>
+<p>ఈ points ఆమె 10 papers (390 questions) + college GTM-1 data నుండి.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>నేను గమనించింది</th>
+<th>Topper habit</th>
+<th>ఎలా practice చేయాలి</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>30 sec లోపల తీసుకున్న skip / click decisions 46% marks తిన్నాయి</td>
+<td><strong>Every question gets a 20-second read</strong> before any
+decision</td>
+<td>Last line first → circle qualifier → underline data → then decide R1
+/ R2 / R3</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>GTM-1 లో 6 "last step" slips (addition, ÷7 మరిచింది, half చేసింది)</td>
+<td><strong>10-second answer check</strong> before clicking: units,
+order of magnitude, sign, "did I answer what was asked?"</td>
+<td>Report లో Silly tag వచ్చిన ప్రతి question ని ఆ 4 checks తో మళ్ళీ చేయి</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Calculation సరిగ్గా వస్తుంది కానీ topper target కంటే 2.5–27× time (D21)</td>
+<td><strong>Mental maths speed</strong>: squares, fractions, √ values,
+triples వెంటనే</td>
+<td>రోజూ 5 min: constants card + 10 quick multiplications (e.g. 39.75 ×
+0.02)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>College కొత్త items (CrO₅, MnO₄²⁻, Hofmann) NCERT lines నుండే</td>
+<td><strong>NCERT Chemistry line-by-line</strong> — Inorganic ప్రశ్నలు 30
+sec లో</td>
+<td>రోజూ 20 min NCERT (p-block, d-f, coordination, biomolecules), ర్యాండమ్గా
+5 lines highlight చేసి statement గా మార్చి T/F అడుగుకో</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>College GTM-1 లో Section B 3/15 attempt</td>
+<td><strong>Numericals ని భయపడకుండా చూడడం</strong>: ప్రతి integer కి కనీసం 60
+sec look</td>
+<td>GTM-1 Q46–Q50 లాంటివి 20 sec standard formula questions — Round 1
+లోనే</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Maths ఒక్క question మీద 25.7 min</td>
+<td><strong>Exit rule</strong>: 3 min checkpoint, 6 min cap</td>
+<td>Daily paper లో timer చూసి ఆ రూల్ practice</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Days 16–22 లో 1 paper మాత్రమే submit</td>
+<td><strong>Consistency beats intensity</strong> — toppers రోజూ చిన్న test
+రాస్తారు</td>
+<td>వారానికి ≥ 4 daily + 1 mock; time లేకపోతే ఒక subject (20 min) అయినా</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>వెంటనే తర్వాత report చదవకపోతే ఒకే తప్పు మళ్ళీ (8 loops)</td>
+<td><strong>Same-day analysis</strong> + error notebook (re-solve
+without solution)</td>
+<td>Report వచ్చిన రోజే 10 min: wrong వాటిని solution చూడకుండా మళ్ళీ చేయి</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>అన్ని mocks 9:00–12:00 లోనే</td>
+<td><strong>Both shifts ready</strong>: JEE లో afternoon shift
+(3:00–6:00) వచ్చే అవకాశం ఉంది</td>
+<td>January లో 2 mocks 3:00–6:00 slot లో రాయి</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Mock కి 117 min మాత్రమే వాడింది (63 min మిగిలింది)</td>
+<td><strong>Full 180 min use</strong> — చివరి 15 min లో Mark-for-Review
+questions</td>
+<td>App banner వచ్చినప్పుడు skip list నుండి shortest ముందు</td>
+</tr>
+</tbody>
+</table>
+<h3>రోజువారీ ప్లాన్ (Session 1
+వరకు రోజూ ≈ 45 min extra)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 min</td>
+<td>Constants card + mental maths</td>
+<td>Calculation speed (#3)</td>
+</tr>
+<tr class="even">
+<td>15 min</td>
+<td>Formula Book: ఆ రోజు chapters — formula cover చేసి గుర్తు నుండి
+recall</td>
+<td>Formula recall without effort</td>
+</tr>
+<tr class="odd">
+<td>15 min</td>
+<td>NCERT Chemistry lines (rotate Inorganic chapters)</td>
+<td>College / NTA statement questions (#4)</td>
+</tr>
+<tr class="even">
+<td>10 min</td>
+<td>Report: wrong questions re-solve</td>
+<td>Break repeated mistakes (#8)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Spaced revision:</strong> ఒక table ని చదివిన తర్వాత Day 1 → Day 3
+→ Day 7 → Day 21 మళ్ళీ చూడి. ప్రతి సారి గుర్తురాని formula కి ★. పరీక్షకు ముందు వారం ★
+ఉన్నవి మాత్రమే చదువు.</p>
+<p><strong>Exam ముందు రోజు / ఆ రోజు:</strong> కొత్త topic చదవకూడదు;
+constants card + ★ formulas మాత్రమే. 7–8 గంటల నిద్ర. మొదటి 5 min లో rough sheet
+పైన constants రాసుకో (CBT లో rough sheet ఇస్తారు).</p>
+</main>
+<script>
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var stars={};try{stars=JSON.parse(ls('book_stars')||'{}')||{}}catch(e){stars={}}
+var book=document.getElementById('book'),toc=document.getElementById('toc');
+book.querySelectorAll('h2').forEach(function(h){var o=document.createElement('option');o.value='#'+h.id;o.textContent=h.textContent;toc.appendChild(o)});
+book.querySelectorAll('table').forEach(function(t,ti){
+  var heads=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim()});
+  var fIdx=heads.findIndex(function(h){return /^(Formula|Rule|Value)/i.test(h)});
+  var hr=t.querySelector('thead tr');if(hr){var th=document.createElement('th');th.textContent='★';hr.insertBefore(th,hr.firstChild)}
+  t.querySelectorAll('tbody tr').forEach(function(tr,ri){
+    var tds=tr.querySelectorAll('td');tds.forEach(function(td,i){if(heads[i])td.setAttribute('data-l',heads[i]);if(i===fIdx)td.className='fcol'});
+    var id=ti+'_'+ri;tr.dataset.id=id;
+    var s=document.createElement('td');s.className='st';s.textContent=stars[id]?'★':'☆';
+    s.onclick=function(e){e.stopPropagation();if(stars[id])delete stars[id];else stars[id]=1;s.textContent=stars[id]?'★':'☆';ls('book_stars',JSON.stringify(stars))};
+    tr.insertBefore(s,tr.firstChild);
+    tr.onclick=function(){tr.classList.toggle('show')};
+  })});
+var hideF=false,onlyS=false;
+function toggleF(){hideF=!hideF;book.classList.toggle('hideF',hideF);document.getElementById('bF').classList.toggle('on',hideF);document.getElementById('bF').textContent=hideF?'Formula చూపించు':'Formula దాచు'}
+function toggleS(){onlyS=!onlyS;document.getElementById('bS').classList.toggle('on',onlyS);filter()}
+function filter(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  book.querySelectorAll('tbody tr').forEach(function(tr){
+    var ok=(!q||tr.textContent.toLowerCase().indexOf(q)>=0)&&(!onlyS||stars[tr.dataset.id]);
+    tr.classList.toggle('gone',!ok);tr.classList.toggle('hit',!!q&&ok)});
+  var any=!!q||onlyS;
+  book.querySelectorAll('table').forEach(function(t){var vis=t.querySelectorAll('tbody tr:not(.gone)').length;t.classList.toggle('gone',any&&!vis)});
+  book.querySelectorAll('.howto, main > p, main > ul, main > ol').forEach(function(el){el.classList.toggle('gone',any)});
+  var kids=[].slice.call(book.children),curH2=null,curH3=null,h2vis=false;
+  function closeH2(){if(curH2)curH2.classList.toggle('gone',any&&!h2vis)}
+  kids.forEach(function(el){
+    if(el.tagName==='H2'){closeH2();curH2=el;h2vis=false;curH3=null}
+    else if(el.tagName==='H3'){curH3=el;el.classList.toggle('gone',any)}
+    else if(el.tagName==='TABLE'&&!el.classList.contains('gone')){h2vis=true;if(curH3)curH3.classList.remove('gone')}});
+  closeH2();
+}
+document.getElementById('q').addEventListener('input',filter);
+function hm(){var h=document.querySelector('header').offsetHeight+8;book.querySelectorAll('h2,h3').forEach(function(x){x.style.scrollMarginTop=h+'px'})}hm();addEventListener('resize',hm);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
