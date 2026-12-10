@@ -1,6 +1,6 @@
 # Teju Topper Formula Book – JEE Main 2027
 
-Updated: 10 Dec 2026
+As of Dec 10, 2026
 
 ## ఈ book ఎలా వాడాలి
 
