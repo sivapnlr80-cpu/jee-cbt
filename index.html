@@ -72,11 +72,14 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 .gen{display:inline-flex;align-items:center;gap:10px;background:#e8f5e9;border:1px solid #2e8b57;border-radius:6px;padding:8px 12px;margin:10px 0}
 .focus{border:1px solid #c9d6ea;background:#f6f9fe;border-radius:6px;padding:10px 14px;margin:10px 0}
 .focus h4{margin:0 0 6px;color:#1f4e8c}.st{font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.qc{border:1px solid #d9dee5;border-radius:6px;padding:12px 14px;margin:12px 0}.qc .tr{background:#fff7e0;border-left:4px solid #e67e22;padding:8px 12px;margin:8px 0}
+.qc .rm{background:#e8f5e9;padding:6px 10px;border-radius:4px}.qc ol li{margin:4px 0}.qc textarea{width:100%;min-height:60px;font:inherit;padding:6px}
+.dt{background:#f4f7fb;border-radius:6px;padding:8px 12px;margin:6px 0}.dt .a{border-top:1px dashed #c9d6ea;margin-top:6px;padding-top:6px}
 .st.weak{background:#fde2e0;color:#b03a2e}.st.improving{background:#fff1d6;color:#a8650b}.st.fixed{background:#dff3e4;color:#23733a}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v19</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v20</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -96,6 +99,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <div id="advBox"></div>
   <div id="pending"></div>
   <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button> <button class="blue" onclick="openCollege()">🏫 College paper reports</button> <button class="pur" onclick="location.href='book.html'">📘 Formula Book</button></p>
+  <p><button class="org" onclick="openCol()">📤 College paper upload · Method 2 solutions · Doubts</button></p>
   <p id="queueMsg"></p>
   <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
     <div class="days" id="oldDays"></div>
@@ -111,6 +115,29 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 <div class="screen" id="sDay"><div class="box rbox">
   <div style="display:flex;gap:6px;justify-content:flex-end"><button onclick="openReports(curDay)">📊 Reports &amp; Progress</button><button onclick="home()">Home</button></div>
   <div id="dayBody" class="md"></div>
+</div></div>
+
+<div class="screen" id="sCol"><div class="box rbox">
+  <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">📤 College papers – Method 2 solutions</h2><button onclick="home()">Home</button></div>
+  <div class="focus"><h4>1. College question paper upload</h4>
+    <label class="f">Paper పేరు (ఉదా: Narayana GTM-2, PTM-14)</label><input type="text" id="cuTitle">
+    <label class="f">Paper photos / PDF (అన్ని pages, వరుసగా)</label><input type="file" id="cuFiles" multiple accept="image/*,application/pdf">
+    <label class="f">నా answers (optional, ఉదా: 1-3, 2-4, 5-skip, 21-12)</label><input type="text" id="cuAns">
+    <p><button class="pri" onclick="colUpload('paper')">Upload</button> <span id="cuMsg"></span></p></div>
+  <div class="focus"><h4>2. ఒక question + నా solution check</h4>
+    <label class="f">Question photo</label><input type="file" id="cqQ" accept="image/*,application/pdf">
+    <label class="f">నేను solve చేసిన working photo (optional)</label><input type="file" id="cqW" multiple accept="image/*">
+    <label class="f">ఎక్కడ doubt? (optional)</label><input type="text" id="cqT">
+    <p><button class="pri" onclick="colUpload('single')">Upload</button> <span id="cqMsg"></span></p></div>
+  <h3>నా papers</h3><div id="colList"><p>Load అవుతోంది...</p></div>
+  <details style="margin-top:14px"><summary class="muted">Instant doubt answers (నాన్న మాత్రమే)</summary>
+    <p class="muted">Anthropic API key పెడితే doubts కి వెంటనే జవాబు వస్తుంది. లేకపోతే ~1 గంటలో వస్తుంది.</p>
+    <input type="password" id="apiKey" autocomplete="off"> <button onclick="ls('jee_api',$('apiKey').value.trim()||null);alert('Saved')">Save</button></details>
+</div></div>
+
+<div class="screen" id="sColP"><div class="box rbox">
+  <div style="display:flex;gap:6px;justify-content:flex-end"><button onclick="openCol()">📤 నా papers</button><button onclick="home()">Home</button></div>
+  <div id="colPBody" class="md"></div>
 </div></div>
 
 <div class="screen" id="sInst"><div class="box">
@@ -670,6 +697,107 @@ function advHtml(A){
     h+='<tr><td>'+p.week+'</td><td>'+p.level+'</td><td><b>'+p.total+'</b>/'+p.maxMarks+'</td><td>'+p.pct+'%</td><td>'+s('Mathematics')+'</td><td>'+s('Physics')+'</td><td>'+s('Chemistry')+'</td><td><button onclick="showDay(\''+p.id+'\')">Report</button></td></tr>'});
   return h+'</table>';
 }
+
+var COLP=null,COLRAW='https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/';
+function ghList(path){return fetch(COLRAW+path+'?t='+Date.now(),{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github+json'}}).then(function(r){if(r.status===404)return [];if(!r.ok)throw r.status;return r.json()})}
+function ghPutB64(path,b,msg){return gh('GET',path).then(function(r){return r.ok?r.json():null}).then(function(o){
+  return gh('PUT',path,{message:msg||('college '+path),content:b,sha:o&&o.sha||undefined})}).then(function(r){if(!r.ok)throw 'HTTP '+r.status;return r})}
+function fileB64(f){return new Promise(function(res,rej){
+  if(!/^image\//.test(f.type)||/gif/.test(f.type)){var fr=new FileReader();fr.onload=function(){res({b:fr.result.split(',')[1],ext:(f.name.split('.').pop()||'bin').toLowerCase()})};fr.onerror=rej;fr.readAsDataURL(f);return}
+  var im=new Image();im.onload=function(){var k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res({b:c.toDataURL('image/jpeg',.85).split(',')[1],ext:'jpg'})};
+  im.onerror=rej;im.src=URL.createObjectURL(f)})}
+function stamp(){return new Date(Date.now()+19800e3).toISOString().replace(/[-:T]/g,'').slice(0,14)}
+function upFiles(files,prefix,msgEl){var out=[],i=0;files=Array.prototype.slice.call(files);
+  function nx(){if(i>=files.length)return Promise.resolve(out);var f=files[i++];msgEl.textContent='Upload '+i+'/'+files.length+'...';
+    return fileB64(f).then(function(x){var n=prefix+'-'+String(i).padStart(2,'0')+'.'+x.ext;out.push(n.split('/').pop());return ghPutB64(n,x.b)}).then(nx)}
+  return nx()}
+function colUpload(kind){
+  if(!navigator.onLine){alert('Internet లేదు');return}
+  var single=kind==='single',fs=single?$('cqQ').files:$('cuFiles').files,m=single?$('cqMsg'):$('cuMsg');
+  if(!fs.length){m.innerHTML='<span class="warn">ముందు file select చేయండి</span>';return}
+  var title=single?'Single question '+istDate():($('cuTitle').value.trim()||'College paper '+istDate());
+  var id=(single?'q-':'p-')+stamp(),base='college/'+id+'/',meta={id:id,kind:kind,title:title,date:istDate(),uploadedAt:new Date().toISOString(),status:'uploaded',files:[],work:[],myAnswers:single?'':$('cuAns').value.trim(),doubt:single?$('cqT').value.trim():''};
+  upFiles(fs,base+'src/page',m).then(function(a){meta.files=a;return single&&$('cqW').files.length?upFiles($('cqW').files,base+'src/work',m):[]})
+   .then(function(w){meta.work=w;return ghPutB64(base+'meta.json',b64(JSON.stringify(meta,null,1)),'college upload '+id)})
+   .then(function(){m.innerHTML='<span class="ok">Upload అయింది ✔ Method 2 solutions ~1 గంటలో వస్తాయి.</span>';['cuTitle','cuFiles','cuAns','cqQ','cqW','cqT'].forEach(function(k){$(k).value=''});colList()})
+   .catch(function(e){m.innerHTML='<span class="warn">Upload fail ('+esc(String(e))+'). మళ్లీ try చేయండి.</span>'})}
+function openCol(){show('sCol');$('apiKey').value=ls('jee_api')||'';colList()}
+function colList(){
+  ghList('college').then(function(d){d=d.filter(function(x){return x.type==='dir'}).map(function(x){return x.name}).sort().reverse();
+    if(!d.length){$('colList').innerHTML='<p class="muted">ఇంకా papers upload చేయలేదు.</p>';return}
+    return Promise.all(d.map(function(id){return ghRaw('college/'+id+'/meta.json').catch(function(){return {id:id,title:id,status:'uploaded'}})})).then(function(M){
+      $('colList').innerHTML='<table class="t"><tr><th>Date</th><th>Paper</th><th>Status</th><th></th></tr>'+M.map(function(m){var ok=m.status==='solved';
+        return '<tr><td>'+esc(m.date||'')+'</td><td>'+esc(m.title)+'</td><td>'+(ok?'<span class="ok">✔ Solutions ready</span>':'<span class="warn">⏳ తయారవుతున్నాయి (~1 గంట)</span>')+'</td><td>'+(ok?'<button class="pri" onclick="openColP(\''+m.id+'\')">Open</button>':'')+'</td></tr>'}).join('')+'</table>'})
+  }).catch(function(e){$('colList').innerHTML='<p class="warn">Load కాలేదు ('+esc(String(e))+')</p>'})}
+function openColP(id){show('sColP');$('colPBody').innerHTML='<p>Load అవుతోంది...</p>';
+  Promise.all([ghRaw('college/'+id+'/solutions.json'),ghList('college/'+id+'/doubts'),ghList('college/'+id+'/answers')]).then(function(r){COLP=r[0];COLP.id=id;COLP._d=r[1];COLP._a=r[2];renderColP();window.scrollTo(0,0)})
+   .catch(function(e){$('colPBody').innerHTML='<p class="warn">Solutions load కాలేదు ('+esc(String(e))+')</p>'})}
+var TRK={A:'Approximate values',B:'Options తో back-check',C:'Impossible options strike',D:'Symmetry / pattern',E:'Ratio / scale'};
+function renderColP(){var P=COLP,h='<h1>'+esc(P.title)+'</h1>';
+  if(P.summary)h+='<p>'+mdi(P.summary)+'</p>';
+  if(P.tricks)h+='<div class="focus"><h4>ఈ paper లో Method 2 tricks</h4>'+Object.keys(P.tricks).map(function(k){return '<b>('+k+') '+esc(TRK[k]||k)+'</b>: Q '+P.tricks[k].join(', ')}).join('<br>')+'</div>';
+  var subs=[];P.questions.forEach(function(q){if(subs.indexOf(q.subject)<0)subs.push(q.subject)});
+  h+='<p class="chips">'+subs.map(function(s){return '<button onclick="document.getElementById(\'cs-'+esc(s)+'\').scrollIntoView()">'+esc(s)+'</button>'}).join('')+'</p>';
+  var last='';P.questions.forEach(function(q,i){if(q.subject!==last){last=q.subject;h+='<h2 id="cs-'+esc(q.subject)+'">'+esc(q.subject)+'</h2>'}h+=qCard(q,i)});
+  $('colPBody').innerHTML=h}
+function qCard(q,i){
+  var h='<div class="qc" id="qc'+i+'"><b>Q'+esc(q.q)+'.</b> <span class="muted">'+esc(q.chapter||'')+'</span>'+(q.my?' · నా answer: <b class="'+(q.my===q.answer?'ok':'warn')+'">'+esc(q.my)+(q.my===q.answer?' ✔':' ✗')+'</b>':'')+
+    '<div class="qtext" style="font-size:15px">'+esc(q.text||'')+'</div>'+(q.options?'<ol>'+q.options.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ol>':'')+
+    '<p><b>Answer: '+esc(q.answer)+'</b></p>'+
+    '<div class="tr"><b>⚡ Method 2 – ('+esc(q.trick)+') '+esc(TRK[q.trick]||q.trickName||'')+'</b> <span class="muted">target '+esc(q.time||'')+'</span>'+
+    (q.spot?'<div>👀 <b>Spot:</b> '+mdi(q.spot)+'</div>':'')+
+    '<ol>'+(q.steps||[]).map(function(s,k){return '<li>'+mdi(s)+' <button style="padding:1px 7px;font-size:12px" onclick="askStep('+i+','+(k+1)+')">❓</button></li>'}).join('')+'</ol>'+
+    (q.why?'<div><b>ఎందుకు పనిచేస్తుంది:</b> '+mdi(q.why)+'</div>':'')+
+    (q.remember?'<div class="rm">🧠 <b>గుర్తు:</b> '+mdi(q.remember)+'</div>':'')+'</div>'+
+    (q.full&&q.full.length?'<details><summary>📘 Full method (step-by-step)</summary><ol>'+q.full.map(function(s){return '<li>'+mdi(s)+'</li>'}).join('')+'</ol></details>':'')+
+    (q.trap?'<p>🪤 <b>Trap:</b> '+mdi(q.trap)+'</p>':'')+
+    (q.workReview?'<div class="dt"><b>✍️ నా working check:</b> '+mdi(q.workReview)+'</div>':'')+
+    '<div id="dl'+i+'">'+doubtsHtml(q)+'</div>'+
+    '<p><button class="blue" onclick="askBox('+i+')">❓ Doubt అడుగు</button> <button class="org" onclick="workBox('+i+')">📷 నా solution upload – తప్పు చూపించు</button></p><div id="ab'+i+'"></div></div>';
+  return h}
+function doubtsHtml(q){var P=COLP,qs=String(q.q),loc=(ls('jee_cd_'+P.id)||[]).filter(function(d){return String(d.q)===qs}),seen={};
+  var ans={};(P._a||[]).forEach(function(a){ans[a.name]=1});
+  var mine=(P._d||[]).filter(function(f){return /\.json$/.test(f.name)&&f.name.split('-q')[1]&&f.name.split('-q')[1].split(/[-.]/)[0]===qs});
+  var h='';mine.forEach(function(f){seen[f.name]=1;h+='<div class="dt" data-f="'+esc(f.name)+'">⏳ Load...</div>'});
+  loc.forEach(function(d){if(!seen[d.file])h+='<div class="dt">'+dText(d)+(d.answer?'<div class="a">'+md(d.answer)+'</div>':'<div class="a muted">⏳ జవాబు త్వరలో (~1 గంట)</div>')+'</div>'});
+  setTimeout(function(){document.querySelectorAll('#colPBody .dt[data-f]').forEach(function(el){var f=el.getAttribute('data-f');el.removeAttribute('data-f');
+    var l=(ls('jee_cd_'+P.id)||[]).filter(function(x){return x.file===f})[0];
+    ghRaw('college/'+P.id+'/doubts/'+f).catch(function(e){if(l)return l;throw e}).then(function(d){
+      var a=ans[f]?ghRaw('college/'+P.id+'/answers/'+f).then(function(x){return x.answer}):Promise.resolve(l&&l.answer);a=a.catch(function(){return l&&l.answer});
+      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ జవాబు త్వరలో (~1 గంట)</div>')})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
+  return h}
+function dText(d){return '<b>నా doubt'+(d.step?' (Step '+d.step+')':'')+':</b> '+esc(d.text||'')+(d.work&&d.work.length?' <span class="muted">📷 '+d.work.length+' photo</span>':'')}
+function askStep(i,k){askBox(i,k)}
+function askBox(i,step){var q=COLP.questions[i],n=(q.steps||[]).length;
+  $('ab'+i).innerHTML='<div class="dt"><label class="f">ఏ step?</label><select id="as'+i+'"><option value="">మొత్తం question</option>'+(q.steps||[]).map(function(s,k){return '<option value="'+(k+1)+'"'+(step===k+1?' selected':'')+'>Step '+(k+1)+'</option>'}).join('')+'</select>'+
+    '<label class="f">Doubt (ఉదా: ఇది ఎలా వచ్చింది? ఈ formula ఎందుకు?)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',false)">Send</button> <span id="am'+i+'"></span></p></div>';
+  $('at'+i).focus()}
+function workBox(i){
+  $('ab'+i).innerHTML='<div class="dt"><label class="f">నేను solve చేసిన working photo(s)</label><input type="file" id="aw'+i+'" multiple accept="image/*">'+
+    '<label class="f">నా answer / ఎక్కడ stuck అయ్యాను (optional)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',true)">Upload & check</button> <span id="am'+i+'"></span></p></div>'}
+function sendDoubt(i,work){var q=COLP.questions[i],P=COLP,t=$('at'+i).value.trim(),st=work?'':$('as'+i).value,fs=work?$('aw'+i).files:[],m=$('am'+i);
+  if(work&&!fs.length){m.innerHTML='<span class="warn">Photo select చేయండి</span>';return}
+  if(!work&&!t){m.innerHTML='<span class="warn">Doubt రాయండి</span>';return}
+  var name=stamp()+'-q'+q.q+(work?'-work':'')+'.json',base='college/'+P.id+'/doubts/',d={q:q.q,step:st?+st:null,text:t||'నా working లో తప్పు ఎక్కడ? సరిగ్గా ఎలా చేయాలి?',kind:work?'work':'doubt',at:new Date().toISOString(),work:[],file:name};
+  var imgs=[];
+  (work?upFiles(fs,base+name.replace('.json',''),m):Promise.resolve([])).then(function(a){d.work=a;
+    if(work)return Promise.all(Array.prototype.map.call(fs,fileB64)).then(function(x){imgs=x})})
+   .then(function(){return ghPutB64(base+name,b64(JSON.stringify(d,null,1)),'doubt '+name)})
+   .then(function(){var L=ls('jee_cd_'+P.id)||[];L.push(d);ls('jee_cd_'+P.id,L);m.innerHTML='<span class="ok">పంపాను ✔</span>';
+     if(ls('jee_api'))return instant(q,d,imgs).then(function(a){d.answer=a;var L2=ls('jee_cd_'+P.id)||[];L2.forEach(function(x){if(x.file===name)x.answer=a});ls('jee_cd_'+P.id,L2);
+       return ghPutB64('college/'+P.id+'/answers/'+name,b64(JSON.stringify({answer:a,by:'instant',at:new Date().toISOString()},null,1)),'answer '+name)}).catch(function(e){m.innerHTML+=' <span class="muted">(instant fail – ~1 గంటలో వస్తుంది)</span>'})})
+   .then(function(){P._d=(P._d||[]).concat([{name:name}]);P._a=(P._a||[]).concat(d.answer?[{name:name}]:[]);$('dl'+i).innerHTML=doubtsHtml(q);$('ab'+i).innerHTML=''})
+   .catch(function(e){m.innerHTML='<span class="warn">Fail ('+esc(String(e))+')</span>'})}
+function instant(q,d,imgs){
+  var ctx='Question Q'+q.q+' ('+q.subject+', '+(q.chapter||'')+'):\n'+(q.text||'')+'\n'+(q.options||[]).map(function(o,k){return '('+(k+1)+') '+o}).join('\n')+'\nCorrect answer: '+q.answer+
+    '\nMethod 2 ('+q.trick+') steps:\n'+(q.steps||[]).map(function(s,k){return (k+1)+'. '+s}).join('\n')+'\nFull method:\n'+(q.full||[]).join('\n');
+  var ask=d.kind==='work'?'Teju uploaded her own handwritten working for this question. Read it, find the exact line/step where it first goes wrong (or say it is correct), explain why it is wrong, then show the correct way from that point and the faster Method 2 way. Her note: '+d.text
+    :'Teju\'s doubt'+(d.step?' about Method 2 Step '+d.step:'')+': '+d.text;
+  var content=imgs.map(function(x){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:x.b}}}).concat([{type:'text',text:ctx+'\n\n'+ask}]);
+  return fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':ls('jee_api'),'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-opus-5-5',max_tokens:1500,system:'You are a JEE Main/Advanced tutor for Teju, an AP Intermediate MPC student. Reply in Telugu-English mix (Telugu sentences, English technical terms), like her reports. Be concrete: show the exact algebra/number for each step, why it comes, and a one-line "గుర్తు:" memory rule at the end. Plain Unicode maths, no LaTeX. Use short numbered steps and **bold** for key results.',messages:[{role:'user',content:content}]})})
+   .then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){return j.content.map(function(c){return c.text||''}).join('')})}
 function netInfo(){$('net').textContent=navigator.onLine?'● online':'○ offline'}
 window.addEventListener('online',function(){netInfo();syncStatus();flushQueue();syncReports();if($('sHome').classList.contains('on'))home()});
 window.addEventListener('offline',function(){netInfo();syncStatus()});
