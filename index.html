@@ -79,7 +79,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v21</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v22</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -726,7 +726,7 @@ function colUpload(kind){
 function apiSt(){if($('apiSt'))$('apiSt').innerHTML=ls('jee_api')?'<span class="ok">ON ✔</span>':'<span class="warn">OFF</span>'}
 function saveApi(){var k=$('apiKey').value.trim();if(!/^sk-ant-/.test(k)){alert('Key sk-ant- తో మొదలవ్వాలి');return}ls('jee_api',k);$('apiKey').value='';apiSt();
   $('apiSt').innerHTML='Testing...';fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':k,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-opus-5-5',max_tokens:5,messages:[{role:'user',content:'Hi'}]})})
-  .then(function(r){$('apiSt').innerHTML=r.ok?'<span class="ok">ON ✔ (key పనిచేస్తోంది)</span>':'<span class="warn">Key error HTTP '+r.status+'</span>'}).catch(function(){$('apiSt').innerHTML='<span class="warn">Internet లేదు – key saved</span>'})}
+  .then(function(r){return r.text().then(function(t){var m='';try{m=JSON.parse(t).error.message}catch(e){m=t.slice(0,200)}$('apiSt').innerHTML=r.ok?'<span class="ok">ON ✔ (key పనిచేస్తోంది)</span>':'<span class="warn">Key error HTTP '+r.status+': '+esc(m)+'</span>'})}).catch(function(){$('apiSt').innerHTML='<span class="warn">Internet లేదు – key saved</span>'})}
 function openCol(){show('sCol');apiSt();colList()}
 function colList(){
   ghList('college').then(function(d){d=d.filter(function(x){return x.type==='dir'}).map(function(x){return x.name}).sort().reverse();
@@ -791,7 +791,7 @@ function sendDoubt(i,work){var q=COLP.questions[i],P=COLP,t=$('at'+i).value.trim
    .then(function(){return ghPutB64(base+name,b64(JSON.stringify(d,null,1)),'doubt '+name)})
    .then(function(){var L=ls('jee_cd_'+P.id)||[];L.push(d);ls('jee_cd_'+P.id,L);m.innerHTML='<span class="ok">పంపాను ✔</span>';
      if(ls('jee_api'))return instant(q,d,imgs).then(function(a){d.answer=a;var L2=ls('jee_cd_'+P.id)||[];L2.forEach(function(x){if(x.file===name)x.answer=a});ls('jee_cd_'+P.id,L2);
-       return ghPutB64('college/'+P.id+'/answers/'+name,b64(JSON.stringify({answer:a,by:'instant',at:new Date().toISOString()},null,1)),'answer '+name)}).catch(function(e){m.innerHTML+=' <span class="muted">(instant fail – ~1 గంటలో వస్తుంది)</span>'})})
+       return ghPutB64('college/'+P.id+'/answers/'+name,b64(JSON.stringify({answer:a,by:'instant',at:new Date().toISOString()},null,1)),'answer '+name)}).catch(function(e){m.innerHTML+=' <span class="warn">(instant fail: '+esc(String(e))+')</span>'})})
    .then(function(){P._d=(P._d||[]).concat([{name:name}]);P._a=(P._a||[]).concat(d.answer?[{name:name}]:[]);$('dl'+i).innerHTML=doubtsHtml(q);$('ab'+i).innerHTML=''})
    .catch(function(e){m.innerHTML='<span class="warn">Fail ('+esc(String(e))+')</span>'})}
 function instant(q,d,imgs){
@@ -802,7 +802,7 @@ function instant(q,d,imgs){
   var content=imgs.map(function(x){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:x.b}}}).concat([{type:'text',text:ctx+'\n\n'+ask}]);
   return fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':ls('jee_api'),'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
     body:JSON.stringify({model:'claude-opus-5-5',max_tokens:1500,system:'You are a JEE Main/Advanced tutor for Teju, an AP Intermediate MPC student. Reply in simple, easy English with short sentences. Be concrete: show the exact algebra/number for each step, why it comes, and a one-line "Remember:" rule at the end. Plain Unicode maths, no LaTeX. Use short numbered steps and **bold** for key results.',messages:[{role:'user',content:content}]})})
-   .then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){return j.content.map(function(c){return c.text||''}).join('')})}
+   .then(function(r){if(!r.ok)return r.text().then(function(t){var m=t;try{m=JSON.parse(t).error.message}catch(e){}throw r.status+' '+m});return r.json()}).then(function(j){return j.content.map(function(c){return c.text||''}).join('')})}
 function netInfo(){$('net').textContent=navigator.onLine?'● online':'○ offline'}
 window.addEventListener('online',function(){netInfo();syncStatus();flushQueue();syncReports();if($('sHome').classList.contains('on'))home()});
 window.addEventListener('offline',function(){netInfo();syncStatus()});
