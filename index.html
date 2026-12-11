@@ -74,12 +74,13 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 .focus h4{margin:0 0 6px;color:#1f4e8c}.st{font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
 .qc{border:1px solid #d9dee5;border-radius:6px;padding:12px 14px;margin:12px 0}.qc .tr{background:#fff7e0;border-left:4px solid #e67e22;padding:8px 12px;margin:8px 0}
 .qc .rm{background:#e8f5e9;padding:6px 10px;border-radius:4px}.qc ol li{margin:4px 0}.qc textarea{width:100%;min-height:60px;font:inherit;padding:6px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.thumbs img{height:150px;border:1px solid #ccc;border-radius:4px;cursor:zoom-in;background:#eee;min-width:100px}
 .dt{background:#f4f7fb;border-radius:6px;padding:8px 12px;margin:6px 0}.dt .a{border-top:1px dashed #c9d6ea;margin-top:6px;padding-top:6px}
 .st.weak{background:#fde2e0;color:#b03a2e}.st.improving{background:#fff1d6;color:#a8650b}.st.fixed{background:#dff3e4;color:#23733a}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v23</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v24</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -798,13 +799,20 @@ function doubtsHtml(q){var P=COLP,qs=String(q.q),loc=(ls('jee_cd_'+P.id)||[]).fi
   var mine=(P._d||[]).filter(function(f){return /\.json$/.test(f.name)&&f.name.split('-q')[1]&&f.name.split('-q')[1].split(/[-.]/)[0]===qs});
   var h='';mine.forEach(function(f){seen[f.name]=1;h+='<div class="dt" data-f="'+esc(f.name)+'">⏳ Loading...</div>'});
   loc.forEach(function(d){if(!seen[d.file])h+='<div class="dt">'+dText(d)+(d.answer?'<div class="a">'+md(d.answer)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>')+'</div>'});
+  setTimeout(loadImgs,0);
   setTimeout(function(){document.querySelectorAll('#colPBody .dt[data-f]').forEach(function(el){var f=el.getAttribute('data-f');el.removeAttribute('data-f');
     var l=(ls('jee_cd_'+P.id)||[]).filter(function(x){return x.file===f})[0];
     ghRaw('college/'+P.id+'/doubts/'+f).catch(function(e){if(l)return l;throw e}).then(function(d){
       var a=ans[f]?ghRaw('college/'+P.id+'/answers/'+f).then(function(x){return x.answer}):Promise.resolve(l&&l.answer);a=a.catch(function(){return l&&l.answer});
-      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>')})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
+      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>');loadImgs()})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
   return h}
-function dText(d){return '<b>My doubt'+(d.step?' (Step '+d.step+')':'')+':</b> '+esc(d.text||'')+(d.work&&d.work.length?' <span class="muted">📷 '+d.work.length+' photo</span>':'')}
+function dText(d){var w=d.work||[];
+  return '<b>'+(d.kind==='work'?'📷 My rough work':'My doubt'+(d.step?' (Step '+d.step+')':''))+':</b> '+esc(d.text||'')+
+   (w.length?'<div class="thumbs">'+w.map(function(n){return '<img data-src="college/'+COLP.id+'/doubts/'+esc(n)+'" alt="page" title="Click to open full size">'}).join('')+'</div>':'')}
+function loadImgs(){document.querySelectorAll('#colPBody img[data-src]').forEach(function(im){var p=im.getAttribute('data-src');im.removeAttribute('data-src');
+  var c=window._imgc||(window._imgc={});
+  (c[p]?Promise.resolve(c[p]):fetch(COLRAW+p,{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){return c[p]=URL.createObjectURL(b)}))
+   .then(function(u){im.src=u;im.onclick=function(){window.open(u,'_blank')}}).catch(function(){im.alt='photo load కాలేదు'})})}
 function askStep(i,k){askBox(i,k)}
 function askBox(i,step){var q=COLP.questions[i],n=(q.steps||[]).length;
   $('ab'+i).innerHTML='<div class="dt"><label class="f">Which step?</label><select id="as'+i+'"><option value="">Whole question</option>'+(q.steps||[]).map(function(s,k){return '<option value="'+(k+1)+'"'+(step===k+1?' selected':'')+'>Step '+(k+1)+'</option>'}).join('')+'</select>'+
