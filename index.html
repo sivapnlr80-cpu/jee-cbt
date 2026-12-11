@@ -742,44 +742,44 @@ function renderColP(){var P=COLP,h='<h1>'+esc(P.title)+'</h1>';
   var last='';P.questions.forEach(function(q,i){if(q.subject!==last){last=q.subject;h+='<h2 id="cs-'+esc(q.subject)+'">'+esc(q.subject)+'</h2>'}h+=qCard(q,i)});
   $('colPBody').innerHTML=h}
 function qCard(q,i){
-  var h='<div class="qc" id="qc'+i+'"><b>Q'+esc(q.q)+'.</b> <span class="muted">'+esc(q.chapter||'')+'</span>'+(q.my?' · నా answer: <b class="'+(q.my===q.answer?'ok':'warn')+'">'+esc(q.my)+(q.my===q.answer?' ✔':' ✗')+'</b>':'')+
-    '<div class="qtext" style="font-size:15px">'+esc(q.text||'')+'</div>'+(q.options?'<ol>'+q.options.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ol>':'')+
-    '<p><b>Answer: '+esc(q.answer)+'</b></p>'+
+  var h='<div class="qc" id="qc'+i+'"><b>Q'+esc(q.q)+'.</b> <span class="muted">'+esc(q.chapter||'')+'</span>'+(q.my?' · My answer: <b class="'+(q.my===q.answer?'ok':'warn')+'">'+esc(q.my)+(q.my===q.answer?' ✔':' ✗')+'</b>':'')+
+    '<div class="qtext" style="font-size:15px">'+esc(q.text||'')+'</div>'+(q.options?'<ol type="'+(COLP.optType||'1')+'">'+q.options.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ol>':'')+
+    '<p><b>Answer: '+esc(q.answer)+'</b> <span class="muted">'+esc(q.type||'')+'</span></p>'+
     '<div class="tr"><b>⚡ Method 2 – ('+esc(q.trick)+') '+esc(TRK[q.trick]||q.trickName||'')+'</b> <span class="muted">target '+esc(q.time||'')+'</span>'+
     (q.spot?'<div>👀 <b>Spot:</b> '+mdi(q.spot)+'</div>':'')+
     '<ol>'+(q.steps||[]).map(function(s,k){return '<li>'+mdi(s)+' <button style="padding:1px 7px;font-size:12px" onclick="askStep('+i+','+(k+1)+')">❓</button></li>'}).join('')+'</ol>'+
     (q.why?'<div><b>ఎందుకు పనిచేస్తుంది:</b> '+mdi(q.why)+'</div>':'')+
-    (q.remember?'<div class="rm">🧠 <b>గుర్తు:</b> '+mdi(q.remember)+'</div>':'')+'</div>'+
-    (q.full&&q.full.length?'<details><summary>📘 Full method (step-by-step)</summary><ol>'+q.full.map(function(s){return '<li>'+mdi(s)+'</li>'}).join('')+'</ol></details>':'')+
+    (q.remember?'<div class="rm">🧠 <b>Remember:</b> '+mdi(q.remember)+'</div>':'')+'</div>'+
+    (q.full&&q.full.length?'<details><summary>📘 Full method (step by step)</summary><ol>'+q.full.map(function(s){return '<li>'+mdi(s)+'</li>'}).join('')+'</ol></details>':'')+
     (q.trap?'<p>🪤 <b>Trap:</b> '+mdi(q.trap)+'</p>':'')+
-    (q.workReview?'<div class="dt"><b>✍️ నా working check:</b> '+mdi(q.workReview)+'</div>':'')+
+    (q.workReview?'<div class="dt"><b>✍️ My working check:</b> '+mdi(q.workReview)+'</div>':'')+
     '<div id="dl'+i+'">'+doubtsHtml(q)+'</div>'+
-    '<p><button class="blue" onclick="askBox('+i+')">❓ Doubt అడుగు</button> <button class="org" onclick="workBox('+i+')">📷 నా solution upload – తప్పు చూపించు</button></p><div id="ab'+i+'"></div></div>';
+    '<p><button class="blue" onclick="askBox('+i+')">❓ Ask a doubt</button> <button class="org" onclick="workBox('+i+')">📷 Upload my solution – show my mistake</button></p><div id="ab'+i+'"></div></div>';
   return h}
 function doubtsHtml(q){var P=COLP,qs=String(q.q),loc=(ls('jee_cd_'+P.id)||[]).filter(function(d){return String(d.q)===qs}),seen={};
   var ans={};(P._a||[]).forEach(function(a){ans[a.name]=1});
   var mine=(P._d||[]).filter(function(f){return /\.json$/.test(f.name)&&f.name.split('-q')[1]&&f.name.split('-q')[1].split(/[-.]/)[0]===qs});
-  var h='';mine.forEach(function(f){seen[f.name]=1;h+='<div class="dt" data-f="'+esc(f.name)+'">⏳ Load...</div>'});
-  loc.forEach(function(d){if(!seen[d.file])h+='<div class="dt">'+dText(d)+(d.answer?'<div class="a">'+md(d.answer)+'</div>':'<div class="a muted">⏳ జవాబు త్వరలో (~1 గంట)</div>')+'</div>'});
+  var h='';mine.forEach(function(f){seen[f.name]=1;h+='<div class="dt" data-f="'+esc(f.name)+'">⏳ Loading...</div>'});
+  loc.forEach(function(d){if(!seen[d.file])h+='<div class="dt">'+dText(d)+(d.answer?'<div class="a">'+md(d.answer)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>')+'</div>'});
   setTimeout(function(){document.querySelectorAll('#colPBody .dt[data-f]').forEach(function(el){var f=el.getAttribute('data-f');el.removeAttribute('data-f');
     var l=(ls('jee_cd_'+P.id)||[]).filter(function(x){return x.file===f})[0];
     ghRaw('college/'+P.id+'/doubts/'+f).catch(function(e){if(l)return l;throw e}).then(function(d){
       var a=ans[f]?ghRaw('college/'+P.id+'/answers/'+f).then(function(x){return x.answer}):Promise.resolve(l&&l.answer);a=a.catch(function(){return l&&l.answer});
-      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ జవాబు త్వరలో (~1 గంట)</div>')})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
+      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>')})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
   return h}
-function dText(d){return '<b>నా doubt'+(d.step?' (Step '+d.step+')':'')+':</b> '+esc(d.text||'')+(d.work&&d.work.length?' <span class="muted">📷 '+d.work.length+' photo</span>':'')}
+function dText(d){return '<b>My doubt'+(d.step?' (Step '+d.step+')':'')+':</b> '+esc(d.text||'')+(d.work&&d.work.length?' <span class="muted">📷 '+d.work.length+' photo</span>':'')}
 function askStep(i,k){askBox(i,k)}
 function askBox(i,step){var q=COLP.questions[i],n=(q.steps||[]).length;
-  $('ab'+i).innerHTML='<div class="dt"><label class="f">ఏ step?</label><select id="as'+i+'"><option value="">మొత్తం question</option>'+(q.steps||[]).map(function(s,k){return '<option value="'+(k+1)+'"'+(step===k+1?' selected':'')+'>Step '+(k+1)+'</option>'}).join('')+'</select>'+
-    '<label class="f">Doubt (ఉదా: ఇది ఎలా వచ్చింది? ఈ formula ఎందుకు?)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',false)">Send</button> <span id="am'+i+'"></span></p></div>';
+  $('ab'+i).innerHTML='<div class="dt"><label class="f">Which step?</label><select id="as'+i+'"><option value="">Whole question</option>'+(q.steps||[]).map(function(s,k){return '<option value="'+(k+1)+'"'+(step===k+1?' selected':'')+'>Step '+(k+1)+'</option>'}).join('')+'</select>'+
+    '<label class="f">Your doubt (e.g. How did this number come? Why this formula?)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',false)">Send</button> <span id="am'+i+'"></span></p></div>';
   $('at'+i).focus()}
 function workBox(i){
-  $('ab'+i).innerHTML='<div class="dt"><label class="f">నేను solve చేసిన working photo(s)</label><input type="file" id="aw'+i+'" multiple accept="image/*">'+
-    '<label class="f">నా answer / ఎక్కడ stuck అయ్యాను (optional)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',true)">Upload & check</button> <span id="am'+i+'"></span></p></div>'}
+  $('ab'+i).innerHTML='<div class="dt"><label class="f">Photo(s) of my working</label><input type="file" id="aw'+i+'" multiple accept="image/*">'+
+    '<label class="f">My answer / where I got stuck (optional)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',true)">Upload & check</button> <span id="am'+i+'"></span></p></div>'}
 function sendDoubt(i,work){var q=COLP.questions[i],P=COLP,t=$('at'+i).value.trim(),st=work?'':$('as'+i).value,fs=work?$('aw'+i).files:[],m=$('am'+i);
   if(work&&!fs.length){m.innerHTML='<span class="warn">Photo select చేయండి</span>';return}
   if(!work&&!t){m.innerHTML='<span class="warn">Doubt రాయండి</span>';return}
-  var name=stamp()+'-q'+q.q+(work?'-work':'')+'.json',base='college/'+P.id+'/doubts/',d={q:q.q,step:st?+st:null,text:t||'నా working లో తప్పు ఎక్కడ? సరిగ్గా ఎలా చేయాలి?',kind:work?'work':'doubt',at:new Date().toISOString(),work:[],file:name};
+  var name=stamp()+'-q'+q.q+(work?'-work':'')+'.json',base='college/'+P.id+'/doubts/',d={q:q.q,step:st?+st:null,text:t||'Where is the mistake in my working? How should I do it correctly?',kind:work?'work':'doubt',at:new Date().toISOString(),work:[],file:name};
   var imgs=[];
   (work?upFiles(fs,base+name.replace('.json',''),m):Promise.resolve([])).then(function(a){d.work=a;
     if(work)return Promise.all(Array.prototype.map.call(fs,fileB64)).then(function(x){imgs=x})})
@@ -796,7 +796,7 @@ function instant(q,d,imgs){
     :'Teju\'s doubt'+(d.step?' about Method 2 Step '+d.step:'')+': '+d.text;
   var content=imgs.map(function(x){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:x.b}}}).concat([{type:'text',text:ctx+'\n\n'+ask}]);
   return fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':ls('jee_api'),'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:'claude-opus-5-5',max_tokens:1500,system:'You are a JEE Main/Advanced tutor for Teju, an AP Intermediate MPC student. Reply in Telugu-English mix (Telugu sentences, English technical terms), like her reports. Be concrete: show the exact algebra/number for each step, why it comes, and a one-line "గుర్తు:" memory rule at the end. Plain Unicode maths, no LaTeX. Use short numbered steps and **bold** for key results.',messages:[{role:'user',content:content}]})})
+    body:JSON.stringify({model:'claude-opus-5-5',max_tokens:1500,system:'You are a JEE Main/Advanced tutor for Teju, an AP Intermediate MPC student. Reply in simple, easy English with short sentences. Be concrete: show the exact algebra/number for each step, why it comes, and a one-line "Remember:" rule at the end. Plain Unicode maths, no LaTeX. Use short numbered steps and **bold** for key results.',messages:[{role:'user',content:content}]})})
    .then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){return j.content.map(function(c){return c.text||''}).join('')})}
 function netInfo(){$('net').textContent=navigator.onLine?'● online':'○ offline'}
 window.addEventListener('online',function(){netInfo();syncStatus();flushQueue();syncReports();if($('sHome').classList.contains('on'))home()});
