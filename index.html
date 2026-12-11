@@ -79,7 +79,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v20</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v21</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -103,7 +103,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <p id="queueMsg"></p>
   <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
     <div class="days" id="oldDays"></div>
-    <p><button onclick="show('sSetup')">Settings మార్చండి</button></p>
+    <p><button onclick="show('sSetup')">Settings మార్చండి</button> <button class="pur" onclick="openCol()">⚡ Instant doubt answers</button></p>
   </details>
 </div></div>
 
@@ -119,6 +119,9 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 
 <div class="screen" id="sCol"><div class="box rbox">
   <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">📤 College papers – Method 2 solutions</h2><button onclick="home()">Home</button></div>
+  <div class="focus" style="border-color:#6c3fa0"><h4>⚡ Instant doubt answers – <span id="apiSt"></span></h4>
+    <p class="muted">Anthropic API key (sk-ant-...) ఇక్కడ పెడితే doubts కి 10–30 seconds లో జవాబు వస్తుంది. Key లేకపోతే ~1 గంట.</p>
+    <input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-..."> <button class="pur" onclick="saveApi()">Save key</button> <button onclick="ls('jee_api',null);$('apiKey').value='';apiSt()">Remove</button></div>
   <div class="focus"><h4>1. College question paper upload</h4>
     <label class="f">Paper పేరు (ఉదా: Narayana GTM-2, PTM-14)</label><input type="text" id="cuTitle">
     <label class="f">Paper photos / PDF (అన్ని pages, వరుసగా)</label><input type="file" id="cuFiles" multiple accept="image/*,application/pdf">
@@ -130,9 +133,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     <label class="f">ఎక్కడ doubt? (optional)</label><input type="text" id="cqT">
     <p><button class="pri" onclick="colUpload('single')">Upload</button> <span id="cqMsg"></span></p></div>
   <h3>నా papers</h3><div id="colList"><p>Load అవుతోంది...</p></div>
-  <details style="margin-top:14px"><summary class="muted">Instant doubt answers (నాన్న మాత్రమే)</summary>
-    <p class="muted">Anthropic API key పెడితే doubts కి వెంటనే జవాబు వస్తుంది. లేకపోతే ~1 గంటలో వస్తుంది.</p>
-    <input type="password" id="apiKey" autocomplete="off"> <button onclick="ls('jee_api',$('apiKey').value.trim()||null);alert('Saved')">Save</button></details>
+
 </div></div>
 
 <div class="screen" id="sColP"><div class="box rbox">
@@ -722,7 +723,11 @@ function colUpload(kind){
    .then(function(w){meta.work=w;return ghPutB64(base+'meta.json',b64(JSON.stringify(meta,null,1)),'college upload '+id)})
    .then(function(){m.innerHTML='<span class="ok">Upload అయింది ✔ Method 2 solutions ~1 గంటలో వస్తాయి.</span>';['cuTitle','cuFiles','cuAns','cqQ','cqW','cqT'].forEach(function(k){$(k).value=''});colList()})
    .catch(function(e){m.innerHTML='<span class="warn">Upload fail ('+esc(String(e))+'). మళ్లీ try చేయండి.</span>'})}
-function openCol(){show('sCol');$('apiKey').value=ls('jee_api')||'';colList()}
+function apiSt(){if($('apiSt'))$('apiSt').innerHTML=ls('jee_api')?'<span class="ok">ON ✔</span>':'<span class="warn">OFF</span>'}
+function saveApi(){var k=$('apiKey').value.trim();if(!/^sk-ant-/.test(k)){alert('Key sk-ant- తో మొదలవ్వాలి');return}ls('jee_api',k);$('apiKey').value='';apiSt();
+  $('apiSt').innerHTML='Testing...';fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':k,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-opus-5-5',max_tokens:5,messages:[{role:'user',content:'Hi'}]})})
+  .then(function(r){$('apiSt').innerHTML=r.ok?'<span class="ok">ON ✔ (key పనిచేస్తోంది)</span>':'<span class="warn">Key error HTTP '+r.status+'</span>'}).catch(function(){$('apiSt').innerHTML='<span class="warn">Internet లేదు – key saved</span>'})}
+function openCol(){show('sCol');apiSt();colList()}
 function colList(){
   ghList('college').then(function(d){d=d.filter(function(x){return x.type==='dir'}).map(function(x){return x.name}).sort().reverse();
     if(!d.length){$('colList').innerHTML='<p class="muted">ఇంకా papers upload చేయలేదు.</p>';return}
@@ -754,7 +759,7 @@ function qCard(q,i){
     (q.trap?'<p>🪤 <b>Trap:</b> '+mdi(q.trap)+'</p>':'')+
     (q.workReview?'<div class="dt"><b>✍️ My working check:</b> '+mdi(q.workReview)+'</div>':'')+
     '<div id="dl'+i+'">'+doubtsHtml(q)+'</div>'+
-    '<p><button class="blue" onclick="askBox('+i+')">❓ Ask a doubt</button> <button class="org" onclick="workBox('+i+')">📷 Upload my solution – show my mistake</button></p><div id="ab'+i+'"></div></div>';
+    (ls('jee_api')?'<p class="muted">⚡ Instant answers ON</p>':'')+'<p><button class="blue" onclick="askBox('+i+')">❓ Ask a doubt</button> <button class="org" onclick="workBox('+i+')">📷 Upload my solution – show my mistake</button></p><div id="ab'+i+'"></div></div>';
   return h}
 function doubtsHtml(q){var P=COLP,qs=String(q.q),loc=(ls('jee_cd_'+P.id)||[]).filter(function(d){return String(d.q)===qs}),seen={};
   var ans={};(P._a||[]).forEach(function(a){ans[a.name]=1});
