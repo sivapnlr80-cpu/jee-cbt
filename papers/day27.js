@@ -83,7 +83,7 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "A particle of mass 2 kg moves along the x-axis in a conservative field. Its potential energy U(x) increases linearly from 0 at x = 0 to 12 J at x = 3 m, stays constant at 12 J from x = 3 m to x = 5 m, and then decreases linearly to 0 at x = 7 m. Consider the statements:\nA. The force on the particle at x = 4 m is zero.\nB. The force on the particle at x = 6 m is 6 N directed along −x.\nC. The force on the particle at x = 1 m is 4 N directed along −x.\nD. If the particle is at x = 1 m moving towards +x, the minimum kinetic energy it needs there to reach x = 7 m is 8 J.\nE. A particle placed at rest at x = 4 m remains at rest.\nChoose the correct answer from the options given below:",
+     "text": "A particle of mass 2 kg moves along the x-axis in a conservative field. Its potential energy U(x) increases linearly from 0 at x = 0 to 12 J at x = 3 m, stays constant at 12 J from x = 3 m to x = 5 m, and then decreases linearly to 0 at x = 7 m. Consider the statements:\nA. The force on the particle at x = 4 m is zero.\nB. The force on the particle at x = 6 m is 6 N directed along −x.\nC. The force on the particle at x = 1 m is 4 N directed along −x.\nD. If the particle is at x = 1 m moving towards +x, it can reach x = 7 m only if its kinetic energy there is more than 8 J.\nE. A particle placed at rest at x = 4 m remains at rest.\nChoose the correct answer from the options given below:",
      "options": [
       "A, C, D and E only",
       "A, B and D only",
@@ -153,7 +153,7 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: A photodiode is used to measure light intensity with the diode in reverse bias, although the current in forward bias is much larger.\nReason R: Light changes the minority-carrier concentration by a large fraction of the small reverse saturation current, whereas the same change is a negligible fraction of the large forward current.\nIn the light of the above statements, choose the correct answer from the options given below:",
+     "text": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: A photodiode is used to measure light intensity with the diode in reverse bias, although the current in forward bias is much larger.\nReason R: The photo-generated minority carriers change the small reverse-bias current by a large fraction, whereas the same change is a negligible fraction of the large forward-bias current.\nIn the light of the above statements, choose the correct answer from the options given below:",
      "options": [
       "Both A and R are correct and R is the correct explanation of A",
       "Both A and R are correct but R is NOT the correct explanation of A",
