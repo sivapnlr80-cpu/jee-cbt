@@ -62,6 +62,16 @@ table.t td,table.t th{border-bottom:1px solid #e3e6ea;padding:6px 8px;text-align
 table.t th{color:#555;font-weight:600;background:#fafbfc}
 .bar{height:10px;border-radius:5px;background:#e3e6ea;position:relative;min-width:80px}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#1f4e8c}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.tabs button{padding:14px 8px;font-size:15px;font-weight:600;background:#eef3fa;border:1px solid #c9d6ea;border-radius:8px;margin:0}
+.tabs button.on{background:#1f4e8c;color:#fff;border-color:#1f4e8c}
+.panel{display:none;border:1px solid #e1e6ee;border-radius:8px;padding:6px 16px 14px;margin-top:6px}.panel.on{display:block}
+.extras{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:10px;border-top:1px dashed #ccd}
+.strip{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.strip span{background:#f2f5f9;border-radius:14px;padding:4px 12px}
+.big{padding:11px 18px;font-size:15px}.red{background:#c0392b;color:#fff;border-color:#c0392b}
+.wk{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:7px 0}.wk .t{flex:1}
+.mi{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid #eee;padding:6px 0}.mi .t{flex:1}
+@media(max-width:700px){.tabs{grid-template-columns:repeat(2,1fr)}}
 .banner{background:#fff7e0;border:1px solid #f1c40f;border-radius:6px;padding:10px 14px;margin:10px 0}
 .chips button.cur{background:#1f4e8c;color:#fff}
 svg text{font-family:"Segoe UI",Arial,sans-serif}
@@ -80,7 +90,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v25</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v26</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -92,21 +102,54 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </div></div>
 
 <div class="screen" id="sHome"><div class="box">
-  <h2 id="homeTitle"></h2>
-  <div id="homeBody"></div>
-  <div id="syncBox"></div>
-  <div id="repBanner"></div><div id="colBanner"></div>
-  <div id="focusBox"></div>
-  <div id="advBox"></div>
-  <div id="cpBox"></div>
-  <div id="pending"></div>
-  <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button> <button class="blue" onclick="openCollege()">🏫 College paper reports</button> <button class="pur" onclick="location.href='book.html'">📘 Formula Book</button></p>
-  <p><button class="org" onclick="openCol()">📤 College paper upload · Method 2 solutions · Doubts</button></p>
+  <div id="todayStrip" class="strip"></div>
+  <div class="tabs" id="homeTabs">
+    <button data-t="daily" onclick="tab('daily')">📝 Daily Paper</button>
+    <button data-t="weekly" onclick="tab('weekly')">📅 Weekly Paper</button>
+    <button data-t="reports" onclick="tab('reports')">📊 Reports &amp; Progress</button>
+    <button data-t="college" onclick="tab('college')">🏫 College Q&amp;A Analysis</button>
+  </div>
+  <div class="panel" id="t-daily">
+    <h2 id="homeTitle"></h2>
+    <div id="homeBody"></div>
+    <div id="focusBox"></div>
+    <div id="pending"></div>
+    <h3>పాత daily papers</h3><div class="days" id="oldDays"></div>
+  </div>
+  <div class="panel" id="t-weekly">
+    <h2>📅 Weekly Papers</h2>
+    <p class="muted">Sunday = Weekly Mock (75 Q, 3 గంటలు) · Saturday = Weak-Spot Test · JEE Advanced practice (Saturday).</p>
+    <div id="weekList"><p>Load అవుతోంది...</p></div>
+    <div id="advBox"></div>
+  </div>
+  <div class="panel" id="t-reports">
+    <h2>📊 Reports &amp; Progress</h2>
+    <div id="repBanner"></div>
+    <p><button class="blue big" onclick="openReports()">📊 Reports &amp; Progress open చేయండి</button></p>
+    <p class="muted">Score trend, subject-wise marks, chapter heatmap, ప్రతి రోజు report.</p>
+    <div id="syncBox"></div>
+  </div>
+  <div class="panel" id="t-college">
+    <h2>🏫 College Q&amp;A Analysis</h2>
+    <div id="colBanner"></div>
+    <p><button class="org big" onclick="openCol()">📤 College paper upload · Doubt అడగండి</button> <button class="red big" onclick="openMist()">🔁 My Mistakes (తప్పులు + వదిలేసినవి)</button></p>
+    <h3>నా college papers &amp; practice tests</h3>
+    <div id="colList2"><p>Load అవుతోంది...</p></div>
+    <div id="cpBox"></div>
+    <p><button class="blue" onclick="openCollege()">🏫 పాత college reports (GTM-1 …)</button></p>
+  </div>
+  <div class="extras">
+    <button class="pur" onclick="location.href='book.html'">📘 Formula Book</button>
+    <button onclick="openMist()">🔁 My Mistakes</button>
+    <button onclick="openCol()">⚡ Instant doubt answers</button>
+    <button onclick="show('sSetup')">⚙️ Settings</button>
+  </div>
   <p id="queueMsg"></p>
-  <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
-    <div class="days" id="oldDays"></div>
-    <p><button onclick="show('sSetup')">Settings మార్చండి</button> <button class="pur" onclick="openCol()">⚡ Instant doubt answers</button></p>
-  </details>
+</div></div>
+
+<div class="screen" id="sMist"><div class="box rbox">
+  <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">🔁 My Mistakes – revise before the next test</h2><button onclick="home()">Home</button></div>
+  <div id="mistBody"><p>Load అవుతోంది...</p></div>
 </div></div>
 
 <div class="screen" id="sRep"><div class="box rbox">
@@ -276,11 +319,11 @@ function home(){
   var n=curDayN();armEarly();
   $('homeTitle').textContent='Day '+n+' · '+dateOf(n);
   $('hInfo').textContent=cfg().name;
-  show('sHome');
+  show('sHome');tab(ls('jee_tab')||'daily');
   if(istDate()<CFG.openFrom){$('oldDays').innerHTML='';$('pending').innerHTML='';repBanner();syncStatus();syncReports();
     $('homeBody').innerHTML='<p class="warn"><b>Day '+CFG.first+' paper రేపు ('+CFG.openFrom.split('-').reverse().join('-')+') ఉదయం open అవుతుంది.</b></p><p>ఇప్పుడు attempt చేయకూడదు. రేపు Day '+CFG.first+', ఎల్లుండి Day '+(CFG.first+1)+'.</p>';
     retryT=setTimeout(home,300000);return}
-  oldDays(n);pending(n);repBanner();colBanner();focusCard();advCard();cpCard();syncStatus();syncReports();
+  oldDays(n);pending(n);repBanner();colBanner();focusCard();advCard();cpCard();syncStatus();syncReports();weekList(n);colList('colList2');strip(n);tab(ls('jee_tab')||'daily');
   if(ls('jee_done_'+n)){$('homeBody').innerHTML='<p class="ok"><b>ఈరోజు paper submit అయిపోయింది ✔</b></p><p>సాయంత్రం 6 గంటలకు report నాన్నకి వెళ్తుంది. రేపు ఉదయం కొత్త paper వస్తుంది.</p>';return}
   $('homeBody').innerHTML='<p>ఈరోజు paper load అవుతోంది...</p>';
   loadPaper(n).then(function(p){ready(p);prefetchPapers()}).catch(function(){
@@ -684,14 +727,14 @@ function colHtml(C){
   if(!C||!C.papers||!C.papers.length)return '';
   var h='<h3>🏫 College papers (Narayana) – analysis</h3><table class="t"><tr><th>Date</th><th>Paper</th><th>Score</th><th>Attempted</th><th>Wrong</th><th>Maths</th><th>Physics</th><th>Chemistry</th><th></th></tr>';
   C.papers.slice().reverse().forEach(function(p){var s=function(n){var x=p.sections[n];return x?x.marks:'—'};
-    h+='<tr><td>'+p.date+'</td><td>'+esc(p.title)+'</td><td><b>'+p.total+'</b>/'+p.maxMarks+'</td><td>'+p.attempted+'</td><td>'+p.wrong+'</td><td>'+s('Mathematics')+'</td><td>'+s('Physics')+'</td><td>'+s('Chemistry')+'</td><td><button class="pri" onclick="showDay(\''+p.id+'\')">Report</button></td></tr>'});
+    h+='<tr><td>'+p.date+'</td><td>'+esc(p.title)+'</td><td><b>'+p.total+'</b>/'+p.maxMarks+'</td><td>'+p.attempted+'</td><td>'+p.wrong+'</td><td>'+s('Mathematics')+'</td><td>'+s('Physics')+'</td><td>'+s('Chemistry')+'</td><td><button class="pri" onclick="'+(p.solutions?'openColP(\''+p.solutions+'\')':'showDay(\''+p.id+'\')')+'">Report</button></td></tr>'});
   return h+'</table>';
 }
 function colBanner(){
   if(!cfg().token||!$('colBanner'))return;
   ghRaw('reports/college-summary.json').then(function(C){
     var p=C.papers[C.papers.length-1];if(!p){$('colBanner').innerHTML='';return}
-    $('colBanner').innerHTML='<div class="gen">🏫 <b>College '+esc(p.title)+' report</b> <span class="muted">'+p.date+' · '+p.total+'/'+p.maxMarks+'</span> <button class="pri" onclick="showDay(\''+p.id+'\')">Read</button></div>';
+    $('colBanner').innerHTML='<div class="gen">🏫 <b>College '+esc(p.title)+' report</b> <span class="muted">'+p.date+' · '+p.total+'/'+p.maxMarks+'</span> <button class="pri" onclick="'+(p.solutions?'openColP(\''+p.solutions+'\')':'showDay(\''+p.id+'\')')+'">Read</button></div>';
   }).catch(function(e){$('colBanner').innerHTML='<div class="gen">🏫 College report load కాలేదు (error '+esc(String(e))+') <button onclick="colBanner()">Retry</button></div>'});
 }
 function openCollege(){
@@ -758,35 +801,69 @@ function cpCard(){if(!cfg().token||!$('cpBox'))return;$('cpBox').innerHTML='';
     $('cpBox').innerHTML=ps.filter(Boolean).map(function(p){var d=ls('jee_done_'+p.id);
       return '<div class="focus" style="border-color:#e67e22"><h4>🏫 '+esc(p.title)+'</h4><div class="muted">'+p.sections.reduce(function(a,s){return a+s.questions.length},0)+' questions · '+p.durationMin+' min · '+maxOf(p)+' marks</div><p>'+
        (d?'<button class="pri" onclick="openColP(\''+p.id+'\')">📘 Score + solutions · 📷 Rough work upload</button>':'<button class="org" onclick="openAdv(\''+p.id+'\')">'+(ls('jee_prog_'+p.id)?'Test continue చేయండి':'Test మొదలుపెట్టండి')+'</button>')+'</p></div>'}).join('')})}}
-function openCol(){show('sCol');apiSt();colList()}
-function colList(){
+
+function tab(t){ls('jee_tab',t);document.querySelectorAll('#homeTabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+  document.querySelectorAll('#sHome .panel').forEach(function(p){p.classList.toggle('on',p.id==='t-'+t)})}
+function strip(n){var d=dateOf(n),wd=new Date(d+'T00:00:00Z').getUTCDay(),toSun=(7-wd)%7;
+  var pend=0;for(var i=Math.max(1,n-7);i<n;i++)if(!ls('jee_done_'+i))pend++;
+  $('todayStrip').innerHTML='<span>📝 Day '+n+': '+(ls('jee_done_'+n)?'<b class="ok">✔ submitted</b>':'<b class="warn">ఇంకా రాయలేదు</b>')+'</span>'+
+   '<span>📅 Weekly Mock: '+(toSun===0?'<b>ఈరోజు</b>':toSun+' రోజుల్లో (Sunday)')+'</span>'+(pend?'<span class="warn">⏳ పాత papers: '+pend+'</span>':'')}
+function weekList(n){var h='',ids=[];
+  for(var i=n;i>=Math.max(CFG.first,1)&&ids.length<10;i--){var wd=new Date(dateOf(i)+'T00:00:00Z').getUTCDay();if(wd===0||wd===6)ids.push([i,wd])}
+  h=ids.map(function(x){var i=x[0],done=ls('jee_done_'+i),sun=x[1]===0;
+    return '<div class="wk"><span>'+(sun?'📝':'🎯')+'</span><span class="t"><b>'+(sun?'Weekly Mock':'Weak-Spot Test')+' – Day '+i+'</b> <span class="muted">'+dateOf(i)+' · '+(sun?'75 Q · 3 h':'30 Q · 1 h')+'</span></span>'+
+     (done?'<span class="ok">✔</span> <button onclick="showDay('+i+')">Report</button>':'<button class="'+(i===n?'pri':'org')+'" onclick="openOld('+i+')">'+(ls('jee_prog_'+i)?'Continue':'రాయండి')+'</button>')+'</div>'}).join('');
+  $('weekList').innerHTML=h||'<p class="muted">ఇంకా weekly papers లేవు.</p>'}
+function openMist(){show('sMist');$('mistBody').innerHTML='<p>Load అవుతోంది...</p>';
   ghList('college').then(function(d){d=d.filter(function(x){return x.type==='dir'}).map(function(x){return x.name}).sort().reverse();
-    if(!d.length){$('colList').innerHTML='<p class="muted">ఇంకా papers upload చేయలేదు.</p>';return}
+    return Promise.all(d.map(function(id){return ghRaw('college/'+id+'/solutions.json').then(function(S){S.id=id;
+      return S.paperId?myResult(S.paperId).then(function(r){S._res=r;if(r)scoreCp(S);return r?S:null}):S}).catch(function(){return null})}))})
+  .then(function(L){L=(L||[]).filter(Boolean);var rows=[],sub={};
+    L.forEach(function(S){S.questions.forEach(function(q,i){var st=q.my==null||q.my===''?(S.score||S._res?'skip':null):(q.ok===true||q.ok==='part'?null:(q.ok===false||q.my!==q.answer?'wrong':null));
+      if(!st)return;sub[q.subject]=1;rows.push({id:S.id,t:S.title,i:i,q:q,st:st})})});
+    window._mist=rows;mistRender('all',Object.keys(sub))}).catch(function(e){$('mistBody').innerHTML='<p class="warn">Load కాలేదు ('+esc(String(e))+')</p>'})}
+function mistRender(f,subs){var R=window._mist||[];subs=subs||window._mistS;window._mistS=subs;
+  var r=R.filter(function(x){return f==='all'||x.q.subject===f||x.st===f});
+  var w=R.filter(function(x){return x.st==='wrong'}).length,sk=R.length-w;
+  var h='<p><b>'+w+'</b> wrong · <b>'+sk+'</b> skipped. ముందు ❌ wrong ఉన్నవి revise చేయండి, తర్వాత ⏭ skipped.</p><p class="chips">'+
+    ['all','wrong','skip'].concat(subs).map(function(k){return '<button'+(k===f?' class="blue"':'')+' onclick="mistRender(\''+k+'\')">'+({all:'All',wrong:'❌ Wrong',skip:'⏭ Skipped'}[k]||k)+'</button>'}).join('')+'</p>';
+  var last='';r.forEach(function(x){if(x.t!==last){last=x.t;h+='<h3>'+esc(x.t)+'</h3>'}
+    h+='<div class="mi"><span>'+(x.st==='wrong'?'❌':'⏭')+'</span><span class="t"><b>Q'+esc(x.q.q)+'</b> '+esc(x.q.subject)+' · '+esc(x.q.chapter||'')+'<br><span class="muted">'+esc((x.q.text||'').slice(0,110))+'…</span></span><button class="pri" onclick="openColP(\''+x.id+'\','+x.i+')">Open</button></div>'});
+  $('mistBody').innerHTML=h+(r.length?'':'<p class="ok">ఏమీ లేవు ✔</p>')}
+function showPage(i){var q=COLP.questions[i],b=$('pg'+i);if(!b)return;if(b.innerHTML){b.innerHTML='';return}
+  var n=('0'+q.page).slice(-2);b.innerHTML='<div class="thumbs"><img style="height:auto;max-width:100%" data-src="college/'+COLP.id+'/src/page-'+n+'.jpg"></div>';loadImgs()}
+function openCol(){show('sCol');apiSt();colList()}
+function colList(tg){tg=tg||'colList';if(!$(tg))return;
+  ghList('college').then(function(d){d=d.filter(function(x){return x.type==='dir'}).map(function(x){return x.name}).sort().reverse();
+    if(!d.length){$(tg).innerHTML='<p class="muted">ఇంకా papers upload చేయలేదు.</p>';return}
     return Promise.all(d.map(function(id){return ghRaw('college/'+id+'/meta.json').catch(function(){return {id:id,title:id,status:'uploaded'}})})).then(function(M){
-      $('colList').innerHTML='<table class="t"><tr><th>Date</th><th>Paper</th><th>Status</th><th></th></tr>'+M.map(function(m){var ok=m.status==='solved';
+      $(tg).innerHTML='<table class="t"><tr><th>Date</th><th>Paper</th><th>Status</th><th></th></tr>'+M.map(function(m){var ok=m.status==='solved';
         if(m.kind==='practice'&&!ls('jee_done_'+m.paperId))return '<tr><td>'+esc(m.date||'')+'</td><td>✍️ '+esc(m.title)+'</td><td class="warn">Test ఇంకా రాయలేదు</td><td><button class="pur" onclick="openAdv(\''+m.paperId+'\')">Test రాయండి</button></td></tr>';
-        return '<tr><td>'+esc(m.date||'')+'</td><td>'+esc(m.title)+'</td><td>'+(ok?'<span class="ok">✔ Solutions ready</span>':'<span class="warn">⏳ తయారవుతున్నాయి (~1 గంట)</span>')+'</td><td>'+(ok?'<button class="pri" onclick="openColP(\''+m.id+'\')">Open</button>':'')+'</td></tr>'}).join('')+'</table>'})
-  }).catch(function(e){$('colList').innerHTML='<p class="warn">Load కాలేదు ('+esc(String(e))+')</p>'})}
-function openColP(id){show('sColP');$('colPBody').innerHTML='<p>Load అవుతోంది...</p>';
+        return '<tr><td>'+esc(m.date||'')+'</td><td>'+esc(m.title)+'</td><td>'+(ok?'<span class="ok">✔ Solutions ready'+(m.score?' · '+esc(m.score):'')+'</span>':'<span class="warn">⏳ తయారవుతున్నాయి (~1 గంట)</span>')+'</td><td>'+(ok?'<button class="pri" onclick="openColP(\''+m.id+'\')">Open</button>':'')+'</td></tr>'}).join('')+'</table>'})
+  }).catch(function(e){$(tg).innerHTML='<p class="warn">Load కాలేదు ('+esc(String(e))+')</p>'})}
+function openColP(id,go){show('sColP');$('colPBody').innerHTML='<p>Load అవుతోంది...</p>';
   Promise.all([ghRaw('college/'+id+'/solutions.json'),ghList('college/'+id+'/doubts'),ghList('college/'+id+'/answers')]).then(function(r){COLP=r[0];COLP.id=id;COLP._d=r[1];COLP._a=r[2];
-    return COLP.paperId?myResult(COLP.paperId).then(function(res){COLP._res=res}):null}).then(function(){renderColP();window.scrollTo(0,0)})
+    return COLP.paperId?myResult(COLP.paperId).then(function(res){COLP._res=res}):null}).then(function(){renderColP();window.scrollTo(0,0);if(go!=null&&$('qc'+go))setTimeout(function(){$('qc'+go).scrollIntoView();$('qc'+go).style.outline='3px solid #e67e22'},50)})
    .catch(function(e){$('colPBody').innerHTML='<p class="warn">Solutions load కాలేదు ('+esc(String(e))+')</p>'})}
 var TRK={A:'Approximate values',B:'Back-check with options',C:'Strike impossible options',D:'Standard pattern / symmetry',E:'Ratio / scale'};
 function renderColP(){var P=COLP,h='<h1>'+esc(P.title)+'</h1>';
   if(P.paperId&&!P._res){$('colPBody').innerHTML=h+'<p class="warn">ముందు test రాయండి. Submit చేశాక solutions కనిపిస్తాయి.</p><button class="org" onclick="openAdv(\''+P.paperId+'\')">Test రాయండి</button>';return}
   if(P._res){var S=scoreCp(P);h+='<div class="kpis">'+kpi(S.tot+'/'+S.mx,'Score')+kpi(S.cor,'Correct')+kpi(S.wr,'Wrong')+kpi(S.att+'/'+P.questions.length,'Attempted')+kpi((S.min||'-')+' min','Time')+'</div>'}
+  if(P.score&&!P._res){var X=P.score;h+='<div class="kpis">'+kpi(X.tot+'/'+X.mx,'Score')+kpi(X.cor,'Correct')+kpi(X.wr,'Wrong (−'+X.wr+')')+kpi(X.att+'/'+X.n,'Attempted')+kpi(X.n-X.att,'Skipped')+'</div>';
+    if(X.subj)h+='<table class="t"><tr><th>Subject</th><th>Marks</th><th>✅</th><th>❌</th><th>⏭</th></tr>'+Object.keys(X.subj).map(function(k){var v=X.subj[k];return '<tr><td>'+esc(k)+'</td><td><b>'+v.m+'</b></td><td>'+v.c+'</td><td>'+v.w+'</td><td>'+v.s+'</td></tr>'}).join('')+'</table>';
+    h+='<p class="chips"><button onclick="mistOnly=!mistOnly;renderColP()">'+(window.mistOnly?'Show all questions':'Show only ❌ wrong + ⏭ skipped')+'</button></p>'}
   h+='<div class="focus" style="border-color:#e67e22"><h4>📷 My rough work – check the whole paper</h4><p class="muted">Upload photos of all your rough work pages (write the question number next to each answer). Every question will be checked: what is wrong and the correct way.</p><div id="dl-1">'+doubtsHtml({q:'all'})+'</div><p><button class="org" onclick="workBox(-1)">📷 Upload all rough work pages</button></p><div id="ab-1"></div></div>';
   if(P.summary)h+='<p>'+mdi(P.summary)+'</p>';
   if(P.tricks)h+='<div class="focus"><h4>Method 2 tricks in this paper</h4>'+Object.keys(P.tricks).map(function(k){return '<b>('+k+') '+esc(TRK[k]||k)+'</b>: Q '+P.tricks[k].join(', ')}).join('<br>')+'</div>';
   var subs=[];P.questions.forEach(function(q){if(subs.indexOf(q.subject)<0)subs.push(q.subject)});
   h+='<p class="chips">'+subs.map(function(s){return '<button onclick="document.getElementById(\'cs-'+esc(s)+'\').scrollIntoView()">'+esc(s)+'</button>'}).join('')+'</p>';
-  var last='';P.questions.forEach(function(q,i){if(q.subject!==last){last=q.subject;h+='<h2 id="cs-'+esc(q.subject)+'">'+esc(q.subject)+'</h2>'}h+=qCard(q,i)});
+  var last='';P.questions.forEach(function(q,i){if(window.mistOnly&&P.score&&q.ok===true)return;if(q.subject!==last){last=q.subject;h+='<h2 id="cs-'+esc(q.subject)+'">'+esc(q.subject)+'</h2>'}h+=qCard(q,i)});
   $('colPBody').innerHTML=h}
-function P_RES(){return COLP&&COLP._res}
+var mistOnly=false;function P_RES(){return COLP&&(COLP._res||COLP.score)}
 function qCard(q,i){
   var h='<div class="qc" id="qc'+i+'"><b>Q'+esc(q.q)+'.</b> <span class="muted">'+esc(q.chapter||'')+'</span>'+(q.my!=null&&q.my!==''?' · My answer: <b class="'+(q.ok===true||(q.ok===undefined&&q.my===q.answer)?'ok':'warn')+'">'+esc(q.my)+(q.ok===true||(q.ok===undefined&&q.my===q.answer)?' ✔':q.ok==='part'?' (partial)':' ✗')+'</b>'+(q.marks!=null?' <span class="muted">('+(q.marks>0?'+':'')+q.marks+(q.tsec?', '+q.tsec+' s':'')+')</span>':''):(P_RES()&&q.qtype?' · <b class="muted">Skipped</b>':''))+
     '<div class="qtext" style="font-size:15px">'+esc(q.text||'')+'</div>'+(q.options?'<ol type="'+(COLP.optType||'1')+'">'+q.options.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ol>':'')+
-    '<p><b>Answer: '+esc(q.answer)+'</b> <span class="muted">'+esc(q.type||'')+'</span></p>'+
+    '<p><b>Answer: '+esc(q.answer)+'</b> <span class="muted">'+esc(q.type||'')+'</span>'+(q.page?' <button style="padding:1px 8px;font-size:12px" onclick="showPage('+i+')">📄 Paper page '+q.page+'</button>':'')+'</p><div id="pg'+i+'"></div>'+
     '<div class="tr"><b>⚡ Method 2 – ('+esc(q.trick)+') '+esc(TRK[q.trick]||q.trickName||'')+'</b> <span class="muted">target '+esc(q.time||'')+'</span>'+
     (q.spot?'<div>👀 <b>Spot:</b> '+mdi(q.spot)+'</div>':'')+
     '<ol>'+(q.steps||[]).map(function(s,k){return '<li>'+mdi(s)+' <button style="padding:1px 7px;font-size:12px" onclick="askStep('+i+','+(k+1)+')">❓</button></li>'}).join('')+'</ol>'+
