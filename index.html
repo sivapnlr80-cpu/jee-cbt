@@ -90,7 +90,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v26</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v27</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -852,7 +852,7 @@ function renderColP(){var P=COLP,h='<h1>'+esc(P.title)+'</h1>';
   if(P.score&&!P._res){var X=P.score;h+='<div class="kpis">'+kpi(X.tot+'/'+X.mx,'Score')+kpi(X.cor,'Correct')+kpi(X.wr,'Wrong (−'+X.wr+')')+kpi(X.att+'/'+X.n,'Attempted')+kpi(X.n-X.att,'Skipped')+'</div>';
     if(X.subj)h+='<table class="t"><tr><th>Subject</th><th>Marks</th><th>✅</th><th>❌</th><th>⏭</th></tr>'+Object.keys(X.subj).map(function(k){var v=X.subj[k];return '<tr><td>'+esc(k)+'</td><td><b>'+v.m+'</b></td><td>'+v.c+'</td><td>'+v.w+'</td><td>'+v.s+'</td></tr>'}).join('')+'</table>';
     h+='<p class="chips"><button onclick="mistOnly=!mistOnly;renderColP()">'+(window.mistOnly?'Show all questions':'Show only ❌ wrong + ⏭ skipped')+'</button></p>'}
-  h+='<div class="focus" style="border-color:#e67e22"><h4>📷 My rough work – check the whole paper</h4><p class="muted">Upload photos of all your rough work pages (write the question number next to each answer). Every question will be checked: what is wrong and the correct way.</p><div id="dl-1">'+doubtsHtml({q:'all'})+'</div><p><button class="org" onclick="workBox(-1)">📷 Upload all rough work pages</button></p><div id="ab-1"></div></div>';
+  h+='<div class="focus" style="border-color:#e67e22"><h4>📷 My rough work – check the whole paper</h4><p class="muted">Upload photos of all your rough work pages (write the question number next to each answer). Every question will be checked: what is wrong and the correct way.</p><div id="dl-1">'+doubtsHtml({q:'all'})+'</div><p><button class="org" onclick="workBox(-1)">📷 Upload all rough work pages</button> <button class="blue" onclick="askBox(-1)">❓ Ask a doubt about this analysis / any solution</button></p><div id="ab-1"></div></div>';
   if(P.summary)h+='<p>'+mdi(P.summary)+'</p>';
   if(P.tricks)h+='<div class="focus"><h4>Method 2 tricks in this paper</h4>'+Object.keys(P.tricks).map(function(k){return '<b>('+k+') '+esc(TRK[k]||k)+'</b>: Q '+P.tricks[k].join(', ')}).join('<br>')+'</div>';
   var subs=[];P.questions.forEach(function(q){if(subs.indexOf(q.subject)<0)subs.push(q.subject)});
@@ -879,30 +879,32 @@ function doubtsHtml(q){var P=COLP,qs=String(q.q),loc=(ls('jee_cd_'+P.id)||[]).fi
   var ans={};(P._a||[]).forEach(function(a){ans[a.name]=1});
   var mine=(P._d||[]).filter(function(f){return /\.json$/.test(f.name)&&f.name.split('-q')[1]&&f.name.split('-q')[1].split(/[-.]/)[0]===qs});
   var h='';mine.forEach(function(f){seen[f.name]=1;h+='<div class="dt" data-f="'+esc(f.name)+'">⏳ Loading...</div>'});
-  loc.forEach(function(d){if(!seen[d.file])h+='<div class="dt">'+dText(d)+(d.answer?'<div class="a">'+md(d.answer)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>')+'</div>'});
+  loc.forEach(function(d){if(!seen[d.file])h+='<div class="dt">'+dText(d)+(d.answer?'<div class="a">'+md(d.answer)+'</div>':'<div class="a muted">⏳ Waiting for the answer</div>')+'</div>'});
   setTimeout(loadImgs,0);
   setTimeout(function(){document.querySelectorAll('#colPBody .dt[data-f]').forEach(function(el){var f=el.getAttribute('data-f');el.removeAttribute('data-f');
     var l=(ls('jee_cd_'+P.id)||[]).filter(function(x){return x.file===f})[0];
     ghRaw('college/'+P.id+'/doubts/'+f).catch(function(e){if(l)return l;throw e}).then(function(d){
       var a=ans[f]?ghRaw('college/'+P.id+'/answers/'+f).then(function(x){return x.answer}):Promise.resolve(l&&l.answer);a=a.catch(function(){return l&&l.answer});
-      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ Answer coming soon (~1 hour)</div>');loadImgs()})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
+      return a.then(function(t){el.innerHTML=dText(d)+(t?'<div class="a">'+md(t)+'</div>':'<div class="a muted">⏳ Waiting for the answer</div>');loadImgs()})}).catch(function(){el.textContent='Load కాలేదు'})})},0);
   return h}
 function dText(d){var w=d.work||[];
-  return '<b>'+(d.kind==='work'?'📷 My rough work':'My doubt'+(d.step?' (Step '+d.step+')':''))+':</b> '+esc(d.text||'')+
+  return '<b>'+(d.kind==='work'?'📷 My rough work':'❓ My doubt'+(d.step?' (Step '+d.step+')':''))+':</b> '+esc(d.text||'')+
    (w.length?'<div class="thumbs">'+w.map(function(n){return '<img data-src="college/'+COLP.id+'/doubts/'+esc(n)+'" alt="page" title="Click to open full size">'}).join('')+'</div>':'')}
 function loadImgs(){document.querySelectorAll('#colPBody img[data-src]').forEach(function(im){var p=im.getAttribute('data-src');im.removeAttribute('data-src');
   var c=window._imgc||(window._imgc={});
   (c[p]?Promise.resolve(c[p]):fetch(COLRAW+p,{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}}).then(function(r){if(!r.ok)throw r.status;return r.blob()}).then(function(b){return c[p]=URL.createObjectURL(b)}))
    .then(function(u){im.src=u;im.onclick=function(){window.open(u,'_blank')}}).catch(function(){im.alt='photo load కాలేదు'})})}
 function askStep(i,k){askBox(i,k)}
-function askBox(i,step){var q=COLP.questions[i],n=(q.steps||[]).length;
+function askBox(i,step){var q=i<0?{q:'all',steps:[]}:COLP.questions[i];
+  if(i<0){$('ab'+i).innerHTML='<div class="dt"><label class="f">Which question? (number, optional)</label><input type="text" id="aq'+i+'" style="width:90px"><select id="as'+i+'" style="display:none"><option value=""></option></select>'+
+    '<label class="f">Your doubt about the analysis or any solution (e.g. "Q4: why is the lower half a concave lens?")</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',false)">Send</button> <span id="am'+i+'"></span></p></div>';$('at'+i).focus();return}
   $('ab'+i).innerHTML='<div class="dt"><label class="f">Which step?</label><select id="as'+i+'"><option value="">Whole question</option>'+(q.steps||[]).map(function(s,k){return '<option value="'+(k+1)+'"'+(step===k+1?' selected':'')+'>Step '+(k+1)+'</option>'}).join('')+'</select>'+
     '<label class="f">Your doubt (e.g. How did this number come? Why this formula?)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',false)">Send</button> <span id="am'+i+'"></span></p></div>';
   $('at'+i).focus()}
 function workBox(i){
   $('ab'+i).innerHTML='<div class="dt"><label class="f">Photo(s) of my working</label><input type="file" id="aw'+i+'" multiple accept="image/*">'+
     '<label class="f">My answer / where I got stuck (optional)</label><textarea id="at'+i+'"></textarea><p><button class="pri" onclick="sendDoubt('+i+',true)">Upload & check</button> <span id="am'+i+'"></span></p></div>'}
-function sendDoubt(i,work){var q=i<0?{q:'all'}:COLP.questions[i],P=COLP,t=$('at'+i).value.trim(),st=work?'':$('as'+i).value,fs=work?$('aw'+i).files:[],m=$('am'+i);
+function sendDoubt(i,work){var q=i<0?{q:'all'}:COLP.questions[i],P=COLP,t=$('at'+i).value.trim(),qn=i<0&&!work&&$('aq'+i)?$('aq'+i).value.trim():'';if(qn)t='Q'+qn.replace(/^q/i,'')+': '+t;var st=work?'':$('as'+i).value,fs=work?$('aw'+i).files:[],m=$('am'+i);
   if(work&&!fs.length){m.innerHTML='<span class="warn">Photo select చేయండి</span>';return}
   if(!work&&!t){m.innerHTML='<span class="warn">Doubt రాయండి</span>';return}
   var name=stamp()+'-q'+q.q+(work?'-work':'')+'.json',base='college/'+P.id+'/doubts/',d={q:q.q,step:st?+st:null,text:t||'Where is the mistake in my working? How should I do it correctly?',kind:work?'work':'doubt',at:new Date().toISOString(),work:[],file:name};
@@ -916,6 +918,8 @@ function sendDoubt(i,work){var q=i<0?{q:'all'}:COLP.questions[i],P=COLP,t=$('at'
    .then(function(){P._d=(P._d||[]).concat([{name:name}]);P._a=(P._a||[]).concat(d.answer?[{name:name}]:[]);$('dl'+i).innerHTML=doubtsHtml(q);$('ab'+i).innerHTML=''})
    .catch(function(e){m.innerHTML='<span class="warn">Fail ('+esc(String(e))+')</span>'})}
 function instant(q,d,imgs){
+  if(q.q==='all'&&d.kind!=='work'){var P0=COLP,an=(P0._a||[]).length?'':'';var cx=P0.questions.map(function(x){return 'Q'+x.q+' ['+x.subject+'] '+x.text+'\nCorrect: '+x.answer+' | Teju answered: '+(x.my==null?'skipped':x.my)+'\nMethod 2: '+(x.steps||[]).join(' / ')+'\nFull: '+(x.full||[]).join(' / ')}).join('\n\n');
+    return callApi([{type:'text',text:'Paper: '+P0.title+'\n\n'+cx+'\n\nTeju asks a doubt about this paper or its analysis. Answer only what she asks, step by step with numbers. Her doubt: '+d.text}],2000)}
   if(q.q==='all'){var P=COLP,ctx2=P.questions.map(function(x){return 'Q'+x.q+' ['+x.type+'] '+x.text+'\n'+(x.options||[]).map(function(o,k){return '('+'ABCD'[k]+') '+o}).join('\n')+'\nCorrect: '+x.answer+' | Teju answered: '+(x.my==null?'skipped':x.my)+'\nSolution: '+(x.full||[]).join(' / ')}).join('\n\n');
     var c2=imgs.map(function(x){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:x.b}}}).concat([{type:'text',text:ctx2+'\n\nThese photos are Teju\'s rough work for this whole paper. For EVERY question that is wrong, skipped or partial (and any correct one whose working has an error): give "Qn:", "❌ Mistake:" quoting her line, why it is wrong, "✔ Correct way:" with the numbers, "⚡ Faster:" one line. For correct questions just list them as "✅ Correct: Q…". End with "Top 3 things to fix". Her note: '+d.text}]);
     return callApi(c2,4000)}
