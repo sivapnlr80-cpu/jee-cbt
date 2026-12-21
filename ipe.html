@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPE 2027 · Teju</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#1f4e8c">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",Arial,sans-serif;background:#eef1f5;color:#222}
+header{position:sticky;top:0;z-index:5;background:#1f4e8c;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+header b{font-size:17px;margin-right:auto}
+button{font:inherit;padding:6px 11px;border:1px solid #999;background:#f6f6f6;border-radius:4px;cursor:pointer;color:#222}
+header button.on{background:#e67e22;color:#fff;border-color:#e67e22}
+main{max-width:1000px;margin:14px auto;background:#fff;padding:16px 20px;border-radius:6px;box-shadow:0 1px 4px #0002}
+h2{color:#1f4e8c;margin-top:4px}h3{color:#2e5b97;margin:22px 0 6px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px}
+th{background:#e8edf4;text-align:left}th,td{border:1px solid #ccd3dd;padding:6px 8px;vertical-align:top}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button.on{background:#1f4e8c;color:#fff;border-color:#1f4e8c}
+.card{border:1px solid #d9dee5;border-radius:8px;padding:12px 14px;margin:12px 0}
+.card.m8{border-left:5px solid #c0392b}.card.done{background:#f3fbf5}
+.qh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#555;margin-bottom:6px}
+.mk{font-weight:700;color:#fff;border-radius:10px;padding:1px 9px}.m1{background:#7f8c8d}.m2{background:#2980b9}.m4{background:#8e44ad}.m8x{background:#c0392b}
+.rep{color:#e67e22;font-weight:700}
+.q{font-size:16px;font-weight:600;white-space:pre-wrap}
+.btns{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.sec{display:none;margin-top:8px;padding:8px 12px;border-radius:6px;white-space:pre-wrap}.sec.on{display:block}
+.id{background:#eaf2fd;border-left:4px solid #2980b9}.fm{background:#f4ecfb;border-left:4px solid #8e44ad;font-family:Consolas,monospace}
+.an{background:#e8f5e9;border-left:4px solid #2e8b57}.tr{background:#fff7e0;border-left:4px solid #e67e22}
+.muted{color:#666;font-size:13px}.ok{color:#2e7d32}.warn{color:#c0392b}
+.how{background:#fff7e0;border:1px solid #f1c40f;border-radius:6px;padding:10px 14px}
+.ph{background:#f4f7fb;border-radius:6px;padding:8px 12px;margin:10px 0;font-weight:600}
+#tmr{background:#fff;color:#c00;font-weight:700;padding:3px 10px;border-radius:4px;display:none}
+input.sm{width:52px;font:inherit;padding:3px}
+@media print{header,.btns,.chips{display:none}.sec{display:block}main{box-shadow:none}}
+</style></head><body>
+<header><b>📘 IPE 2027 · Teju</b><span id="tmr"></span>
+<button data-v="pattern" onclick="go('pattern')">📊 Pattern</button>
+<button data-v="M" onclick="go('M')">➗ Maths</button>
+<button data-v="P" onclick="go('P')">⚛ Physics</button>
+<button data-v="C" onclick="go('C')">🧪 Chemistry</button>
+<button data-v="paper" onclick="go('paper')">📝 Model Papers</button>
+<button data-v="d8" onclick="go('d8')">⭐ 8-mark</button>
+<button onclick="location.href='./'">🏠 App</button>
+</header>
+<main id="main"></main>
+<script src="ipe/ipe-data.js"></script>
+<script>
+var D=window.IPE,$=function(i){return document.getElementById(i)},V='',F={ch:0,m:0},tm=null;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var SN={M:'Mathematics',P:'Physics',C:'Chemistry'};
+function go(v){V=v;ls('ipe_v',v);F={ch:0,m:0};location.hash=v;
+  document.querySelectorAll('header button[data-v]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)});
+  var G={pattern:pattern,paper:paperMenu,d8:d8};if(G[v])G[v]();else if(D.ch[v])subj(v);else{go('pattern');return};scrollTo(0,0)}
+
+function pattern(){var h='<h2>📊 IPE 2027 (Inter 2nd year) – Pattern analysis</h2>'+
+ '<div class="how"><b>How to use this tab</b><ol><li>Read the pattern once (this page).</li><li>Each subject → open a chapter → try the question on paper first → then tap <b>🔍 Identify</b>, <b>📐 Formula</b>, <b>✅ Answer</b>.</li><li>8-mark questions have <b>🧠 Remember</b> – read the trick, close the book, write the derivation once.</li><li>Tap <b>✓ Got it</b> when you can write it without looking. Progress is saved on this laptop.</li><li>Every Sunday write one <b>📝 Model Paper</b> with the 3-hour timer and mark yourself.</li></ol></div>'+
+ '<h3>1. What changed for 2027</h3><ul><li>2nd year now follows the <b>NCERT Class 12 syllabus</b> (from 2026–27). First year already moved in 2025–26; the March 2026 first-year paper is the model for 2027.</li><li><b>Maths is one paper of 100 marks</b> (no IIA / IIB). Physics and Chemistry: <b>85 theory + 15 practical</b>.</li><li>New: <b>1-mark questions</b>. No choice in 1 and 2 marks; choice only in 4 and 8 marks.</li><li>Long answer = <b>8 marks</b> (old pattern was 7 marks).</li></ul>'+
+ '<h3>2. Question paper blueprint</h3><table><tr><th>Subject</th><th>1 mark</th><th>2 marks</th><th>4 marks</th><th>8 marks</th><th>Total</th></tr>'+
+ '<tr><td>Mathematics</td><td>12 (all)</td><td>10 (all)</td><td>answer 7 of 10</td><td>answer 5 of 8</td><td>12+20+28+40 = 100</td></tr>'+
+ '<tr><td>Physics</td><td>9 (all)</td><td>14 (all)</td><td>answer 8 of 10</td><td>answer 2 of 4</td><td>9+28+32+16 = 85</td></tr>'+
+ '<tr><td>Chemistry</td><td>9 (all)</td><td>14 (all)</td><td>answer 8 of 10</td><td>answer 2 of 4</td><td>9+28+32+16 = 85</td></tr></table>'+
+ '<p class="muted">Pass mark (2nd year): 30 of 85 for Physics/Chemistry. Choice counts (10 given for 4-mark, 8 / 4 given for 8-mark) match the total weightage BIEAP published (Maths 136, Physics/Chemistry 109). Confirm with the BIEAP 2027 model paper when your college gives it.</p>'+
+ '<h3>3. What the previous papers tell us</h3><table><tr><th>Finding</th><th>What Teju should do</th></tr>'+
+ '<tr><td>Long answers repeat. In old IPE papers the same 15–20 derivations / problems came again and again (Bohr model, Kirchhoff–Wheatstone, rectifier, first-order kinetics, colligative molar mass, diazonium, Bayes, area of ellipse, matrix inversion, LPP).</td><td>Master every ⭐ 8-mark item in this tab. Writing 5 of them perfectly = 40 Maths marks; 2 = 16 Physics/Chemistry marks.</td></tr>'+
+ '<tr><td>1 and 2-mark questions are direct NCERT lines: definitions, units, one-step formula use.</td><td>Read NCERT summary + "Points to Ponder" of every chapter. Use the 🔍 Identify line to recognise the type in 5 seconds.</td></tr>'+
+ '<tr><td>4-mark questions are short derivations or 2-step problems (dipole axial field, transformer, Arrhenius, SN1 vs SN2, Rolle, partial fractions).</td><td>Learn them as "formula + 3 lines". Answer the 7/8 you are best at.</td></tr>'+
+ '<tr><td>Marks are cut for missing diagram, units, and final boxed answer.</td><td>Every derivation: neat labelled figure, step numbers, unit, box the result.</td></tr></table>'+
+ '<h3>4. Chapter priority (expected)</h3><table><tr><th>Subject</th><th>Very high (8-mark source)</th><th>High</th></tr>'+
+ '<tr><td>Maths</td><td>Integrals, Application of Integrals, Matrices & Determinants, Differential Equations, 3D Geometry, LPP, Probability, Application of Derivatives</td><td>Continuity & Differentiability, Inverse Trig, Vectors, Relations & Functions</td></tr>'+
+ '<tr><td>Physics</td><td>Electric Charges & Fields (Gauss), Current Electricity, Moving Charges, AC, Atoms, Ray/Wave Optics, Semiconductors</td><td>Capacitance, EMI, Dual Nature, Nuclei, Magnetism, EM Waves</td></tr>'+
+ '<tr><td>Chemistry</td><td>Solutions, Electrochemistry, Chemical Kinetics, Coordination Compounds, d & f Block, Amines</td><td>Haloalkanes, Alcohols & Phenols, Aldehydes, Biomolecules</td></tr></table>'+
+ '<h3>5. Exam-hall plan (3 hours)</h3><ol><li>First 10 min: read the whole paper, tick the 8-mark and 4-mark questions you will choose.</li><li>Write the 8-mark answers first (fresh mind, biggest marks): ~25 min each in Maths, ~20 min in Physics/Chemistry.</li><li>Then 4-mark, then 1 & 2-mark (fast).</li><li>Last 10 min: units, boxed answers, question numbers.</li></ol>'+
+ '<h3>6. Your progress</h3>'+prog();
+ $('main').innerHTML=h}
+function prog(){var r='<table><tr><th>Subject</th><th>Questions</th><th>✓ Got it</th><th>8-mark ✓</th></tr>';
+ 'MPC'.split('').forEach(function(s){var L=D.q.filter(function(q){return q.s===s}),g=L.filter(function(q){return ls('ipe_ok_'+q.k)}).length,e=L.filter(function(q){return q.m===8}),eg=e.filter(function(q){return ls('ipe_ok_'+q.k)}).length;
+  r+='<tr><td>'+SN[s]+'</td><td>'+L.length+'</td><td>'+g+'</td><td>'+eg+' / '+e.length+'</td></tr>'});
+ var P=['M','P','C'].map(function(s){var v=ls('ipe_score_'+s);return v?SN[s]+': '+v:''}).filter(Boolean);
+ return r+'</table>'+(P.length?'<p>Last model paper scores – '+P.join(' · ')+'</p>':'')}
+
+function card(q,i,ans){var ok=ls('ipe_ok_'+q.k),ch=D.ch[q.s][q.c-1];
+ return '<div class="card'+(q.m===8?' m8':'')+(ok?' done':'')+'" id="c'+q.k+'"><div class="qh">'+(i?'<b>Q'+i+'</b>':'')+'<span class="mk '+(q.m===8?'m8x':'m'+q.m)+'">'+q.m+' mark'+(q.m>1?'s':'')+'</span><span>'+SN[q.s]+' · Ch '+q.c+' '+esc(ch)+'</span>'+(q.r?'<span class="rep" title="How often this type came in IPE">'+'★'.repeat(q.r)+'</span>':'')+(ok?'<span class="ok">✓ Got it</span>':'')+'</div>'+
+ '<div class="q">'+esc(q.q)+'</div><div class="btns">'+
+ '<button onclick="tg(\''+q.k+'\',\'id\')">🔍 Identify</button><button onclick="tg(\''+q.k+'\',\'fm\')">📐 Formula</button><button onclick="tg(\''+q.k+'\',\'an\')">✅ Answer</button>'+(q.t?'<button onclick="tg(\''+q.k+'\',\'tr\')">🧠 Remember</button>':'')+
+ '<button onclick="mark(\''+q.k+'\')">'+(ok?'↺ Revise again':'✓ Got it')+'</button></div>'+
+ '<div class="sec id" id="id'+q.k+'"><b>How to identify:</b> '+esc(q.id)+'</div>'+
+ '<div class="sec fm" id="fm'+q.k+'"><b>Formula:</b> '+esc(q.f)+'</div>'+
+ '<div class="sec an'+(ans?' on':'')+'" id="an'+q.k+'"><b>'+(q.m===8?'Simple step-by-step answer:':'Answer:')+'</b>\n'+esc(q.a)+'</div>'+
+ (q.t?'<div class="sec tr'+(ans?' on':'')+'" id="tr'+q.k+'"><b>🧠 How to remember:</b>\n'+esc(q.t)+'</div>':'')+'</div>'}
+function tg(k,t){$(t+k).classList.toggle('on')}
+function mark(k){ls('ipe_ok_'+k,ls('ipe_ok_'+k)?null:'1');var c=$('c'+k),q=D.q.filter(function(x){return x.k===k})[0];c.outerHTML=card(q,null,false)}
+
+function subj(s){var h='<h2>'+({M:'➗',P:'⚛',C:'🧪'})[s]+' '+SN[s]+' – chapter-wise questions</h2>'+
+ '<p class="muted">Try each question on paper first. Then open Identify → Formula → Answer. ★★★ = asked very often in IPE.</p>'+
+ '<div class="chips" id="chc"></div><div class="chips" id="chm"></div><div id="list"></div>';
+ $('main').innerHTML=h;draw(s)}
+function draw(s){var c='<button class="'+(F.ch?'':'on')+'" onclick="F.ch=0;draw(\''+s+'\')">All chapters</button>'+D.ch[s].map(function(n,i){var L=D.q.filter(function(q){return q.s===s&&q.c===i+1});return L.length?'<button class="'+(F.ch===i+1?'on':'')+'" onclick="F.ch='+(i+1)+';draw(\''+s+'\')">'+(i+1)+'. '+esc(n)+' ('+L.length+')</button>':''}).join('');
+ $('chc').innerHTML=c;
+ $('chm').innerHTML=[0,1,2,4,8].map(function(m){return '<button class="'+(F.m===m?'on':'')+'" onclick="F.m='+m+';draw(\''+s+'\')">'+(m?m+(m>1?' marks':' mark'):'All marks')+'</button>'}).join('');
+ var L=D.q.filter(function(q){return q.s===s&&(!F.ch||q.c===F.ch)&&(!F.m||q.m===F.m)}).sort(function(a,b){return a.c-b.c||a.m-b.m});
+ $('list').innerHTML=L.map(function(q){return card(q)}).join('')||'<p>No questions here yet.</p>'}
+
+function d8(){var h='<h2>⭐ 8-mark derivations & long answers</h2><p>These decide your total. For each one: read the 🧠 trick → close the screen → write the full answer → compare → tap ✓ Got it. Repeat the ones you missed after 2 days and again after 7 days.</p>';
+ 'MPC'.split('').forEach(function(s){h+='<h3>'+SN[s]+'</h3>'+D.q.filter(function(q){return q.s===s&&q.m===8}).sort(function(a,b){return a.c-b.c}).map(function(q){return card(q)}).join('')});
+ $('main').innerHTML=h}
+
+function paperMenu(){var h='<h2>📝 IPE Model Papers (exact 2027 pattern)</h2><p>Write on paper like the real exam. Start the 3-hour timer, then open the answers only after you finish. Enter the marks you gave yourself to see your score.</p>';
+ 'MPC'.split('').forEach(function(s){var b=D.bp[s];h+='<p><button class="'+(s==='M'?'':'')+'" style="padding:12px 18px" onclick="paper(\''+s+'\')">'+SN[s]+' Model Paper 1 – '+b.total+' marks · 3 h</button> <span class="muted">'+(ls('ipe_score_'+s)?'Last score: '+ls('ipe_score_'+s):'')+'</span></p>'});
+ $('main').innerHTML=h}
+function paper(s){var b=D.bp[s],n=0,h='<h2>'+SN[s]+' – IPE Model Paper 1</h2><p><b>Time: 3 hours · Max marks: '+b.total+'</b></p><div class="btns"><button onclick="timer(180)">⏱ Start 3-hour timer</button><button onclick="allAns(1)">Show all answers</button><button onclick="allAns(0)">Hide answers</button><button onclick="window.print()">🖨 Print</button></div>';
+ var secN=['A','A','B','C'];
+ b.secs.forEach(function(x,j){var m=x[0],g=x[1],a=x[2],L=D.q.filter(function(q){return q.s===s&&q.m===m&&!q.x}).sort(function(p,q){return p.c-q.c});
+  h+='<div class="ph">Section '+secN[j]+' – '+(a===g?'Answer ALL '+g+' questions':'Answer any '+a+' of the '+g+' questions')+'. Each carries '+m+' mark'+(m>1?'s':'')+'. ('+a+' × '+m+' = '+a*m+')</div>';
+  h+=L.map(function(q){n++;return card(q,n).replace('<div class="btns">','<div class="btns"><span>My marks: <input class="sm" type="number" min="0" max="'+q.m+'" step="0.5" data-mx="'+q.m+'" data-m="'+m+'" oninput="tot(\''+s+'\')"> / '+q.m+'</span>')}).join('')});
+ h+='<div class="ph" id="tot">Total: –</div>';$('main').innerHTML=h}
+function allAns(o){document.querySelectorAll('.sec.an,.sec.tr').forEach(function(e){e.classList.toggle('on',!!o)})}
+function tot(s){var b=D.bp[s],by={};document.querySelectorAll('input.sm').forEach(function(i){var v=Math.min(+i.value||0,+i.dataset.mx);(by[i.dataset.m]=by[i.dataset.m]||[]).push(v)});
+ var t=0;b.secs.forEach(function(x){var L=(by[x[0]]||[]).sort(function(p,q){return q-p}).slice(0,x[2]);L.forEach(function(v){t+=v})});
+ $('tot').textContent='Total: '+t+' / '+b.total+' (best '+b.secs.map(function(x){return x[2]+'×'+x[0]}).join(', ')+' counted)';ls('ipe_score_'+s,t+'/'+b.total)}
+function timer(min){clearInterval(tm);var end=Date.now()+min*6e4,e=$('tmr');e.style.display='inline-block';
+ tm=setInterval(function(){var r=Math.max(0,end-Date.now()),m=Math.floor(r/6e4),s=Math.floor(r/1e3)%60;e.textContent='⏱ '+Math.floor(m/60)+':'+('0'+m%60).slice(-2)+':'+('0'+s).slice(-2);if(!r){clearInterval(tm);alert('Time over! Put the pen down.')}},1000)}
+go((location.hash||'').slice(1)||ls('ipe_v')||'pattern');
+</script></body></html>

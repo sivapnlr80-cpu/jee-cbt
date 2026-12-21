@@ -62,7 +62,7 @@ table.t td,table.t th{border-bottom:1px solid #e3e6ea;padding:6px 8px;text-align
 table.t th{color:#555;font-weight:600;background:#fafbfc}
 .bar{height:10px;border-radius:5px;background:#e3e6ea;position:relative;min-width:80px}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#1f4e8c}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 4px}
 .tabs button{padding:14px 8px;font-size:15px;font-weight:600;background:#eef3fa;border:1px solid #c9d6ea;border-radius:8px;margin:0}
 .tabs button.on{background:#1f4e8c;color:#fff;border-color:#1f4e8c}
 .panel{display:none;border:1px solid #e1e6ee;border-radius:8px;padding:6px 16px 14px;margin-top:6px}.panel.on{display:block}
@@ -90,7 +90,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v27</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
+<header><b>JEE Main CBT · Teju</b><span id="hInfo"></span><span class="sp"></span><span class="muted" style="color:#9cc3ff">v28</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -108,6 +108,13 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     <button data-t="weekly" onclick="tab('weekly')">📅 Weekly Paper</button>
     <button data-t="reports" onclick="tab('reports')">📊 Reports &amp; Progress</button>
     <button data-t="college" onclick="tab('college')">🏫 College Q&amp;A Analysis</button>
+    <button data-t="ipe" onclick="tab('ipe')">📘 IPE</button>
+  </div>
+  <div class="panel" id="t-ipe">
+    <h2>📘 IPE 2027 – Inter 2nd year board exam</h2>
+    <p>NCERT pattern · Maths 100 · Physics 85 · Chemistry 85. Chapter-wise questions with <b>how to identify</b>, <b>formula</b>, <b>simple answer</b>, and <b>memory tricks</b> for every 8-mark derivation.</p>
+    <p><button class="blue big" onclick="location.href='ipe.html#pattern'">📊 Pattern analysis</button><button class="big" onclick="location.href='ipe.html#M'">➗ Maths</button><button class="big" onclick="location.href='ipe.html#P'">⚛ Physics</button><button class="big" onclick="location.href='ipe.html#C'">🧪 Chemistry</button></p>
+    <p><button class="org big" onclick="location.href='ipe.html#d8'">⭐ 8-mark derivations</button><button class="pri big" onclick="location.href='ipe.html#paper'">📝 Model Papers (3 h)</button></p>
   </div>
   <div class="panel" id="t-daily">
     <h2 id="homeTitle"></h2>
