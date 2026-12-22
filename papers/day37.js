@@ -112,12 +112,12 @@ window.PAPER = {
    "questions": [
     {
      "type": "mcq",
-     "text": "An alkene X (C₆H₁₂) on ozonolysis followed by treatment with Zn/H₂O gives two products Y and Z. BOTH Y and Z give a positive iodoform test, but only Z reduces Tollens' reagent. X is",
+     "text": "A hydrocarbon P (C₆H₁₀) takes up only ONE mole of H₂ per mole on catalytic hydrogenation. Reductive ozonolysis (O₃, then Zn/H₂O) of P gives a single compound Q (C₆H₁₀O₂), which reduces Tollens' reagent and also gives a yellow precipitate with NaOI. P is",
      "options": [
-      "2-methylpent-2-ene",
-      "hex-2-ene",
-      "2,3-dimethylbut-2-ene",
-      "3-methylpent-2-ene"
+      "cyclohexene",
+      "hexa-1,5-diene",
+      "3-methylcyclopentene",
+      "1-methylcyclopentene"
      ]
     },
     {
@@ -142,12 +142,12 @@ window.PAPER = {
     },
     {
      "type": "mcq",
-     "text": "For the cell  Pt | H₂(1 bar) | HA(0.1 M) || H⁺(1 M) | H₂(1 bar) | Pt  the emf at 298 K is 0.177 V. The dissociation constant of the weak acid HA is about (2.303RT/F = 0.059 V)",
+     "text": "A hydrogen electrode (H₂ at 1 bar) dipping in a 0.01 M solution of a weak monobasic acid HA is coupled with a standard hydrogen electrode. The emf of the cell at 298 K is 0.236 V. The pK_b of the conjugate base A⁻ is about (2.303RT/F = 0.059 V)",
      "options": [
-      "1 × 10⁻⁵",
-      "1 × 10⁻³",
-      "1 × 10⁻⁴",
-      "1 × 10⁻⁶"
+      "8",
+      "6",
+      "4",
+      "10"
      ]
     },
     {
